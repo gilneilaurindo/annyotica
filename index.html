@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Anny Ótica | Boutique Visual</title>
-    
+
     <!-- Fontes e Ícones -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
         :root {
             --bg-deep: #19191b; 
@@ -75,7 +75,7 @@
             animation: glowPulse 3s infinite alternate;
         }
         .logo-img { width: 100%; height: auto; object-fit: contain; display: block; }
-        
+
         @keyframes glowPulse { 0% { filter: drop-shadow(0 0 4px var(--rose-gold)); } 100% { filter: drop-shadow(0 0 12px var(--rose-gold-light)); } }
 
         .slogan { font-size: 10px; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px; line-height: 1.4; font-weight: 500; }
@@ -136,7 +136,7 @@
         .card-header i { color: var(--rose-gold); font-size: 14px; }
         .card-title { font-size: 12px; color: var(--rose-gold-light); font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; }
         .card-text { font-size: 10.5px; color: var(--text-muted); line-height: 1.4; margin-bottom: 10px; }
-        
+
         .badge-status {
             display: inline-block; font-size: 8.5px; font-weight: 700; text-transform: uppercase;
             background: rgba(229, 190, 158, 0.15); color: var(--rose-gold); padding: 2px 7px;
@@ -152,7 +152,7 @@
         /* --- SLIDER PARALLAX COM DESFOQUE --- */
         .slider-wrapper { margin-bottom: 10px; }
         .slider-title { font-size: 10.5px; color: var(--rose-gold); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
-        
+
         .parallax-slider-container {
             position: relative; width: 100%; height: 150px; border-radius: 12px; overflow: hidden;
             border: 1px solid rgba(229, 190, 158, 0.3); box-shadow: 0 6px 20px rgba(0,0,0,0.5);
@@ -207,7 +207,7 @@
         }
         .review-slide { position: absolute; opacity: 0; transition: opacity 0.6s ease; width: 85%; pointer-events: none; display: flex; flex-direction: column; align-items: center; }
         .review-slide.active { opacity: 1; z-index: 2; pointer-events: auto; }
-        
+
         .reviewer-avatar {
             width: 48px; height: 48px; border-radius: 50%; background-size: cover; background-position: center;
             border: 2px solid var(--rose-gold); margin-bottom: 8px; box-shadow: 0 3px 10px rgba(229, 190, 158, 0.3);
@@ -215,7 +215,7 @@
         .stars { color: var(--rose-gold); font-size: 10px; margin-bottom: 6px; }
         .review-text { font-size: 11px; font-style: italic; color: var(--text-main); line-height: 1.4; margin-bottom: 8px; font-weight: 300; }
         .review-author { font-size: 10px; color: var(--rose-gold-dark); font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; }
-        
+
         .carousel-indicators { position: absolute; bottom: 8px; display: flex; gap: 4px; }
         .dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.2); transition: var(--transition); }
         .dot.active { background: var(--rose-gold); width: 14px; border-radius: 3px; }
@@ -224,7 +224,7 @@
         .construction-ui { text-align: center; padding: 30px 16px; background: rgba(0,0,0,0.3); border-radius: 14px; border: 1px solid rgba(255,255,255,0.06); }
         .gears-icon-wrapper { font-size: 28px; color: var(--rose-gold); margin-bottom: 14px; display: flex; justify-content: center; gap: 6px; animation: gearRotate 6s linear infinite; }
         @keyframes gearRotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        
+
         .loading-bar-wrapper { width: 100%; height: 2px; background: rgba(255,255,255,0.1); margin-top: 20px; position: relative; overflow: hidden; border-radius: 2px; }
         .loading-bar-fill { position: absolute; left: 0; top: 0; height: 100%; width: 40%; background: var(--rose-gold); animation: loadingProgress 2s infinite ease-in-out; }
         @keyframes loadingProgress { 0% { left: -40%; } 100% { left: 100%; } }
@@ -262,7 +262,7 @@
             <a href="https://instagram.com/annyoticaof" target="_blank" rel="noopener noreferrer" class="btn-instagram" onclick="vibrateDevice()">
                 <i class="fa-brands fa-instagram fa-lg" aria-hidden="true"></i> Instagram (@annyoticaof)
             </a>
-            
+
             <div class="card">
                 <div class="card-header"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span class="card-title">Matriz - Limoeiro do Norte</span></div>
                 <p class="card-text">Avenida Dom Aureliano Matos, Nº 2388, Centro.</p>
@@ -285,7 +285,7 @@
         <section id="tab-vitrine" class="tab-content">
             <div class="slider-wrapper">
                 <div class="slider-title"><i class="fa-solid fa-crown" aria-hidden="true"></i> Coleções Exclusivas</div>
-                
+
                 <div class="parallax-slider-container" id="parallaxSlider">
                     <div class="parallax-slide active" style="background-image: url('https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80');">
                         <div class="parallax-tag">Coleção Solar &bull; 2026</div>
@@ -351,7 +351,7 @@
         <!-- ABA 3: EXPERIÊNCIA E AVALIAÇÕES -->
         <section id="tab-experiencia" class="tab-content">
             <h3 style="font-size: 10.5px; color: var(--rose-gold); text-transform: uppercase; letter-spacing: 1.5px;">O que dizem sobre nós</h3>
-            
+
             <div class="review-carousel" id="reviewBox">
                 <div class="review-slide active">
                     <div class="reviewer-avatar" style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80');"></div>
@@ -359,21 +359,21 @@
                     <p class="review-text">"Padrão altíssimo! O atendimento presencial é impecável e as armações são exclusivas."</p>
                     <div class="review-author">Mariana Silveira</div>
                 </div>
-                
+
                 <div class="review-slide">
                     <div class="reviewer-avatar" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80');"></div>
                     <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                     <p class="review-text">"Anos sendo cliente fiel. A Anny Ótica nunca decepciona, entrega rápida e joias perfeitas."</p>
                     <div class="review-author">Carlos Eduardo</div>
                 </div>
-                
+
                 <div class="review-slide">
                     <div class="reviewer-avatar" style="background-image: url('https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=200&q=80');"></div>
                     <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                     <p class="review-text">"Comprei pelo WhatsApp e recebi em casa com uma embalagem de luxo surreal!"</p>
                     <div class="review-author">Letícia G.</div>
                 </div>
-                
+
                 <div class="carousel-indicators">
                     <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
                 </div>
@@ -389,7 +389,7 @@
                 </div>
                 <h3 style="font-size: 14px; color: var(--rose-gold-light); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1.5px;">Site em Construção</h3>
                 <p style="font-size: 11px; color: var(--text-muted); line-height: 1.4;">Estamos programando um novo espaço online à altura da sua exclusividade.</p>
-                
+
                 <div class="loading-bar-wrapper">
                     <div class="loading-bar-fill"></div>
                 </div>
@@ -411,7 +411,7 @@
             vibrateDevice();
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
-            
+
             document.getElementById('tab-' + tabId).classList.add('active');
             event.currentTarget.classList.add('active');
         }
@@ -431,7 +431,7 @@
         let currentSlide = 0;
         const slides = document.querySelectorAll('.review-slide');
         const dots = document.querySelectorAll('.dot');
-        
+
         function nextSlide() {
             if (!slides.length || !dots.length) return;
             slides[currentSlide].classList.remove('active');
@@ -440,7 +440,7 @@
             slides[currentSlide].classList.add('active');
             dots[currentSlide].classList.add('active');
         }
-        
+
         setInterval(nextSlide, 4500);
     </script>
 </body>
