@@ -53,7 +53,7 @@
             overflow-x: hidden;
         }
 
-        /* --- PARTÍCULAS ANIMADAS EM TODA A PÁGINA --- */
+        /* --- PARTÍCULAS ANIMADAS (FUNDO + FRENTE) --- */
         .particles-bg {
             position: fixed;
             inset: 0;
@@ -64,12 +64,20 @@
             pointer-events: none;
             overflow: hidden;
         }
+        .particles-front {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            pointer-events: none;
+            overflow: hidden;
+        }
         .particle-canvas {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             display: block;
+            pointer-events: none;
         }
 
         /* --- CONTAINER PRINCIPAL --- */
@@ -162,78 +170,67 @@
         .tab-content.active { display: flex; flex-direction: column; gap: 12px; }
         @keyframes slideUpFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* --- BOTÃO ASSERTIVO PRINCIPAL (WHATSAPP) --- */
-        .btn-hero-wa {
-            position: relative;
-            width: 100%;
-            height: 54px;
-            border-radius: 15px;
-            background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 50%, var(--rose-gold-dark) 100%);
-            border: 1px solid rgba(254, 241, 229, 0.45);
-            color: var(--bg-deep);
-            font-family: inherit;
-            font-weight: 700;
-            font-size: 11.5px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            cursor: pointer;
-            box-shadow: 0 8px 22px rgba(229, 190, 158, 0.22);
-            transition: var(--transition);
+        /* --- AÇÕES RÁDIAS LIMPAs (INSTAGRAM + COMPARTILHAR) --- */
+        .quick-actions-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
         }
-        .btn-hero-wa:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(229, 190, 158, 0.32); }
-        .btn-hero-wa:active,
-        .btn-hero-wa.is-pressed { transform: scale(0.96); }
-        .btn-hero-wa i.fa-whatsapp { font-size: 20px; }
-
-        /* --- AÇÃO SECUNDÁRIA LIMPA (INSTAGRAM) --- */
         .btn-outline-clean {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 7px;
             height: 44px;
             border-radius: 13px;
-            background: rgba(20, 20, 24, 0.55);
+            background: rgba(20, 20, 24, 0.62);
             border: 1px solid rgba(229, 190, 158, 0.28);
             color: var(--rose-gold-light);
+            font-family: inherit;
             font-weight: 600;
-            font-size: 10px;
-            letter-spacing: 0.9px;
+            font-size: 9.5px;
+            letter-spacing: 0.7px;
             text-transform: uppercase;
             text-decoration: none;
             transition: var(--transition);
             cursor: pointer;
         }
-        .btn-outline-clean:hover { background: rgba(229, 190, 158, 0.12); border-color: var(--rose-gold); transform: translateY(-1px); }
+        .btn-outline-clean:hover { background: rgba(229, 190, 158, 0.14); border-color: var(--rose-gold); transform: translateY(-1px); }
         .btn-outline-clean:active,
         .btn-outline-clean.is-pressed { transform: scale(0.96); }
 
-        /* --- LISTA DE UNIDADES LIMPA --- */
+        .share-feedback {
+            font-size: 9.5px;
+            color: var(--rose-gold);
+            text-align: center;
+            min-height: 14px;
+            letter-spacing: 0.5px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .share-feedback.show { opacity: 1; }
+
+        /* --- CARDS DE UNIDADE COM WHATSAPP + ROTA --- */
         .unit-list-label {
             font-size: 9px;
             color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 1.4px;
             font-weight: 600;
-            margin-top: 4px;
+            margin-top: 2px;
             padding-left: 2px;
         }
         .unit-card {
             background: var(--surface-card);
-            border: 1px solid rgba(229, 190, 158, 0.14);
+            border: 1px solid rgba(229, 190, 158, 0.16);
             border-radius: 16px;
-            padding: 13px 14px;
+            padding: 14px;
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
+            flex-direction: column;
+            gap: 11px;
             transition: var(--transition);
         }
-        .unit-card:hover { border-color: rgba(229, 190, 158, 0.34); transform: translateY(-1px); }
+        .unit-card:hover { border-color: rgba(229, 190, 158, 0.36); transform: translateY(-1px); }
         .unit-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
         .unit-name-row { display: flex; align-items: center; gap: 7px; }
         .unit-name-row i { color: var(--rose-gold); font-size: 12px; }
@@ -244,14 +241,42 @@
             border: 1px solid rgba(229, 190, 158, 0.24); padding: 2px 7px; border-radius: 999px;
         }
         .card-text { font-size: 9.8px; color: var(--text-muted); line-height: 1.4; }
+
+        .unit-actions {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 8px;
+        }
+        .btn-wa-unit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            height: 40px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 52%, var(--rose-gold-dark) 100%);
+            color: var(--bg-deep);
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+            transition: var(--transition);
+        }
+        .btn-wa-unit:hover { filter: brightness(1.05); transform: translateY(-1px); }
+        .btn-wa-unit:active,
+        .btn-wa-unit.is-pressed { transform: scale(0.96); }
+        .btn-wa-unit i.fa-whatsapp { font-size: 16px; }
+
         .btn-gps-mini {
-            flex-shrink: 0;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
-            height: 36px;
+            height: 40px;
             padding: 0 12px;
-            border-radius: 10px;
+            border-radius: 11px;
             background: rgba(229, 190, 158, 0.10);
             border: 1px solid rgba(229, 190, 158, 0.28);
             color: var(--rose-gold-light);
@@ -263,88 +288,8 @@
             transition: var(--transition);
         }
         .btn-gps-mini:hover { background: var(--rose-gold); color: var(--bg-deep); }
-        .btn-gps-mini:active { transform: scale(0.95); }
-
-        /* --- MODAL DE ESCOLHA DA LOJA (WHATSAPP) --- */
-        .wa-modal-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            background: rgba(12, 12, 14, 0.72);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            padding: 16px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.26s ease;
-        }
-        .wa-modal-backdrop.open { opacity: 1; pointer-events: auto; }
-        .wa-modal-sheet {
-            width: 100%;
-            max-width: 400px;
-            background: var(--bg-deep);
-            border: 1px solid rgba(229, 190, 158, 0.28);
-            border-radius: 22px;
-            padding: 20px 18px 18px 18px;
-            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.7);
-            transform: translateY(28px) scale(0.97);
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .wa-modal-backdrop.open .wa-modal-sheet { transform: translateY(0) scale(1); }
-        .wa-modal-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 4px;
-        }
-        .wa-modal-title {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--rose-gold-light);
-            text-transform: uppercase;
-            letter-spacing: 0.9px;
-        }
-        .wa-modal-close {
-            width: 30px; height: 30px;
-            border-radius: 50%;
-            border: 1px solid rgba(229, 190, 158, 0.25);
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--text-muted);
-            cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-            transition: var(--transition);
-        }
-        .wa-modal-close:hover { color: var(--rose-gold-light); border-color: var(--rose-gold); }
-        .wa-modal-sub {
-            font-size: 10.5px;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-            line-height: 1.45;
-        }
-        .wa-store-option {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 14px 15px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 52%, var(--rose-gold-dark) 100%);
-            color: var(--bg-deep);
-            text-decoration: none;
-            transition: var(--transition);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-        }
-        .wa-store-option:hover { transform: translateY(-1px); filter: brightness(1.04); }
-        .wa-store-option:active { transform: scale(0.97); }
-        .wa-store-meta { display: flex; flex-direction: column; gap: 2px; }
-        .wa-store-name { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
-        .wa-store-addr { font-size: 9.5px; font-weight: 500; opacity: 0.85; }
-        .wa-store-option i.fa-whatsapp { font-size: 20px; }
+        .btn-gps-mini:active,
+        .btn-gps-mini.is-pressed { transform: scale(0.95); }
 
         /* --- SLIDER PARALLAX (5 FOTOS) --- */
         .slider-wrapper { margin-bottom: 4px; }
@@ -497,7 +442,11 @@
 <body>
 
     <div class="particles-bg">
-        <canvas id="particleCanvas" class="particle-canvas"></canvas>
+        <canvas id="particleCanvasBack" class="particle-canvas"></canvas>
+    </div>
+
+    <div class="particles-front">
+        <canvas id="particleCanvasFront" class="particle-canvas"></canvas>
     </div>
 
     <div class="app-wrapper">
@@ -519,16 +468,18 @@
 
         <!-- ABA 1: ATENDIMENTO LIMPO & ASSERTIVO -->
         <section id="tab-atendimento" class="tab-content active">
-            <!-- Ação principal única: abre seletor de loja -->
-            <button type="button" class="btn-hero-wa" onclick="openWaModal(event)">
-                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                Falar no WhatsApp
-            </button>
+            <div class="quick-actions-row">
+                <a href="https://instagram.com/annyoticaof" target="_blank" rel="noopener noreferrer" class="btn-outline-clean" onclick="triggerHaptic(event, 'action')">
+                    <i class="fa-brands fa-instagram fa-lg" aria-hidden="true"></i>
+                    Instagram
+                </a>
 
-            <a href="https://instagram.com/annyoticaof" target="_blank" rel="noopener noreferrer" class="btn-outline-clean" onclick="triggerHaptic(event, 'action')">
-                <i class="fa-brands fa-instagram fa-lg" aria-hidden="true"></i>
-                Instagram (@annyoticaof)
-            </a>
+                <button type="button" class="btn-outline-clean" onclick="shareBoutique(event)">
+                    <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+                    Compartilhar
+                </button>
+            </div>
+            <div id="shareFeedback" class="share-feedback">Link copiado para compartilhar!</div>
 
             <div class="unit-list-label">Nossas Lojas</div>
 
@@ -542,9 +493,15 @@
                     </div>
                     <p class="card-text">Av. Dom Aureliano Matos, Nº 2388, Centro</p>
                 </div>
-                <a href="https://maps.google.com/?q=Av.+Dom+Aureliano+Matos,+2388,+Limoeiro+do+Norte+-+CE" target="_blank" rel="noopener noreferrer" class="btn-gps-mini" onclick="triggerHaptic(event, 'nav')">
-                    <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Rota
-                </a>
+                <div class="unit-actions">
+                    <a href="https://wa.me/5588981728607?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20na%20unidade%20de%20Limoeiro%20do%20Norte%20-%20CE." target="_blank" rel="noopener noreferrer" class="btn-wa-unit" onclick="triggerHaptic(event, 'action')">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        WhatsApp
+                    </a>
+                    <a href="https://maps.google.com/?q=Av.+Dom+Aureliano+Matos,+2388,+Limoeiro+do+Norte+-+CE" target="_blank" rel="noopener noreferrer" class="btn-gps-mini" onclick="triggerHaptic(event, 'nav')">
+                        <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Rota
+                    </a>
+                </div>
             </div>
 
             <!-- Unidade 2: São Miguel - RN -->
@@ -557,9 +514,15 @@
                     </div>
                     <p class="card-text">Comercial Andrade — São Miguel/RN</p>
                 </div>
-                <a href="https://maps.google.com/?q=Comercial+Andrade+Sao+Miguel+RN" target="_blank" rel="noopener noreferrer" class="btn-gps-mini" onclick="triggerHaptic(event, 'nav')">
-                    <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Rota
-                </a>
+                <div class="unit-actions">
+                    <a href="https://wa.me/5584996076203?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20na%20unidade%20de%20São%20Miguel%20-%20RN." target="_blank" rel="noopener noreferrer" class="btn-wa-unit" onclick="triggerHaptic(event, 'action')">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        WhatsApp
+                    </a>
+                    <a href="https://maps.google.com/?q=Comercial+Andrade+Sao+Miguel+RN" target="_blank" rel="noopener noreferrer" class="btn-gps-mini" onclick="triggerHaptic(event, 'nav')">
+                        <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Rota
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -622,7 +585,7 @@
                         <a href="https://instagram.com/gilneycriative" target="_blank" rel="noopener noreferrer" class="client-profile-link" onclick="triggerHaptic(event, 'nav')">
                             <div class="client-profile-card">
                                 <div class="client-avatar-wrap">
-                                    <img class="client-avatar-img" src="https://instagram.fjdo10-1.fna.fbcdn.net/v/t51.82787-19/825350325_18092424878538622_2825011105750860688_n.jpg?stp=dst-jpg_s150x150_tt6&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=instagram.fjdo10-1.fna.fbcdn.net&_nc_cat=110&_nc_oc=Q6cZ2gH5sMTVnCgEQ1lJYIX_cuQvgttH0-ItO5li6mos6qN-Xba1vUZ8N69v2IyUjPumMI_HtVWljSqS2aCkOX_TWaT1&_nc_ohc=wjs4tc7FUbcQ7kNvwE76TT_&_nc_gid=j41TJzdN3NEkLcCzR5rJ5Q&edm=APNOSGoBAAAA&ccb=7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQVnRkvHzi3fXFICQGjHgb9xeWH_e08W-vF_FptULNgHFg&oe=6B35A8CF&_nc_sid=ca40e6" alt="@gilneycriative" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
+                                    <img class="client-avatar-img" src="https://instagram.fjdo10-1.fna.fbcdn.net/v/t51.82787-19/825350325_18092424878538622_2825011105750860688_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GLXYMTF_vwLu9kZAAJBD0BSidDQnbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=J-Z39LeWTT0Q7kNvwHHX_0w&_nc_oc=Adp5ppQg2aGX8ThnuJp0JVq5H18Dw0Q6Vn_ey1_Hxl14sFYrttByxSR0e9tYfQBjaMkhoglhKKhMyHHPQZqXXQUQ&_nc_zt=24&_nc_ht=instagram.fjdo10-1.fna&_nc_gid=m9YgPIH9ZF9McOf6TCic2w&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQUL9BKwm0QfJghD7PmvldMkOntSlCuTd2ELcaLkD4YzHg&oe=6B35A8CF" alt="@gilneycriative" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
                                     <span class="client-fallback">GC</span>
                                 </div>
                                 <span class="client-handle">@gilneycriative</span>
@@ -703,7 +666,7 @@
                         <a href="https://instagram.com/gilneycriative" target="_blank" rel="noopener noreferrer" class="client-profile-link" onclick="triggerHaptic(event, 'nav')">
                             <div class="client-profile-card">
                                 <div class="client-avatar-wrap">
-                                    <img class="client-avatar-img" src="https://instagram.fjdo10-1.fna.fbcdn.net/v/t51.82787-19/825350325_18092424878538622_2825011105750860688_n.jpg?stp=dst-jpg_s150x150_tt6&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=instagram.fjdo10-1.fna.fbcdn.net&_nc_cat=110&_nc_oc=Q6cZ2gH5sMTVnCgEQ1lJYIX_cuQvgttH0-ItO5li6mos6qN-Xba1vUZ8N69v2IyUjPumMI_HtVWljSqS2aCkOX_TWaT1&_nc_ohc=wjs4tc7FUbcQ7kNvwE76TT_&_nc_gid=j41TJzdN3NEkLcCzR5rJ5Q&edm=APNOSGoBAAAA&ccb=7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQVnRkvHzi3fXFICQGjHgb9xeWH_e08W-vF_FptULNgHFg&oe=6B35A8CF&_nc_sid=ca40e6" alt="@gilneycriative" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
+                                    <img class="client-avatar-img" src="https://instagram.fjdo10-1.fna.fbcdn.net/v/t51.82787-19/825350325_18092424878538622_2825011105750860688_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GLXYMTF_vwLu9kZAAJBD0BSidDQnbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=J-Z39LeWTT0Q7kNvwHHX_0w&_nc_oc=Adp5ppQg2aGX8ThnuJp0JVq5H18Dw0Q6Vn_ey1_Hxl14sFYrttByxSR0e9tYfQBjaMkhoglhKKhMyHHPQZqXXQUQ&_nc_zt=24&_nc_ht=instagram.fjdo10-1.fna&_nc_gid=m9YgPIH9ZF9McOf6TCic2w&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQUL9BKwm0QfJghD7PmvldMkOntSlCuTd2ELcaLkD4YzHg&oe=6B35A8CF" alt="@gilneycriative" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
                                     <span class="client-fallback">GC</span>
                                 </div>
                                 <span class="client-handle">@gilneycriative</span>
@@ -794,7 +757,7 @@
                 </div>
 
                 <div class="review-slide">
-                    <img class="reviewer-avatar" src="https://instagram.fjdo10-1.fna.fbcdn.net/v/t51.82787-19/825350325_18092424878538622_2825011105750860688_n.jpg?stp=dst-jpg_s150x150_tt6&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=instagram.fjdo10-1.fna.fbcdn.net&_nc_cat=110&_nc_oc=Q6cZ2gH5sMTVnCgEQ1lJYIX_cuQvgttH0-ItO5li6mos6qN-Xba1vUZ8N69v2IyUjPumMI_HtVWljSqS2aCkOX_TWaT1&_nc_ohc=wjs4tc7FUbcQ7kNvwE76TT_&_nc_gid=j41TJzdN3NEkLcCzR5rJ5Q&edm=APNOSGoBAAAA&ccb=7-5&_nc_ct=FQQlChUALDwVAhUCAAAA&oh=00_AQVnRkvHzi3fXFICQGjHgb9xeWH_e08W-vF_FptULNgHFg&oe=6B35A8CF&_nc_sid=ca40e6" alt="gilneycriative" referrerpolicy="no-referrer" onerror="this.src='https://drive.google.com/thumbnail?id=1e-eEOQ84ov98Z8eB5Y4NyNKl_tXMrt2o&sz=w400'">
+                    <img class="reviewer-avatar" src="https://instagram.fjdo10-1.fna.fbcdn.net/v/t51.82787-19/825350325_18092424878538622_2825011105750860688_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GLXYMTF_vwLu9kZAAJBD0BSidDQnbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=J-Z39LeWTT0Q7kNvwHHX_0w&_nc_oc=Adp5ppQg2aGX8ThnuJp0JVq5H18Dw0Q6Vn_ey1_Hxl14sFYrttByxSR0e9tYfQBjaMkhoglhKKhMyHHPQZqXXQUQ&_nc_zt=24&_nc_ht=instagram.fjdo10-1.fna&_nc_gid=m9YgPIH9ZF9McOf6TCic2w&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQUL9BKwm0QfJghD7PmvldMkOntSlCuTd2ELcaLkD4YzHg&oe=6B35A8CF" alt="gilneycriative" referrerpolicy="no-referrer" onerror="this.style.display='none'">
                     <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                     <p class="review-text">"Atendimento impecável, curadoria diferenciada e experiência de boutique do início ao fim."</p>
                     <div class="review-author">@gilneycriative</div>
@@ -840,72 +803,53 @@
         <footer class="footer">Anny Ótica &bull; Todos os Direitos Reservados</footer>
     </div>
 
-    <!-- MODAL DE ESCOLHA DA LOJA (WHATSAPP) -->
-    <div id="waModal" class="wa-modal-backdrop" onclick="closeWaModal(event)">
-        <div class="wa-modal-sheet" onclick="event.stopPropagation()">
-            <div class="wa-modal-header">
-                <span class="wa-modal-title">Escolha a unidade</span>
-                <button type="button" class="wa-modal-close" onclick="closeWaModal()" aria-label="Fechar">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <p class="wa-modal-sub">Selecione com qual loja da Anny Ótica você deseja falar agora:</p>
-
-            <a href="https://wa.me/5588981728607?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20na%20unidade%20de%20Limoeiro%20do%20Norte%20-%20CE." target="_blank" rel="noopener noreferrer" class="wa-store-option" onclick="triggerHaptic(event, 'action'); closeWaModal();">
-                <div class="wa-store-meta">
-                    <span class="wa-store-name">Limoeiro do Norte - CE</span>
-                    <span class="wa-store-addr">Matriz &bull; Av. Dom Aureliano Matos, 2388</span>
-                </div>
-                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-            </a>
-
-            <a href="https://wa.me/5584996076203?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20na%20unidade%20de%20São%20Miguel%20-%20RN." target="_blank" rel="noopener noreferrer" class="wa-store-option" onclick="triggerHaptic(event, 'action'); closeWaModal();">
-                <div class="wa-store-meta">
-                    <span class="wa-store-name">São Miguel - RN</span>
-                    <span class="wa-store-addr">Unidade &bull; Comercial Andrade</span>
-                </div>
-                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-            </a>
-        </div>
-    </div>
-
     <script>
-        /* --- PARTÍCULAS FLUIDAS EM TODA A PÁGINA (CANVAS LEVE) --- */
+        /* --- PARTÍCULAS EM DUAS CAMADAS (ATRÁS E NA FRENTE) --- */
         (function initParticles() {
-            const canvas = document.getElementById('particleCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            let width = canvas.width = window.innerWidth;
-            let height = canvas.height = window.innerHeight;
+            const backCanvas = document.getElementById('particleCanvasBack');
+            const frontCanvas = document.getElementById('particleCanvasFront');
+            if (!backCanvas || !frontCanvas) return;
+
+            const backCtx = backCanvas.getContext('2d');
+            const frontCtx = frontCanvas.getContext('2d');
+            let width = window.innerWidth;
+            let height = window.innerHeight;
             const palette = ['#fef1e5', '#e5be9e', '#c0916d'];
 
-            const count = Math.min(48, Math.max(24, Math.floor((width * height) / 18000)));
-            const particles = Array.from({ length: count }, () => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                r: Math.random() * 2 + 0.7,
-                vy: -(Math.random() * 0.45 + 0.15),
-                vx: (Math.random() - 0.5) * 0.25,
-                alpha: Math.random() * 0.45 + 0.18,
-                color: palette[Math.floor(Math.random() * palette.length)]
-            }));
+            function resize() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                backCanvas.width = frontCanvas.width = width;
+                backCanvas.height = frontCanvas.height = height;
+            }
+            resize();
+            window.addEventListener('resize', resize);
 
-            window.addEventListener('resize', () => {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-            });
+            function makeLayer(count, minR, maxR, minAlpha, maxAlpha) {
+                return Array.from({ length: count }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * (maxR - minR) + minR,
+                    vy: -(Math.random() * 0.5 + 0.18),
+                    vx: (Math.random() - 0.5) * 0.3,
+                    alpha: Math.random() * (maxAlpha - minAlpha) + minAlpha,
+                    color: palette[Math.floor(Math.random() * palette.length)]
+                }));
+            }
 
-            function draw() {
+            const backCount = Math.min(42, Math.max(20, Math.floor((width * height) / 20000)));
+            const frontCount = Math.min(18, Math.max(10, Math.floor((width * height) / 55000)));
+            const backParticles = makeLayer(backCount, 0.8, 2.2, 0.16, 0.42);
+            const frontParticles = makeLayer(frontCount, 1.1, 2.6, 0.22, 0.52);
+
+            function stepLayer(ctx, list) {
                 ctx.clearRect(0, 0, width, height);
-                for (const p of particles) {
+                for (const p of list) {
                     p.x += p.vx;
                     p.y += p.vy;
-                    if (p.y < -10) {
-                        p.y = height + 10;
-                        p.x = Math.random() * width;
-                    }
-                    if (p.x < -10) p.x = width + 10;
-                    if (p.x > width + 10) p.x = -10;
+                    if (p.y < -12) { p.y = height + 12; p.x = Math.random() * width; }
+                    if (p.x < -12) p.x = width + 12;
+                    if (p.x > width + 12) p.x = -12;
 
                     ctx.globalAlpha = p.alpha;
                     ctx.fillStyle = p.color;
@@ -914,10 +858,46 @@
                     ctx.fill();
                 }
                 ctx.globalAlpha = 1;
+            }
+
+            function draw() {
+                stepLayer(backCtx, backParticles);
+                stepLayer(frontCtx, frontParticles);
                 requestAnimationFrame(draw);
             }
             draw();
         })();
+
+        /* --- COMPARTILHAMENTO NAS REDES SOCIAIS --- */
+        async function shareBoutique(event) {
+            triggerHaptic(event, 'action');
+            const shareUrl = window.location.href;
+            const shareText = 'Confira a Anny Ótica — atendimento VIP e armações exclusivas em Limoeiro do Norte (CE) e São Miguel (RN).';
+            const feedback = document.getElementById('shareFeedback');
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: 'Anny Ótica | Boutique Visual', text: shareText, url: shareUrl });
+                    return;
+                } catch (_) {
+                    // Se o usuário cancelar, não força fallback
+                    return;
+                }
+            }
+
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(shareUrl);
+                }
+            } catch (_) {}
+
+            if (feedback) {
+                feedback.classList.add('show');
+                setTimeout(() => feedback.classList.remove('show'), 2600);
+            }
+            const waShare = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`;
+            window.open(waShare, '_blank', 'noopener,noreferrer');
+        }
 
         /* --- FEEDBACK TÁTIL (VIBRAÇÃO) --- */
         function triggerHaptic(event, mode = 'tap') {
@@ -939,18 +919,6 @@
             target.classList.add('is-pressed');
             setTimeout(() => target.classList.remove('is-pressed'), 220);
         }
-
-        /* --- MODAL DE WHATSAPP --- */
-        function openWaModal(event) {
-            triggerHaptic(event, 'action');
-            document.getElementById('waModal').classList.add('open');
-        }
-        function closeWaModal() {
-            document.getElementById('waModal').classList.remove('open');
-        }
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeWaModal();
-        });
 
         /* --- NAVEGAÇÃO ENTRE ABAS --- */
         function switchTab(event, tabId) {
