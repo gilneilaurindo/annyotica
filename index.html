@@ -35,7 +35,7 @@
             --rose-gold-dark: #c0916d;
             --text-main: #fcfcfc;
             --text-muted: #b3b3b3;
-            --transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+            --transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
         }
 
         * {
@@ -136,19 +136,20 @@
         /* --- HEADER & LOGO --- */
         .header {
             text-align: center;
-            padding: 22px 16px 14px 16px;
+            padding: 20px 16px 13px 16px;
             flex-shrink: 0;
             border-bottom: 1px solid rgba(254, 241, 229, 0.07);
         }
         .logo-img-container {
             width: 100%;
-            max-width: 215px;
-            margin: 0 auto 10px auto;
+            max-width: 210px;
+            height: 54px;
+            margin: 0 auto 8px auto;
             display: flex;
             justify-content: center;
             align-items: center;
         }
-        .logo-img { width: 100%; height: auto; object-fit: contain; display: block; }
+        .logo-img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
         .slogan {
             font-size: clamp(8.8px, 2.4vw, 9.8px);
@@ -162,7 +163,7 @@
             color: var(--rose-gold);
             font-weight: 600;
             display: block;
-            margin-top: 3px;
+            margin-top: 2px;
             letter-spacing: 1px;
         }
 
@@ -171,7 +172,7 @@
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 4px;
-            margin: 12px 12px 14px 12px;
+            margin: 12px 12px 12px 12px;
             flex-shrink: 0;
             background: rgba(20, 20, 24, 0.78);
             padding: 4px;
@@ -182,7 +183,8 @@
             background: transparent;
             border: 1px solid transparent;
             color: var(--text-muted);
-            padding: 10px 2px;
+            height: 36px;
+            padding: 0 2px;
             border-radius: 10px;
             font-size: clamp(8px, 2.2vw, 9.2px);
             font-weight: 600;
@@ -206,19 +208,15 @@
         /* --- CONTEÚDO DAS ABAS --- */
         .tab-content {
             display: none;
-            padding: 0 12px 18px 12px;
+            padding: 0 12px 16px 12px;
             flex: 1;
-            animation: slideUpFade 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            contain: layout style;
         }
-        .tab-content.active { display: flex; flex-direction: column; gap: 11px; }
-        @keyframes slideUpFade {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        .tab-content.active { display: flex; flex-direction: column; gap: 10px; }
 
-        /* Feedback tátil sem alterar tamanho */
+        /* Feedback tátil sem alterar tamanho ou layout */
         .press-glow {
-            box-shadow: 0 0 0 2px rgba(254, 241, 229, 0.55), 0 0 20px rgba(229, 190, 158, 0.38) !important;
+            box-shadow: 0 0 0 2px rgba(254, 241, 229, 0.6), 0 0 18px rgba(229, 190, 158, 0.42) !important;
             filter: brightness(1.08);
         }
 
@@ -233,7 +231,7 @@
             align-items: center;
             justify-content: center;
             gap: 7px;
-            min-height: 46px;
+            height: 44px;
             padding: 0 10px;
             border-radius: 13px;
             background: rgba(20, 20, 24, 0.68);
@@ -251,18 +249,23 @@
         }
         .btn-outline-clean:hover { background: rgba(229, 190, 158, 0.16); border-color: var(--rose-gold); }
 
+        /* Espaço reservado fixo para feedback (sem empurrar layout) */
         .share-feedback {
             font-size: 9.5px;
             color: var(--rose-gold);
             text-align: center;
-            min-height: 14px;
+            height: 14px;
+            line-height: 14px;
             letter-spacing: 0.5px;
             opacity: 0;
-            transition: opacity 0.25s ease;
+            transition: opacity 0.22s ease;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
         }
         .share-feedback.show { opacity: 1; }
 
-        /* --- CARDS DE UNIDADE COM WHATSAPP + ROTA --- */
+        /* --- CARDS DE UNIDADE COM FOTO + WHATSAPP + ROTA --- */
         .unit-list-label {
             font-size: 9px;
             color: var(--text-muted);
@@ -275,28 +278,67 @@
             background: var(--surface-card);
             border: 1px solid rgba(229, 190, 158, 0.18);
             border-radius: 16px;
-            padding: 13px;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            transition: var(--transition);
+            contain: layout style;
             transform: none !important;
         }
-        .unit-card:hover { border-color: rgba(229, 190, 158, 0.38); }
-        .unit-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-        .unit-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .unit-name-row i { color: var(--rose-gold); font-size: 12px; }
-        .card-title { font-size: 11px; color: var(--rose-gold-light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-        .unit-tag {
-            font-size: 7.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px;
-            color: var(--rose-gold); background: rgba(229, 190, 158, 0.12);
-            border: 1px solid rgba(229, 190, 158, 0.25); padding: 2px 7px; border-radius: 999px;
+        .unit-photo-box {
+            position: relative;
+            width: 100%;
+            height: 104px;
+            background: #101013;
+            overflow: hidden;
+            flex-shrink: 0;
         }
-        .card-text { font-size: 9.8px; color: var(--text-muted); line-height: 1.4; }
+        .unit-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+        .unit-photo-box::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(20, 20, 24, 0.85) 0%, rgba(20, 20, 24, 0.12) 65%);
+            pointer-events: none;
+        }
+        .unit-photo-badge {
+            position: absolute;
+            left: 10px;
+            bottom: 8px;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: var(--rose-gold-light);
+            background: rgba(20, 20, 24, 0.82);
+            border: 1px solid rgba(229, 190, 158, 0.34);
+            padding: 3px 8px;
+            border-radius: 999px;
+        }
+        .unit-body {
+            padding: 11px 12px 12px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .unit-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .unit-name-row { display: flex; align-items: center; gap: 6px; }
+        .unit-name-row i { color: var(--rose-gold); font-size: 12px; flex-shrink: 0; }
+        .card-title { font-size: 10.8px; color: var(--rose-gold-light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .card-text { font-size: 9.5px; color: var(--text-muted); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
         .unit-actions {
             display: grid;
-            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+            grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
             gap: 8px;
         }
         .btn-wa-unit {
@@ -304,9 +346,9 @@
             align-items: center;
             justify-content: center;
             gap: 7px;
-            min-height: 44px;
+            height: 42px;
             padding: 0 10px;
-            border-radius: 12px;
+            border-radius: 11px;
             background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 52%, var(--rose-gold-dark) 100%);
             color: var(--bg-deep);
             font-size: clamp(9px, 2.5vw, 10px);
@@ -326,9 +368,9 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            min-height: 44px;
+            height: 42px;
             padding: 0 10px;
-            border-radius: 12px;
+            border-radius: 11px;
             background: rgba(229, 190, 158, 0.11);
             border: 1px solid rgba(229, 190, 158, 0.30);
             color: var(--rose-gold-light);
@@ -355,7 +397,7 @@
         }
 
         .parallax-slider-container {
-            position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 175px; max-height: 225px;
+            position: relative; width: 100%; height: 196px;
             border-radius: 16px; overflow: hidden;
             border: 1px solid rgba(229, 190, 158, 0.24);
             box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
@@ -436,7 +478,7 @@
             border-radius: 18px;
             padding: 22px 16px 30px 16px;
             position: relative;
-            min-height: 184px;
+            height: 196px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -518,7 +560,7 @@
             <button type="button" class="tab" data-haptic="tab" onclick="switchTab(event, 'site')">Site</button>
         </nav>
 
-        <!-- ABA 1: ATENDIMENTO LIMPO & ASSERTIVO -->
+        <!-- ABA 1: ATENDIMENTO LIMPO & ASSERTIVO COM FOTOS DAS LOJAS -->
         <section id="tab-atendimento" class="tab-content active">
             <div class="quick-actions-row">
                 <a href="https://instagram.com/annyoticaof" target="_blank" rel="noopener noreferrer" class="btn-outline-clean" data-haptic="action">
@@ -537,43 +579,53 @@
 
             <!-- Unidade 1: Limoeiro do Norte - CE -->
             <div class="unit-card">
-                <div class="unit-info">
-                    <div class="unit-name-row">
-                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                        <span class="card-title">Limoeiro do Norte</span>
-                        <span class="unit-tag">Matriz</span>
-                    </div>
-                    <p class="card-text">Av. Dom Aureliano Matos, Nº 2388, Centro</p>
+                <div class="unit-photo-box">
+                    <img src="https://drive.google.com/thumbnail?id=1bxL1VIrJ38U8vUuEcP0N3bjYqK5w_Nqc&sz=w1200" alt="Fachada Anny Ótica Limoeiro do Norte - CE" loading="eager">
+                    <span class="unit-photo-badge"><i class="fa-solid fa-store" aria-hidden="true"></i> Matriz &bull; CE</span>
                 </div>
-                <div class="unit-actions">
-                    <a href="https://wa.me/5588981728607?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20na%20unidade%20de%20Limoeiro%20do%20Norte%20-%20CE." target="_blank" rel="noopener noreferrer" class="btn-wa-unit" data-haptic="action">
-                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                        WhatsApp
-                    </a>
-                    <a href="https://maps.google.com/?q=Av.+Dom+Aureliano+Matos,+2388,+Limoeiro+do+Norte+-+CE" target="_blank" rel="noopener noreferrer" class="btn-gps-mini" data-haptic="nav">
-                        <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Rota
-                    </a>
+                <div class="unit-body">
+                    <div class="unit-info">
+                        <div class="unit-name-row">
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            <span class="card-title">Limoeiro do Norte</span>
+                        </div>
+                        <p class="card-text">Av. Dom Aureliano Matos, Nº 2388, Centro</p>
+                    </div>
+                    <div class="unit-actions">
+                        <a href="https://wa.me/5588981728607?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20na%20unidade%20de%20Limoeiro%20do%20Norte%20-%20CE." target="_blank" rel="noopener noreferrer" class="btn-wa-unit" data-haptic="action">
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://maps.google.com/?q=Av.+Dom+Aureliano+Matos,+2388,+Limoeiro+do+Norte+-+CE" target="_blank" rel="noopener noreferrer" class="btn-gps-mini" data-haptic="nav">
+                            <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Rota
+                        </a>
+                    </div>
                 </div>
             </div>
 
             <!-- Unidade 2: São Miguel - RN -->
             <div class="unit-card">
-                <div class="unit-info">
-                    <div class="unit-name-row">
-                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                        <span class="card-title">São Miguel - RN</span>
-                        <span class="unit-tag">Unidade</span>
-                    </div>
-                    <p class="card-text">Comercial Andrade — São Miguel/RN</p>
+                <div class="unit-photo-box">
+                    <img src="https://drive.google.com/thumbnail?id=1soGl975ekoH-JQlLyLrjHzfn0_yxgg4h&sz=w1200" alt="Fachada Anny Ótica São Miguel - RN" loading="eager">
+                    <span class="unit-photo-badge"><i class="fa-solid fa-store" aria-hidden="true"></i> Unidade &bull; RN</span>
                 </div>
-                <div class="unit-actions">
-                    <a href="https://wa.me/5584996076203?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20na%20unidade%20de%20São%20Miguel%20-%20RN." target="_blank" rel="noopener noreferrer" class="btn-wa-unit" data-haptic="action">
-                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                        WhatsApp
-                    </a>
-                    <a href="https://maps.google.com/?q=Comercial+Andrade+Sao+Miguel+RN" target="_blank" rel="noopener noreferrer" class="btn-gps-mini" data-haptic="nav">
-                        <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Rota
-                    </a>
+                <div class="unit-body">
+                    <div class="unit-info">
+                        <div class="unit-name-row">
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            <span class="card-title">São Miguel - RN</span>
+                        </div>
+                        <p class="card-text">Comercial Andrade — São Miguel/RN</p>
+                    </div>
+                    <div class="unit-actions">
+                        <a href="https://wa.me/5584996076203?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20na%20unidade%20de%20São%20Miguel%20-%20RN." target="_blank" rel="noopener noreferrer" class="btn-wa-unit" data-haptic="action">
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://maps.google.com/?q=Comercial+Andrade+Sao+Miguel+RN" target="_blank" rel="noopener noreferrer" class="btn-gps-mini" data-haptic="nav">
+                            <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Rota
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
