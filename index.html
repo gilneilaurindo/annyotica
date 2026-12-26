@@ -14,17 +14,16 @@
     <style>
         :root {
             --bg-deep: #141416;
-            --surface-glass: rgba(28, 28, 32, 0.90);
-            --surface-card: rgba(20, 20, 24, 0.96);
+            --surface-glass: rgba(28, 28, 32, 0.88);
+            --surface-card: rgba(20, 20, 24, 0.94);
             --rose-gold: #e5be9e;
             --rose-gold-light: #fef1e5;
             --rose-gold-dark: #c0916d;
             --text-main: #fcfcfc;
             --text-muted: #b3b3b3;
-            --transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
-        /* CORREÇÃO: era '-' e agora é '*' */
         * {
             margin: 0;
             padding: 0;
@@ -56,22 +55,31 @@
             body { align-items: center; padding: 20px; }
         }
 
+        /* --- PARTÍCULAS ATRÁS E NA FRENTE (SEM BLOQUEAR TOQUES) --- */
         .particles-bg {
             position: fixed; inset: 0; z-index: 1;
-            background: radial-gradient(ellipse 85% 55% at 50% 0%, rgba(229, 190, 158, 0.14) 0%, transparent 72%), var(--bg-deep);
+            background: radial-gradient(ellipse 85% 55% at 50% 0%, rgba(229, 190, 158, 0.16) 0%, transparent 72%), var(--bg-deep);
             pointer-events: none; overflow: hidden;
         }
-        .particles-front { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
-        .particle-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+        .particles-front {
+            position: fixed; inset: 0; z-index: 25;
+            pointer-events: none; overflow: hidden;
+        }
+        .particle-canvas {
+            position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none;
+        }
 
+        /* --- CONTAINER PRINCIPAL --- */
         .app-wrapper {
-            width: 100%; max-width: 440px; min-width: 0;
+            width: 100%; max-width: 430px; min-width: 0;
             background: var(--surface-glass);
-            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
             border-radius: 22px;
             border: 1px solid rgba(229, 190, 158, 0.24);
-            box-shadow: 0 20px 54px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(254, 241, 229, 0.12);
-            display: flex; flex-direction: column; position: relative; z-index: 10; overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.78), inset 0 1px 0 rgba(254, 241, 229, 0.12);
+            display: flex; flex-direction: column; position: relative; z-index: 10;
+            overflow: hidden;
+            animation: appFadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         @media (min-width: 520px) {
@@ -79,76 +87,103 @@
             .app-wrapper::-webkit-scrollbar { display: none; }
         }
 
-        .header { text-align: center; padding: 20px 16px 14px; flex-shrink: 0; border-bottom: 1px solid rgba(254, 241, 229, 0.08); }
-        .logo-img-container { width: 100%; max-width: 210px; min-height: 50px; margin: 0 auto 8px; display: flex; justify-content: center; align-items: center; }
-        .logo-img { width: 100%; height: auto; max-height: 60px; object-fit: contain; display: block; }
-        .slogan { font-size: clamp(9px, 2.6vw, 10px); color: var(--text-muted); letter-spacing: 0.9px; text-transform: uppercase; line-height: 1.45; }
+        @keyframes appFadeIn {
+            from { opacity: 0; transform: translateY(22px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* --- HEADER & LOGO COM PARTÍCULAS EM VOLTA --- */
+        .header {
+            text-align: center; padding: 22px 16px 14px; flex-shrink: 0;
+            border-bottom: 1px solid rgba(254, 241, 229, 0.08);
+            position: relative;
+        }
+        .logo-stage {
+            position: relative; width: 100%; max-width: 240px; min-height: 62px;
+            margin: 0 auto 10px; display: flex; justify-content: center; align-items: center;
+        }
+        .logo-img {
+            width: 100%; height: auto; max-height: 64px; object-fit: contain; display: block;
+            position: relative; z-index: 2;
+            filter: drop-shadow(0 0 8px rgba(229, 190, 158, 0.38));
+            animation: glowPulse 3s ease-in-out infinite alternate;
+        }
+        @keyframes glowPulse {
+            0% { filter: drop-shadow(0 0 5px rgba(229, 190, 158, 0.35)); }
+            100% { filter: drop-shadow(0 0 14px rgba(254, 241, 229, 0.72)); }
+        }
+
+        .slogan {
+            font-size: clamp(9px, 2.6vw, 10px); color: var(--text-muted);
+            letter-spacing: 1px; text-transform: uppercase; line-height: 1.45; font-weight: 500;
+        }
         .slogan span { color: var(--rose-gold); font-weight: 600; display: block; margin-top: 3px; }
 
+        /* --- ABAS EM GRID (SEM ROLAGEM LATERAL) --- */
         .tabs {
-            display: flex; gap: 4px; margin: 12px; flex-shrink: 0;
-            background: rgba(20, 20, 24, 0.85); padding: 4px; border-radius: 14px;
-            border: 1px solid rgba(229, 190, 158, 0.18); overflow-x: auto; scrollbar-width: none;
-            -webkit-overflow-scrolling: touch;
+            display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+            margin: 12px 12px 14px; flex-shrink: 0;
+            background: rgba(0, 0, 0, 0.28); padding: 5px; border-radius: 14px;
+            border: 1px solid rgba(229, 190, 158, 0.16);
         }
-        .tabs::-webkit-scrollbar { display: none; }
         .tab {
-            flex: 1 0 auto; min-width: 72px; background: transparent; border: 1px solid transparent;
-            color: var(--text-muted); min-height: 40px; padding: 6px 10px; border-radius: 10px;
-            font-size: clamp(8.5px, 2.3vw, 9.5px); font-weight: 600; letter-spacing: 0.4px;
-            text-transform: uppercase; cursor: pointer; transition: var(--transition); white-space: nowrap;
-        }
-        @media (min-width: 440px) {
-            .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow-x: visible; }
-            .tab { min-width: 0; padding: 6px 4px; }
+            background: transparent; border: 1px solid transparent;
+            color: var(--text-muted); min-height: 40px; padding: 6px 2px; border-radius: 10px;
+            font-size: clamp(8.2px, 2.3vw, 9.5px); font-weight: 700; letter-spacing: 0.4px;
+            text-transform: uppercase; cursor: pointer; transition: var(--transition);
+            text-align: center; white-space: nowrap;
         }
         .tab.active {
             background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 55%, var(--rose-gold-dark) 100%);
-            color: var(--bg-deep); font-weight: 700;
+            color: var(--bg-deep);
+            box-shadow: 0 4px 14px rgba(229, 190, 158, 0.22);
         }
 
-        .tab-content { display: none; padding: 0 12px 18px; flex: 1; }
+        /* --- CONTEÚDO --- */
+        .tab-content { display: none; padding: 0 12px 18px; animation: slideUpFade 0.35s ease forwards; }
         .tab-content.active { display: flex; flex-direction: column; gap: 12px; }
-
-        @keyframes mobileLightPulse {
-            0% {
-                box-shadow: 0 0 0 0 rgba(254, 241, 229, 0.85), 0 0 22px rgba(229, 190, 158, 0.72);
-                filter: brightness(1.15);
-            }
-            100% {
-                box-shadow: 0 0 0 8px rgba(254, 241, 229, 0), 0 0 0 rgba(229, 190, 158, 0);
-                filter: brightness(1);
-            }
-        }
-        .press-glow {
-            animation: mobileLightPulse 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            border-color: var(--rose-gold-light) !important;
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .btn-consulta-cta {
+        /* --- BOTÕES PRINCIPAIS COM SHINE --- */
+        .whatsapp-stack { display: flex; flex-direction: column; gap: 8px; }
+
+        .btn-primary {
             display: flex; align-items: center; justify-content: center; gap: 8px;
-            width: 100%; min-height: 48px; padding: 12px; border-radius: 14px; border: 1px solid rgba(254, 241, 229, 0.35);
-            background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 55%, var(--rose-gold-dark) 100%);
-            color: var(--bg-deep); font-family: inherit; font-size: clamp(10px, 2.8vw, 11px);
-            font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; cursor: pointer;
-            box-shadow: 0 0 16px rgba(229, 190, 158, 0.24);
+            background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 52%, var(--rose-gold-dark) 100%);
+            color: var(--bg-deep); min-height: 48px; padding: 12px 14px; border-radius: 13px;
+            font-weight: 700; font-size: clamp(9.5px, 2.7vw, 11px); letter-spacing: 0.6px;
+            text-transform: uppercase; text-decoration: none;
+            box-shadow: 0 6px 18px rgba(229, 190, 158, 0.25); transition: var(--transition);
+            position: relative; overflow: hidden; border: none; cursor: pointer;
         }
+        .btn-primary::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.45), transparent);
+            transform: skewX(-25deg); animation: buttonShine 4.5s infinite;
+        }
+        @keyframes buttonShine { 0% { left: -100%; } 22%, 100% { left: 200%; } }
+        .btn-primary:active { transform: scale(0.97); }
 
         .quick-actions-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
         .btn-outline-clean {
             display: flex; align-items: center; justify-content: center; gap: 6px;
-            min-height: 44px; padding: 8px 10px; border-radius: 13px;
-            background: rgba(20, 20, 24, 0.78); border: 1px solid rgba(229, 190, 158, 0.32);
+            min-height: 44px; padding: 8px 10px; border-radius: 12px;
+            background: rgba(229, 190, 158, 0.08); border: 1px solid rgba(229, 190, 158, 0.3);
             color: var(--rose-gold-light); font-family: inherit; font-weight: 600;
             font-size: clamp(9px, 2.6vw, 10px); letter-spacing: 0.5px; text-transform: uppercase;
-            text-decoration: none; cursor: pointer;
+            text-decoration: none; cursor: pointer; transition: var(--transition);
         }
+        .btn-outline-clean:active { transform: scale(0.97); background: rgba(229, 190, 158, 0.18); }
 
         .share-feedback { font-size: 9.5px; color: var(--rose-gold); text-align: center; min-height: 14px; opacity: 0; transition: opacity 0.22s ease; }
         .share-feedback.show { opacity: 1; }
 
         .unit-list-label { font-size: 9.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.3px; font-weight: 600; padding-left: 2px; }
 
+        /* --- CARDS DAS LOJAS --- */
         .unit-card {
             background: var(--surface-card); border: 1px solid rgba(229, 190, 158, 0.18);
             border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
@@ -163,8 +198,8 @@
         }
         .unit-body { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
         .unit-name-row { display: flex; align-items: center; gap: 6px; }
-        .unit-name-row i { color: var(--rose-gold); font-size: 12px; }
-        .card-title { font-size: clamp(10.5px, 3vw, 11.5px); color: var(--rose-gold-light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+        .unit-name-row i { color: var(--rose-gold); font-size: 13px; }
+        .card-title { font-size: clamp(10.5px, 3vw, 11.5px); color: var(--rose-gold-light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
         .card-text { font-size: clamp(9.5px, 2.7vw, 10.5px); color: var(--text-muted); line-height: 1.45; }
 
         .unit-actions { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px; }
@@ -172,209 +207,193 @@
             display: flex; align-items: center; justify-content: center; gap: 6px;
             min-height: 44px; padding: 8px 10px; border-radius: 11px;
             font-size: clamp(9px, 2.6vw, 10px); font-weight: 700; letter-spacing: 0.4px;
-            text-transform: uppercase; text-decoration: none;
+            text-transform: uppercase; text-decoration: none; transition: var(--transition);
         }
         .btn-wa-unit {
             background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 52%, var(--rose-gold-dark) 100%);
-            color: var(--bg-deep); border: 1px solid rgba(254, 241, 229, 0.35);
+            color: var(--bg-deep);
         }
         .btn-gps-mini {
-            background: rgba(229, 190, 158, 0.11); border: 1px solid rgba(229, 190, 158, 0.32);
+            background: rgba(229, 190, 158, 0.12); border: 1px solid rgba(229, 190, 158, 0.34);
             color: var(--rose-gold-light); font-weight: 600;
         }
+        .btn-wa-unit:active, .btn-gps-mini:active { transform: scale(0.97); }
 
-        .consulta-card { background: var(--surface-card); border: 1px solid rgba(229, 190, 158, 0.22); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-        .consulta-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-        .consulta-badge { font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--rose-gold); background: rgba(229, 190, 158, 0.12); border: 1px solid rgba(229, 190, 158, 0.25); padding: 3px 8px; border-radius: 999px; }
-        .consulta-address { font-size: clamp(9.5px, 2.8vw, 10.5px); color: var(--text-muted); line-height: 1.45; }
-        .btn-wa-full {
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-            width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 12px;
-            background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 52%, var(--rose-gold-dark) 100%);
-            color: var(--bg-deep); border: 1px solid rgba(254, 241, 229, 0.35);
-            font-size: clamp(9.5px, 2.7vw, 10.5px); font-weight: 700; letter-spacing: 0.5px;
-            text-transform: uppercase; text-decoration: none;
+        /* --- SLIDER PARALLAX COM DESFOQUE E SWIPE --- */
+        .slider-title {
+            font-size: 10px; color: var(--rose-gold); text-transform: uppercase; letter-spacing: 1.2px;
+            font-weight: 600; display: flex; align-items: center; justify-content: space-between;
         }
-
-        .slider-title { font-size: 10px; color: var(--rose-gold); text-transform: uppercase; letter-spacing: 1.1px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; }
         .parallax-slider-container {
             position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 360px;
-            border-radius: 16px; overflow: hidden; border: 1px solid rgba(229, 190, 158, 0.24);
+            border-radius: 16px; overflow: hidden;
+            border: 1px solid rgba(229, 190, 158, 0.28); box-shadow: 0 8px 24px rgba(0,0,0,0.55);
         }
         @media (min-width: 520px) {
             .parallax-slider-container { aspect-ratio: 16 / 10; max-height: 250px; }
         }
-        .parallax-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 0.45s ease; display: flex; align-items: flex-end; padding: 12px; }
-        .parallax-slide.portrait { background-position: center 20%; }
-        .parallax-slide.active { opacity: 1; z-index: 2; }
-        .parallax-tag { position: relative; z-index: 3; font-size: 9px; font-weight: 600; color: var(--rose-gold-light); text-transform: uppercase; letter-spacing: 0.8px; background: rgba(20, 20, 24, 0.82); padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(229, 190, 158, 0.28); }
-        .slider-controls { position: absolute; top: 50%; width: 100%; display: flex; justify-content: space-between; transform: translateY(-50%); z-index: 10; padding: 0 8px; pointer-events: none; }
-        .slider-btn { background: rgba(20, 20, 24, 0.84); border: 1px solid rgba(229, 190, 158, 0.35); color: var(--rose-gold-light); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; pointer-events: auto; font-size: 11px; }
-        .parallax-dots { position: absolute; bottom: 13px; right: 13px; z-index: 10; display: flex; gap: 5px; }
-        .p-dot { width: 6px; height: 6px; border-radius: 999px; border: none; cursor: pointer; background: rgba(252, 252, 252, 0.35); }
+        .parallax-slide {
+            position: absolute; inset: 0; background-size: cover; background-position: center 20%;
+            opacity: 0; filter: blur(8px) scale(1.08); transform: scale(1.04);
+            transition: opacity 0.65s ease, filter 0.65s ease, transform 0.8s ease-out;
+            display: flex; align-items: flex-end; padding: 12px;
+        }
+        .parallax-slide.active { opacity: 1; filter: blur(0px) scale(1); transform: scale(1); z-index: 2; }
+        .parallax-slide::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.82), transparent 55%); z-index: 1;
+        }
+        .parallax-tag {
+            position: relative; z-index: 3; font-size: 9.5px; font-weight: 700; color: var(--rose-gold-light);
+            text-transform: uppercase; letter-spacing: 1px; background: rgba(20, 20, 24, 0.78);
+            padding: 5px 11px; border-radius: 8px; border: 1px solid rgba(229, 190, 158, 0.34);
+            backdrop-filter: blur(8px);
+        }
+        .slider-controls {
+            position: absolute; top: 50%; width: 100%; display: flex; justify-content: space-between;
+            transform: translateY(-50%); z-index: 10; padding: 0 8px; pointer-events: none;
+        }
+        .slider-btn {
+            background: rgba(20, 20, 24, 0.84); border: 1px solid rgba(229, 190, 158, 0.4);
+            color: var(--rose-gold-light); width: 34px; height: 34px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; pointer-events: auto; font-size: 11px;
+        }
+        .parallax-dots { position: absolute; bottom: 14px; right: 12px; z-index: 10; display: flex; gap: 5px; }
+        .p-dot { width: 6px; height: 6px; border-radius: 999px; border: none; cursor: pointer; background: rgba(252,252,252,0.35); transition: var(--transition); }
         .p-dot.active { width: 16px; background: var(--rose-gold); }
 
-        @keyframes scrollCircleMarquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+        /* --- AVALIAÇÕES --- */
+        .review-carousel {
+            background: var(--surface-card); border: 1px dashed rgba(229, 190, 158, 0.35);
+            border-radius: 16px; padding: 22px 16px 32px; position: relative; min-height: 170px;
+            display: flex; align-items: center; justify-content: center; text-align: center;
         }
-        .circle-slider-wrapper { margin-top: 6px; }
-        .circle-marquee { width: 100%; overflow: hidden; padding: 6px 0; }
-        .circle-marquee-content { display: flex; gap: 10px; width: max-content; animation: scrollCircleMarquee 32s linear infinite; }
-        .client-profile-link { text-decoration: none; color: inherit; }
-        .client-profile-card { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 78px; text-align: center; }
-        .client-avatar-wrap {
-            position: relative; width: 54px; height: 54px; border-radius: 50%;
-            border: 1.5px solid rgba(229, 190, 158, 0.82); padding: 2px;
-            overflow: hidden; background: var(--surface-card);
-            display: flex; align-items: center; justify-content: center;
-        }
-        .client-avatar-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 20%; display: block; }
-        .client-fallback { display: none; font-size: 12px; font-weight: 700; color: var(--rose-gold-light); }
-        .client-avatar-wrap.is-fallback .client-avatar-img { display: none; }
-        .client-avatar-wrap.is-fallback .client-fallback { display: flex; }
-        .client-handle { font-size: 8px; color: var(--text-muted); line-height: 1.25; overflow-wrap: anywhere; width: 100%; }
-
-        .review-carousel { background: var(--surface-card); border: 1px solid rgba(229, 190, 158, 0.22); border-radius: 18px; padding: 20px 14px 30px; position: relative; min-height: 165px; display: flex; align-items: center; justify-content: center; text-align: center; }
-        .review-slide { display: none; width: 100%; flex-direction: column; align-items: center; gap: 6px; }
+        .review-slide { display: none; width: 100%; flex-direction: column; align-items: center; gap: 7px; }
         .review-slide.active { display: flex; }
         .stars { color: var(--rose-gold); font-size: 10px; letter-spacing: 2px; }
-        .review-text { font-size: clamp(10.5px, 2.9vw, 11.5px); font-style: italic; color: var(--text-main); line-height: 1.5; }
-        .review-author { font-size: 9.5px; color: var(--rose-gold); font-weight: 600; }
-        .carousel-indicators { position: absolute; bottom: 10px; display: flex; gap: 5px; }
-        .dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(252, 252, 252, 0.22); cursor: pointer; }
-        .dot.active { background: var(--rose-gold); width: 14px; border-radius: 3px; }
+        .review-text { font-size: clamp(10.5px, 2.9vw, 11.5px); font-style: italic; color: var(--text-main); line-height: 1.5; font-weight: 300; }
+        .review-author { font-size: 9.5px; color: var(--rose-gold); font-weight: 600; text-transform: uppercase; letter-spacing: 0.7px; }
+        .carousel-indicators { position: absolute; bottom: 12px; display: flex; gap: 5px; }
+        .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.22); cursor: pointer; transition: var(--transition); }
+        .dot.active { background: var(--rose-gold); width: 16px; border-radius: 3px; }
 
-        .construction-ui { text-align: center; padding: 28px 14px; background: var(--surface-card); border-radius: 18px; border: 1px solid rgba(229, 190, 158, 0.16); }
-        .footer { text-align: center; padding: 14px; font-size: 8.5px; color: var(--text-muted); letter-spacing: 1.2px; text-transform: uppercase; border-top: 1px solid rgba(254, 241, 229, 0.08); flex-shrink: 0; }
+        /* --- SITE EM CONSTRUÇÃO --- */
+        .construction-ui { text-align: center; padding: 30px 16px; background: rgba(0,0,0,0.3); border-radius: 16px; border: 1px solid rgba(255,255,255,0.06); }
+        .gears-icon-wrapper { font-size: 28px; color: var(--rose-gold); margin-bottom: 14px; display: flex; justify-content: center; gap: 6px; animation: gearRotate 6s linear infinite; }
+        @keyframes gearRotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .loading-bar-wrapper { width: 100%; height: 3px; background: rgba(255,255,255,0.1); margin-top: 20px; position: relative; overflow: hidden; border-radius: 3px; }
+        .loading-bar-fill { position: absolute; left: 0; top: 0; height: 100%; width: 40%; background: var(--rose-gold); animation: loadingProgress 2s infinite ease-in-out; }
+        @keyframes loadingProgress { 0% { left: -40%; } 100% { left: 100%; } }
+
+        .footer {
+            text-align: center; padding: 14px; font-size: 8.5px; color: var(--text-muted);
+            letter-spacing: 1.4px; text-transform: uppercase; border-top: 1px solid rgba(255,255,255,0.06);
+        }
     </style>
 </head>
 <body>
+
+    <!-- PARTÍCULAS ATRÁS -->
     <div class="particles-bg"><canvas id="particleCanvasBack" class="particle-canvas"></canvas></div>
+    <!-- PARTÍCULAS NA FRENTE (PASSANDO PELA LOGO E BORDAS) -->
     <div class="particles-front"><canvas id="particleCanvasFront" class="particle-canvas"></canvas></div>
 
     <div class="app-wrapper">
         <header class="header">
-            <div class="logo-img-container">
-                <img src="https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/LOGO%20aNNE.png" alt="Anny Ótica Logo" class="logo-img" decoding="async">
+            <div class="logo-stage">
+                <img src="https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/LOGO%20aNNE.png" alt="Anny Ótica Logo" class="logo-img">
             </div>
             <p class="slogan">Cuidar da sua visão é o nosso maior compromisso. <span>Há mais de 10 anos transformando olhares</span></p>
         </header>
 
         <nav class="tabs">
-            <button type="button" class="tab active" data-tab-btn="atendimento" onclick="activateTab('atendimento')">Início</button>
-            <button type="button" class="tab" data-tab-btn="consulta" onclick="activateTab('consulta')">Consulta</button>
-            <button type="button" class="tab" data-tab-btn="vitrine" onclick="activateTab('vitrine')">Vitrine</button>
-            <button type="button" class="tab" data-tab-btn="experiencia" onclick="activateTab('experiencia')">Avaliações</button>
-            <button type="button" class="tab" data-tab-btn="site" onclick="activateTab('site')">Site</button>
+            <button type="button" class="tab active" data-tab="atendimento" onclick="switchTab(event, 'atendimento')">Início</button>
+            <button type="button" class="tab" data-tab="vitrine" onclick="switchTab(event, 'vitrine')">Vitrine</button>
+            <button type="button" class="tab" data-tab="experiencia" onclick="switchTab(event, 'experiencia')">Avaliações</button>
+            <button type="button" class="tab" data-tab="site" onclick="switchTab(event, 'site')">Site</button>
         </nav>
 
+        <!-- ABA 1: INÍCIO / LOJAS -->
         <section id="tab-atendimento" class="tab-content active">
-            <button type="button" class="btn-consulta-cta" onclick="activateTab('consulta')">
-                <i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Marcar Consulta
-            </button>
-
             <div class="quick-actions-row">
-                <a href="https://instagram.com/annyoticaof" target="_blank" rel="noopener noreferrer" class="btn-outline-clean">
-                    <i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram
+                <a href="https://instagram.com/annyoticaof" target="_blank" rel="noopener noreferrer" class="btn-outline-clean" onclick="vibrateDevice()">
+                    <i class="fa-brands fa-instagram"></i> Instagram
                 </a>
-                <button type="button" class="btn-outline-clean" onclick="shareBoutique(event)">
-                    <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Compartilhar
+                <button type="button" class="btn-outline-clean" onclick="shareBoutique()">
+                    <i class="fa-solid fa-share-nodes"></i> Compartilhar
                 </button>
             </div>
             <div id="shareFeedback" class="share-feedback">Link copiado para compartilhar!</div>
 
-            <div class="unit-list-label">Nossas Lojas</div>
+            <div class="unit-list-label">Nossas Unidades</div>
 
+            <!-- Unidade 1: Limoeiro do Norte -->
             <div class="unit-card">
                 <div class="unit-photo-box">
                     <img src="https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/Anny%20fotos/002.png" alt="Fachada Anny Ótica Limoeiro do Norte - CE" decoding="async">
-                    <span class="unit-photo-badge"><i class="fa-solid fa-store" aria-hidden="true"></i> Matriz &bull; CE</span>
+                    <span class="unit-photo-badge"><i class="fa-solid fa-store"></i> Matriz &bull; CE</span>
                 </div>
                 <div class="unit-body">
-                    <div class="unit-info">
-                        <div class="unit-name-row">
-                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                            <span class="card-title">Limoeiro do Norte</span>
-                        </div>
-                        <p class="card-text">Av. Dom Aureliano Matos, Nº 2388, Centro</p>
+                    <div class="unit-name-row">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span class="card-title">Limoeiro do Norte</span>
                     </div>
+                    <p class="card-text">Av. Dom Aureliano Matos, Nº 2388, Centro</p>
                     <div class="unit-actions">
-                        <a href="https://wa.me/5588981728607?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20na%20unidade%20de%20Limoeiro%20do%20Norte%20-%20CE." target="_blank" rel="noopener noreferrer" class="btn-wa-unit">
-                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
+                        <a href="https://wa.me/5588981728607?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20na%20unidade%20de%20Limoeiro%20do%20Norte%20-%20CE." target="_blank" rel="noopener noreferrer" class="btn-wa-unit" onclick="vibrateDevice()">
+                            <i class="fa-brands fa-whatsapp"></i> WhatsApp
                         </a>
-                        <a href="https://maps.google.com/?q=Av.+Dom+Aureliano+Matos,+2388,+Limoeiro+do+Norte+-+CE" target="_blank" rel="noopener noreferrer" class="btn-gps-mini">
-                            <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Rota
+                        <a href="https://maps.google.com/?q=Av.+Dom+Aureliano+Matos,+2388,+Limoeiro+do+Norte+-+CE" target="_blank" rel="noopener noreferrer" class="btn-gps-mini" onclick="vibrateDevice()">
+                            <i class="fa-solid fa-diamond-turn-right"></i> Rota
                         </a>
                     </div>
                 </div>
             </div>
 
+            <!-- Unidade 2: São Miguel -->
             <div class="unit-card">
                 <div class="unit-photo-box">
                     <img src="https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/Anny%20fotos/01.png" alt="Fachada Anny Ótica São Miguel - RN" decoding="async">
-                    <span class="unit-photo-badge"><i class="fa-solid fa-store" aria-hidden="true"></i> Unidade &bull; RN</span>
+                    <span class="unit-photo-badge"><i class="fa-solid fa-store"></i> Unidade &bull; RN</span>
                 </div>
                 <div class="unit-body">
-                    <div class="unit-info">
-                        <div class="unit-name-row">
-                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                            <span class="card-title">São Miguel - RN</span>
-                        </div>
-                        <p class="card-text">Comercial Andrade — São Miguel/RN</p>
+                    <div class="unit-name-row">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span class="card-title">São Miguel - RN</span>
                     </div>
+                    <p class="card-text">Comercial Andrade — São Miguel/RN</p>
                     <div class="unit-actions">
-                        <a href="https://wa.me/5584996076203?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20na%20unidade%20de%20São%20Miguel%20-%20RN." target="_blank" rel="noopener noreferrer" class="btn-wa-unit">
-                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
+                        <a href="https://wa.me/5584996076203?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20na%20unidade%20de%20São%20Miguel%20-%20RN." target="_blank" rel="noopener noreferrer" class="btn-wa-unit" onclick="vibrateDevice()">
+                            <i class="fa-brands fa-whatsapp"></i> WhatsApp
                         </a>
-                        <a href="https://maps.google.com/?q=Comercial+Andrade+Sao+Miguel+RN" target="_blank" rel="noopener noreferrer" class="btn-gps-mini">
-                            <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Rota
+                        <a href="https://maps.google.com/?q=Comercial+Andrade+Sao+Miguel+RN" target="_blank" rel="noopener noreferrer" class="btn-gps-mini" onclick="vibrateDevice()">
+                            <i class="fa-solid fa-diamond-turn-right"></i> Rota
                         </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="tab-consulta" class="tab-content">
-            <div class="unit-list-label">Escolha o endereço da unidade</div>
-            <div class="consulta-card">
-                <div class="consulta-header">
-                    <span class="card-title"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Limoeiro do Norte - CE</span>
-                    <span class="consulta-badge">Matriz</span>
-                </div>
-                <p class="consulta-address">Av. Dom Aureliano Matos, Nº 2388, Centro</p>
-                <a href="https://wa.me/5588981728607?text=Olá!%20Gostaria%20de%20marcar%20consulta%20na%20unidade%20de%20Limoeiro%20do%20Norte%20-%20CE." target="_blank" rel="noopener noreferrer" class="btn-wa-full">
-                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Limoeiro do Norte
-                </a>
-            </div>
-            <div class="consulta-card">
-                <div class="consulta-header">
-                    <span class="card-title"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> São Miguel - RN</span>
-                    <span class="consulta-badge">Unidade</span>
-                </div>
-                <p class="consulta-address">Comercial Andrade — São Miguel/RN</p>
-                <a href="https://wa.me/5584996076203?text=Olá!%20Gostaria%20de%20marcar%20consulta%20na%20unidade%20de%20São%20Miguel%20-%20RN." target="_blank" rel="noopener noreferrer" class="btn-wa-full">
-                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp São Miguel
-                </a>
-            </div>
-        </section>
-
+        <!-- ABA 2: VITRINE -->
         <section id="tab-vitrine" class="tab-content">
             <div class="slider-title">
-                <span><i class="fa-solid fa-crown" aria-hidden="true"></i> Coleções Exclusivas</span>
+                <span><i class="fa-solid fa-crown"></i> Coleções Exclusivas</span>
                 <span id="parallaxCounter">1 / 5</span>
             </div>
-            <div class="parallax-slider-container">
+
+            <div class="parallax-slider-container" id="parallaxSlider">
                 <div class="parallax-slide active" style="background-image: url('https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/Anny%20fotos/01.png');"><div class="parallax-tag">01 &bull; Nossa Loja</div></div>
-                <div class="parallax-slide portrait" style="background-image: url('https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/Anny%20fotos/02.png');"><div class="parallax-tag">02 &bull; Coleção Exclusiva</div></div>
-                <div class="parallax-slide portrait" style="background-image: url('https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/Anny%20fotos/03.png');"><div class="parallax-tag">03 &bull; Estilo &amp; Sofisticação</div></div>
-                <div class="parallax-slide portrait" style="background-image: url('https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/Anny%20fotos/04.png');"><div class="parallax-tag">04 &bull; Receituário Exclusivo</div></div>
-                <div class="parallax-slide portrait" style="background-image: url('https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/Anny%20fotos/05.png');"><div class="parallax-tag">05 &bull; Novos Lançamentos</div></div>
+                <div class="parallax-slide" style="background-image: url('https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/Anny%20fotos/02.png');"><div class="parallax-tag">02 &bull; Coleção Exclusiva</div></div>
+                <div class="parallax-slide" style="background-image: url('https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/Anny%20fotos/03.png');"><div class="parallax-tag">03 &bull; Estilo &amp; Sofisticação</div></div>
+                <div class="parallax-slide" style="background-image: url('https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/Anny%20fotos/04.png');"><div class="parallax-tag">04 &bull; Receituário Exclusivo</div></div>
+                <div class="parallax-slide" style="background-image: url('https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/Anny%20fotos/05.png');"><div class="parallax-tag">05 &bull; Novos Lançamentos</div></div>
+
                 <div class="slider-controls">
-                    <button type="button" class="slider-btn" onclick="moveParallax(-1)" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
-                    <button type="button" class="slider-btn" onclick="moveParallax(1)" aria-label="Próximo"><i class="fa-solid fa-chevron-right"></i></button>
+                    <button type="button" class="slider-btn" onclick="moveParallax(-1); vibrateDevice();" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button type="button" class="slider-btn" onclick="moveParallax(1); vibrateDevice();" aria-label="Próximo"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
-                <div class="parallax-dots" id="parallaxDots">
+                <div class="parallax-dots">
                     <button type="button" class="p-dot active" onclick="setParallax(0)"></button>
                     <button type="button" class="p-dot" onclick="setParallax(1)"></button>
                     <button type="button" class="p-dot" onclick="setParallax(2)"></button>
@@ -383,14 +402,12 @@
                 </div>
             </div>
 
-            <div class="circle-slider-wrapper">
-                <div class="slider-title"><i class="fa-solid fa-camera-retro" aria-hidden="true"></i> Nossos Clientes VIP</div>
-                <div class="circle-marquee">
-                    <div class="circle-marquee-content" id="vipMarquee"></div>
-                </div>
-            </div>
+            <a href="https://wa.me/5588981728607?text=Olá!%20Vi%20a%20vitrine%20e%20gostaria%20de%20consultar%20modelos%20disponíveis." target="_blank" rel="noopener noreferrer" class="btn-primary" onclick="vibrateDevice()">
+                <i class="fa-brands fa-whatsapp fa-lg"></i> Consultar Modelos no WhatsApp
+            </a>
         </section>
 
+        <!-- ABA 3: AVALIAÇÕES -->
         <section id="tab-experiencia" class="tab-content">
             <h3 class="slider-title">O que dizem sobre nós</h3>
             <div class="review-carousel">
@@ -435,10 +452,17 @@
             </div>
         </section>
 
+        <!-- ABA 4: SITE EM CONSTRUÇÃO -->
         <section id="tab-site" class="tab-content">
             <div class="construction-ui">
-                <h3 style="font-size: 13px; color: var(--rose-gold-light); margin-bottom: 6px; text-transform: uppercase;">Site em Construção</h3>
-                <p style="font-size: 10.5px; color: var(--text-muted); line-height: 1.5;">Estamos programando um novo espaço online à altura da sua exclusividade.</p>
+                <div class="gears-icon-wrapper">
+                    <i class="fa-solid fa-gear"></i>
+                    <i class="fa-solid fa-gear" style="font-size: 18px; margin-top: 8px;"></i>
+                </div>
+                <h3 style="font-size: 14px; color: var(--rose-gold-light); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1.5px;">Site em Construção</h3>
+                <p style="font-size: 11px; color: var(--text-muted); line-height: 1.45;">Estamos programando um novo espaço online à altura da sua exclusividade.</p>
+                <div class="loading-bar-wrapper"><div class="loading-bar-fill"></div></div>
+                <div style="font-size: 8.5px; color: var(--rose-gold); margin-top: 6px; text-transform: uppercase; letter-spacing: 2px;">Em Breve</div>
             </div>
         </section>
 
@@ -446,19 +470,23 @@
     </div>
 
     <script>
-        function activateTab(tabId) {
-            document.querySelectorAll('.tab').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.tabBtn === tabId);
-            });
-            document.querySelectorAll('.tab-content').forEach(sec => {
-                sec.classList.toggle('active', sec.id === 'tab-' + tabId);
-            });
+        function vibrateDevice() {
+            if ("vibrate" in navigator) navigator.vibrate(25);
+        }
+
+        function switchTab(event, tabId) {
+            vibrateDevice();
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
         }
 
         function shareBoutique() {
+            vibrateDevice();
             const url = window.location.href;
             if (navigator.share) {
-                navigator.share({ title: 'Anny Ótica', url }).catch(() => {});
+                navigator.share({ title: 'Anny Ótica | Boutique Visual', url }).catch(() => {});
             } else if (navigator.clipboard) {
                 navigator.clipboard.writeText(url).then(() => {
                     const fb = document.getElementById('shareFeedback');
@@ -468,7 +496,7 @@
             }
         }
 
-        // Vitrine Slider
+        // --- SLIDER VITRINE + SWIPE ---
         let currentParallax = 0;
         const parallaxSlides = document.querySelectorAll('.parallax-slide');
         const parallaxDots = document.querySelectorAll('.p-dot');
@@ -480,28 +508,85 @@
             parallaxDots.forEach((d, i) => d.classList.toggle('active', i === currentParallax));
             if (parallaxCounter) parallaxCounter.textContent = `${currentParallax + 1} / ${parallaxSlides.length}`;
         }
-        function moveParallax(step) { setParallax(currentParallax + step); }
+        function moveParallax(dir) { setParallax(currentParallax + dir); }
+        setInterval(() => moveParallax(1), 5000);
 
-        // Avaliações Autoplay
-        let currentReview = 0;
-        const reviewSlides = document.querySelectorAll('.review-slide');
-        const reviewDots = document.querySelectorAll('.carousel-indicators .dot');
+        const sliderEl = document.getElementById('parallaxSlider');
+        let startX = 0;
+        sliderEl.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+        sliderEl.addEventListener('touchend', e => {
+            const diff = e.changedTouches[0].clientX - startX;
+            if (Math.abs(diff) > 40) moveParallax(diff < 0 ? 1 : -1);
+        }, { passive: true });
+
+        // --- AVALIAÇÕES ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.review-slide');
+        const dots = document.querySelectorAll('.carousel-indicators .dot');
+
         function setReview(index) {
-            currentReview = (index + reviewSlides.length) % reviewSlides.length;
-            reviewSlides.forEach((s, i) => s.classList.toggle('active', i === currentReview));
-            reviewDots.forEach((d, i) => d.classList.toggle('active', i === currentReview));
+            currentSlide = (index + slides.length) % slides.length;
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
         }
-        reviewDots.forEach((d, i) => d.addEventListener('click', () => setReview(i)));
-        setInterval(() => setReview(currentReview + 1), 4500);
+        dots.forEach((d, i) => d.addEventListener('click', () => { vibrateDevice(); setReview(i); }));
+        setInterval(() => setReview(currentSlide + 1), 4500);
 
-        // Efeito de brilho no toque (mobile)
-        document.addEventListener('pointerdown', (e) => {
-            const el = e.target.closest('a, button');
-            if (!el) return;
-            el.classList.remove('press-glow');
-            void el.offsetWidth;
-            el.classList.add('press-glow');
-        });
+        // --- PARTÍCULAS DOURADAS ATRÁS E NA FRENTE ---
+        function initParticles(canvasId, count, minR, maxR, minAlpha, maxAlpha, speedY) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const colors = ['#fef1e5', '#e5be9e', '#c0916d'];
+            let particles = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: minR + Math.random() * (maxR - minR),
+                    alpha: minAlpha + Math.random() * (maxAlpha - minAlpha),
+                    vx: (Math.random() - 0.5) * 0.25,
+                    vy: -(speedY * (0.6 + Math.random() * 0.9)),
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
+                    if (p.x < -10) p.x = canvas.width + 10;
+                    if (p.x > canvas.width + 10) p.x = -10;
+
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.shadowColor = p.color;
+                    ctx.shadowBlur = p.r * 3;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        // Camada de trás (mais partículas, suaves)
+        initParticles('particleCanvasBack', 45, 1.0, 2.8, 0.25, 0.7, 0.45);
+        // Camada da frente (poucas partículas brilhantes passando pela logo)
+        initParticles('particleCanvasFront', 18, 1.2, 3.0, 0.2, 0.55, 0.65);
     </script>
 </body>
 </html>
