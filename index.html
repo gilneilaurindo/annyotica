@@ -28,17 +28,17 @@
     <style>
         :root {
             --bg-deep: #141416;
-            --surface-glass: rgba(28, 28, 32, 0.82);
-            --surface-card: rgba(20, 20, 24, 0.90);
+            --surface-glass: rgba(28, 28, 32, 0.84);
+            --surface-card: rgba(20, 20, 24, 0.92);
             --rose-gold: #e5be9e;
             --rose-gold-light: #fef1e5;
             --rose-gold-dark: #c0916d;
             --text-main: #fcfcfc;
             --text-muted: #b3b3b3;
-            --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
 
         body {
             background-color: var(--bg-deep);
@@ -53,22 +53,47 @@
             overflow-x: hidden;
         }
 
-        /* --- BACKGROUND CINEMATOGRÁFICO: Partículas visíveis em toda a página --- */
+        /* --- BACKGROUND CINEMATOGRÁFICO: Luzes + Partículas visíveis no mobile --- */
         .particles-bg {
             position: fixed;
             inset: 0;
             z-index: 0;
-            background: radial-gradient(circle at top, #231d19 0%, var(--bg-deep) 65%);
+            background: radial-gradient(circle at top, #2a2019 0%, var(--bg-deep) 68%);
             pointer-events: none;
             overflow: hidden;
         }
+        .ambient-glow {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            mix-blend-mode: screen;
+            filter: blur(42px);
+            opacity: 0.42;
+            animation: glowFloat 9s ease-in-out infinite alternate;
+        }
+        .ambient-glow.glow-1 {
+            width: 260px; height: 260px;
+            top: -50px; left: -40px;
+            background: radial-gradient(circle, var(--rose-gold-light) 0%, rgba(229, 190, 158, 0.15) 65%, transparent 100%);
+        }
+        .ambient-glow.glow-2 {
+            width: 300px; height: 300px;
+            bottom: -70px; right: -50px;
+            background: radial-gradient(circle, var(--rose-gold) 0%, rgba(192, 145, 109, 0.12) 65%, transparent 100%);
+            animation-delay: -4.5s;
+        }
+        @keyframes glowFloat {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.32; }
+            100% { transform: translate(18px, -22px) scale(1.16); opacity: 0.55; }
+        }
+
         .dust {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 3.5px;
-            height: 3.5px;
+            top: 0; left: 0;
+            width: 4px; height: 4px;
             border-radius: 50%;
+            mix-blend-mode: screen;
             box-shadow:
                 6vw 10vh var(--rose-gold-light), 22vw 35vh var(--rose-gold), 70vw 5vh var(--rose-gold-light),
                 42vw 68vh var(--rose-gold-dark), 85vw 80vh var(--rose-gold), 15vw 55vh var(--rose-gold-light),
@@ -78,16 +103,14 @@
                 18vw 28vh var(--rose-gold), 75vw 70vh var(--rose-gold-dark), 25vw 88vh var(--rose-gold-light),
                 95vw 55vh var(--rose-gold-dark), 5vw 40vh var(--rose-gold-light), 52vw 95vh var(--rose-gold),
                 66vw 30vh var(--rose-gold-light), 12vw 14vh var(--rose-gold), 88vw 10vh var(--rose-gold-light);
-            animation: drift 18s linear infinite;
-            opacity: 0.9;
-            filter: blur(0.4px);
+            animation: drift 17s linear infinite;
+            opacity: 0.95;
         }
         .dust.layer-2 {
             top: 100vh;
-            width: 2.5px;
-            height: 2.5px;
-            opacity: 0.65;
-            animation-duration: 24s;
+            width: 3px; height: 3px;
+            opacity: 0.72;
+            animation-duration: 23s;
             box-shadow:
                 14vw 18vh var(--rose-gold), 28vw 52vh var(--rose-gold-light), 64vw 22vh var(--rose-gold),
                 46vw 74vh var(--rose-gold-light), 81vw 64vh var(--rose-gold-dark), 9vw 38vh var(--rose-gold-light),
@@ -108,8 +131,8 @@
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border-radius: 24px;
-            border: 1px solid rgba(229, 190, 158, 0.25);
-            box-shadow: 0 30px 60px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.08);
+            border: 1px solid rgba(229, 190, 158, 0.28);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.78), 0 0 28px rgba(229, 190, 158, 0.12), inset 0 1px 0 rgba(255,255,255,0.08);
             display: flex;
             flex-direction: column;
             position: relative;
@@ -127,11 +150,11 @@
         .logo-img-container {
             width: 100%; max-width: 260px; margin: 0 auto 10px auto;
             display: flex; justify-content: center; align-items: center;
-            filter: drop-shadow(0 0 12px rgba(229, 190, 158, 0.25));
+            filter: drop-shadow(0 0 14px rgba(229, 190, 158, 0.32));
             animation: glowPulse 3s infinite alternate;
         }
         .logo-img { width: 100%; height: auto; object-fit: contain; display: block; }
-        @keyframes glowPulse { 0% { filter: drop-shadow(0 0 4px var(--rose-gold)); } 100% { filter: drop-shadow(0 0 12px var(--rose-gold-light)); } }
+        @keyframes glowPulse { 0% { filter: drop-shadow(0 0 5px var(--rose-gold)); } 100% { filter: drop-shadow(0 0 16px var(--rose-gold-light)); } }
 
         .slogan { font-size: 10px; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px; line-height: 1.4; font-weight: 500; }
         .slogan span { color: var(--rose-gold); font-weight: 600; display: block; margin-top: 2px; }
@@ -139,19 +162,20 @@
         /* --- MENU DE NAVEGAÇÃO --- */
         .tabs {
             display: flex; gap: 6px; margin: 0 16px 16px 16px; flex-shrink: 0;
-            background: rgba(0,0,0,0.3); padding: 6px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);
+            background: rgba(0,0,0,0.32); padding: 6px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.06);
         }
         .tab {
             flex: 1; background: transparent; border: 1px solid transparent;
-            color: var(--text-muted); padding: 9px 0; border-radius: 8px; font-size: 9.5px; font-weight: 700;
-            letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: var(--transition);
+            color: var(--text-muted); padding: 9px 0; border-radius: 10px; font-size: 9.5px; font-weight: 700;
+            letter-spacing: 0.9px; text-transform: uppercase; cursor: pointer; transition: var(--transition);
             text-align: center;
         }
         .tab:hover { color: var(--rose-gold-light); }
         .tab.active {
-            background: linear-gradient(135deg, rgba(229, 190, 158, 0.22), rgba(192, 145, 109, 0.15));
-            color: var(--rose-gold-light); border-color: var(--rose-gold);
-            box-shadow: 0 4px 12px rgba(229, 190, 158, 0.15);
+            background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 45%, var(--rose-gold-dark) 100%);
+            color: var(--bg-deep);
+            border-color: var(--rose-gold-light);
+            box-shadow: 0 4px 16px rgba(229, 190, 158, 0.35);
         }
 
         /* --- CONTEÚDO DAS ABAS --- */
@@ -162,15 +186,15 @@
         /* --- CARDS DE UNIDADE PADRONIZADOS --- */
         .unit-card {
             background: var(--surface-card);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 16px;
+            border: 1px solid rgba(229, 190, 158, 0.16);
+            border-radius: 18px;
             padding: 15px;
             display: flex;
             flex-direction: column;
             gap: 8px;
             transition: var(--transition);
         }
-        .unit-card:hover { border-color: rgba(229, 190, 158, 0.45); }
+        .unit-card:hover { border-color: rgba(229, 190, 158, 0.5); box-shadow: 0 0 20px rgba(229, 190, 158, 0.09); }
 
         .card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
         .card-title-group { display: flex; align-items: center; gap: 8px; }
@@ -178,44 +202,76 @@
         .card-title { font-size: 12px; color: var(--rose-gold-light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; }
         .unit-tag {
             font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px;
-            color: var(--rose-gold); background: rgba(229, 190, 158, 0.12);
-            border: 1px solid rgba(229, 190, 158, 0.28); padding: 2px 8px; border-radius: 999px;
+            color: var(--rose-gold); background: rgba(229, 190, 158, 0.14);
+            border: 1px solid rgba(229, 190, 158, 0.32); padding: 2px 8px; border-radius: 999px;
         }
         .card-text { font-size: 10.5px; color: var(--text-muted); line-height: 1.45; }
 
         .unit-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
 
-        .btn-wa-primary,
-        .btn-wa-unit,
-        .btn-gps,
-        .btn-instagram {
-            display: flex; align-items: center; justify-content: center; gap: 7px;
-            height: 44px; border-radius: 12px; font-weight: 700; text-transform: uppercase;
-            text-decoration: none; transition: var(--transition);
+        /* --- TODOS OS BOTÕES NO PADRÃO ROSE GOLD DO PRINT --- */
+        .btn-gold {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 48%, var(--rose-gold-dark) 100%);
+            border: 1px solid rgba(254, 241, 229, 0.55);
+            color: var(--bg-deep);
+            font-weight: 700;
+            font-size: 10.5px;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(229, 190, 158, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .btn-gold::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -120%;
+            width: 55%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.45), transparent);
+            transform: skewX(-24deg);
+            animation: btnSweep 4.2s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes btnSweep {
+            0% { left: -120%; }
+            22%, 100% { left: 180%; }
+        }
+        .btn-gold:hover {
+            filter: brightness(1.06);
+            box-shadow: 0 8px 24px rgba(229, 190, 158, 0.42);
+        }
+        .btn-gold:active,
+        .btn-gold.is-pressed {
+            transform: scale(0.955);
+            animation: hapticTap 0.22s ease;
+        }
+        @keyframes hapticTap {
+            0% { transform: scale(1); }
+            35% { transform: scale(0.95); }
+            70% { transform: scale(1.02); }
+            100% { transform: scale(1); }
         }
 
-        .btn-wa-primary {
-            background: linear-gradient(135deg, var(--rose-gold) 0%, var(--rose-gold-dark) 100%);
-            color: var(--bg-deep); font-size: 10px; letter-spacing: 0.7px;
-            box-shadow: 0 5px 14px rgba(229, 190, 158, 0.2);
+        .ripple-wave {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.55);
+            transform: scale(0);
+            animation: rippleExpand 0.55s ease-out forwards;
+            pointer-events: none;
         }
-        .btn-wa-unit {
-            background: rgba(229, 190, 158, 0.14); border: 1px solid rgba(229, 190, 158, 0.45);
-            color: var(--rose-gold-light); font-size: 10px; letter-spacing: 0.7px;
+        @keyframes rippleExpand {
+            to { transform: scale(3.6); opacity: 0; }
         }
-        .btn-wa-unit:hover { background: rgba(229, 190, 158, 0.24); border-color: var(--rose-gold-light); }
-
-        .btn-gps {
-            background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(229, 190, 158, 0.35);
-            color: var(--rose-gold); font-size: 10px; letter-spacing: 0.7px;
-        }
-        .btn-gps:hover { background: rgba(229, 190, 158, 0.12); color: var(--rose-gold-light); }
-
-        .btn-instagram {
-            background: rgba(229, 190, 158, 0.09); border: 1px solid rgba(229, 190, 158, 0.32);
-            color: var(--rose-gold-light); font-size: 10.5px; letter-spacing: 1px;
-        }
-        .btn-instagram:hover { background: rgba(229, 190, 158, 0.18); border-color: var(--rose-gold); }
 
         /* --- SLIDER PARALLAX (5 FOTOS) --- */
         .slider-wrapper { margin-bottom: 8px; }
@@ -223,7 +279,7 @@
         .slider-counter { font-size: 9.5px; color: var(--text-muted); letter-spacing: 1px; }
 
         .parallax-slider-container {
-            position: relative; width: 100%; height: 195px; border-radius: 14px; overflow: hidden;
+            position: relative; width: 100%; height: 195px; border-radius: 16px; overflow: hidden;
             border: 1px solid rgba(229, 190, 158, 0.35); box-shadow: 0 8px 24px rgba(0,0,0,0.5);
         }
         .parallax-slide {
@@ -267,19 +323,19 @@
         /* --- CARROSSEL DE CLIENTES VIP --- */
         .circle-slider-wrapper { margin-top: 8px; }
         .circle-marquee { width: 100%; overflow: hidden; position: relative; padding: 4px 0; }
-        .circle-marquee-content { display: flex; gap: 14px; width: max-content; animation: scrollCircleMarquee 18s linear infinite; }
+        .circle-marquee-content { display: flex; gap: 14px; width: max-content; animation: scrollCircleMarquee 22s linear infinite; }
         .circle-marquee-content:hover { animation-play-state: paused; }
         @keyframes scrollCircleMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
         .client-profile-link { text-decoration: none; color: inherit; }
-        .client-profile-card { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 74px; text-align: center; }
+        .client-profile-card { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 78px; text-align: center; }
         .client-avatar-wrap {
             position: relative; width: 58px; height: 58px; border-radius: 50%;
-            border: 2px solid var(--rose-gold); padding: 2px; box-shadow: 0 3px 10px rgba(229, 190, 158, 0.25);
+            border: 2px solid var(--rose-gold); padding: 2px; box-shadow: 0 3px 12px rgba(229, 190, 158, 0.28);
             overflow: hidden; background: linear-gradient(135deg, #2d241e, #19191b);
             display: flex; align-items: center; justify-content: center; transition: var(--transition);
         }
-        .client-profile-card:hover .client-avatar-wrap { transform: scale(1.05); border-color: var(--rose-gold-light); }
+        .client-profile-card:hover .client-avatar-wrap { transform: scale(1.06); border-color: var(--rose-gold-light); }
         .client-avatar-img {
             width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 20%; display: block;
         }
@@ -288,30 +344,30 @@
         }
         .client-avatar-wrap.is-fallback .client-avatar-img { display: none; }
         .client-avatar-wrap.is-fallback .client-fallback { display: flex; }
-        .client-handle { font-size: 8.2px; color: var(--text-muted); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 100%; }
+        .client-handle { font-size: 8px; color: var(--text-muted); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 100%; }
 
         /* --- CARROSSEL DE AVALIAÇÕES --- */
         .review-carousel {
-            background: var(--surface-card); border: 1px dashed rgba(229, 190, 158, 0.4); border-radius: 14px;
-            padding: 20px 16px; position: relative; min-height: 160px; display: flex; align-items: center; justify-content: center; text-align: center;
+            background: var(--surface-card); border: 1px dashed rgba(229, 190, 158, 0.45); border-radius: 16px;
+            padding: 22px 16px 26px 16px; position: relative; min-height: 176px; display: flex; align-items: center; justify-content: center; text-align: center;
         }
-        .review-slide { position: absolute; opacity: 0; transition: opacity 0.6s ease; width: 85%; pointer-events: none; display: flex; flex-direction: column; align-items: center; }
+        .review-slide { position: absolute; opacity: 0; transition: opacity 0.6s ease; width: 88%; pointer-events: none; display: flex; flex-direction: column; align-items: center; }
         .review-slide.active { opacity: 1; z-index: 2; pointer-events: auto; }
 
         .reviewer-avatar {
             width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: center 20%;
-            border: 2px solid var(--rose-gold); margin-bottom: 8px; box-shadow: 0 3px 10px rgba(229, 190, 158, 0.3);
+            border: 2px solid var(--rose-gold); margin-bottom: 8px; box-shadow: 0 3px 12px rgba(229, 190, 158, 0.32);
         }
         .stars { color: var(--rose-gold); font-size: 10px; margin-bottom: 6px; }
-        .review-text { font-size: 11px; font-style: italic; color: var(--text-main); line-height: 1.4; margin-bottom: 8px; font-weight: 300; }
-        .review-author { font-size: 10px; color: var(--rose-gold-dark); font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; }
+        .review-text { font-size: 10.8px; font-style: italic; color: var(--text-main); line-height: 1.45; margin-bottom: 8px; font-weight: 300; }
+        .review-author { font-size: 9.8px; color: var(--rose-gold); font-weight: 700; letter-spacing: 0.4px; }
 
-        .carousel-indicators { position: absolute; bottom: 8px; display: flex; gap: 4px; }
-        .dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.2); transition: var(--transition); }
+        .carousel-indicators { position: absolute; bottom: 9px; display: flex; gap: 4px; }
+        .dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.22); transition: var(--transition); }
         .dot.active { background: var(--rose-gold); width: 14px; border-radius: 3px; }
 
         /* --- SITE EM CONSTRUÇÃO --- */
-        .construction-ui { text-align: center; padding: 30px 16px; background: rgba(0,0,0,0.3); border-radius: 14px; border: 1px solid rgba(255,255,255,0.06); }
+        .construction-ui { text-align: center; padding: 30px 16px; background: rgba(0,0,0,0.3); border-radius: 16px; border: 1px solid rgba(255,255,255,0.06); }
         .gears-icon-wrapper { font-size: 28px; color: var(--rose-gold); margin-bottom: 14px; display: flex; justify-content: center; gap: 6px; animation: gearRotate 6s linear infinite; }
         @keyframes gearRotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
@@ -328,6 +384,8 @@
         <div class="dust"></div>
         <div class="dust layer-2"></div>
     </div>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
 
     <div class="app-wrapper">
         <!-- HEADER COM LOGO OFICIAL -->
@@ -359,10 +417,10 @@
                 </div>
                 <p class="card-text">Av. Dom Aureliano Matos, Nº 2388, Centro — Limoeiro do Norte/CE.</p>
                 <div class="unit-actions">
-                    <a href="https://wa.me/5588981728607?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20na%20unidade%20de%20Limoeiro%20do%20Norte%20-%20CE." target="_blank" rel="noopener noreferrer" class="btn-wa-primary" onclick="vibrateDevice()">
+                    <a href="https://wa.me/5588981728607?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20na%20unidade%20de%20Limoeiro%20do%20Norte%20-%20CE." target="_blank" rel="noopener noreferrer" class="btn-gold" onclick="triggerHaptic(event, 'action')">
                         <i class="fa-brands fa-whatsapp fa-lg" aria-hidden="true"></i> WhatsApp
                     </a>
-                    <a href="https://maps.google.com/?q=Av.+Dom+Aureliano+Matos,+2388,+Limoeiro+do+Norte+-+CE" target="_blank" rel="noopener noreferrer" class="btn-gps" onclick="vibrateDevice()">
+                    <a href="https://maps.google.com/?q=Av.+Dom+Aureliano+Matos,+2388,+Limoeiro+do+Norte+-+CE" target="_blank" rel="noopener noreferrer" class="btn-gold" onclick="triggerHaptic(event, 'action')">
                         <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> GPS
                     </a>
                 </div>
@@ -379,16 +437,16 @@
                 </div>
                 <p class="card-text">Comercial Andrade — São Miguel/RN.</p>
                 <div class="unit-actions">
-                    <a href="https://wa.me/5584996076203?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20na%20unidade%20de%20São%20Miguel%20-%20RN." target="_blank" rel="noopener noreferrer" class="btn-wa-unit" onclick="vibrateDevice()">
+                    <a href="https://wa.me/5584996076203?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20na%20unidade%20de%20São%20Miguel%20-%20RN." target="_blank" rel="noopener noreferrer" class="btn-gold" onclick="triggerHaptic(event, 'action')">
                         <i class="fa-brands fa-whatsapp fa-lg" aria-hidden="true"></i> WhatsApp
                     </a>
-                    <a href="https://maps.google.com/?q=Comercial+Andrade+Sao+Miguel+RN" target="_blank" rel="noopener noreferrer" class="btn-gps" onclick="vibrateDevice()">
+                    <a href="https://maps.google.com/?q=Comercial+Andrade+Sao+Miguel+RN" target="_blank" rel="noopener noreferrer" class="btn-gold" onclick="triggerHaptic(event, 'action')">
                         <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> GPS
                     </a>
                 </div>
             </div>
 
-            <a href="https://instagram.com/annyoticaof" target="_blank" rel="noopener noreferrer" class="btn-instagram" onclick="vibrateDevice()">
+            <a href="https://instagram.com/annyoticaof" target="_blank" rel="noopener noreferrer" class="btn-gold" onclick="triggerHaptic(event, 'action')">
                 <i class="fa-brands fa-instagram fa-lg" aria-hidden="true"></i> Instagram (@annyoticaof)
             </a>
         </section>
@@ -419,37 +477,37 @@
                     </div>
 
                     <div class="slider-controls">
-                        <button class="slider-btn" onclick="moveParallax(-1); vibrateDevice();" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
-                        <button class="slider-btn" onclick="moveParallax(1); vibrateDevice();" aria-label="Próximo"><i class="fa-solid fa-chevron-right"></i></button>
+                        <button class="slider-btn" onclick="moveParallax(-1); triggerHaptic(event, 'nav');" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button class="slider-btn" onclick="moveParallax(1); triggerHaptic(event, 'nav');" aria-label="Próximo"><i class="fa-solid fa-chevron-right"></i></button>
                     </div>
 
                     <div class="parallax-dots" id="parallaxDots">
-                        <button class="p-dot active" onclick="setParallax(0); vibrateDevice();" aria-label="Foto 1"></button>
-                        <button class="p-dot" onclick="setParallax(1); vibrateDevice();" aria-label="Foto 2"></button>
-                        <button class="p-dot" onclick="setParallax(2); vibrateDevice();" aria-label="Foto 3"></button>
-                        <button class="p-dot" onclick="setParallax(3); vibrateDevice();" aria-label="Foto 4"></button>
-                        <button class="p-dot" onclick="setParallax(4); vibrateDevice();" aria-label="Foto 5"></button>
+                        <button class="p-dot active" onclick="setParallax(0); triggerHaptic(event, 'nav');" aria-label="Foto 1"></button>
+                        <button class="p-dot" onclick="setParallax(1); triggerHaptic(event, 'nav');" aria-label="Foto 2"></button>
+                        <button class="p-dot" onclick="setParallax(2); triggerHaptic(event, 'nav');" aria-label="Foto 3"></button>
+                        <button class="p-dot" onclick="setParallax(3); triggerHaptic(event, 'nav');" aria-label="Foto 4"></button>
+                        <button class="p-dot" onclick="setParallax(4); triggerHaptic(event, 'nav');" aria-label="Foto 5"></button>
                     </div>
                 </div>
             </div>
 
-            <!-- Carrossel de Clientes VIP -->
+            <!-- Carrossel de Clientes VIP (URLs dos prints) -->
             <div class="circle-slider-wrapper">
                 <div class="slider-title"><i class="fa-solid fa-camera-retro" aria-hidden="true"></i> Nossos Clientes VIP</div>
                 <div class="circle-marquee">
                     <div class="circle-marquee-content" id="clientMarquee">
                         <!-- Bloco Original -->
-                        <a href="https://instagram.com/annykelly.merodac" target="_blank" rel="noopener noreferrer" class="client-profile-link">
+                        <a href="https://instagram.com/naiannykelly.merodac" target="_blank" rel="noopener noreferrer" class="client-profile-link" onclick="triggerHaptic(event, 'nav')">
                             <div class="client-profile-card">
                                 <div class="client-avatar-wrap">
-                                    <img class="client-avatar-img" src="https://instagram.fjdo1-1.fna.fbcdn.net/v/t51.82787-19/855642372_18047915033815582_2002268203455755921_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GAQRADMe6oasex5AAJE2CpRSfMkbbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy41NDEuQzMifQ%3D%3D&_nc_ohc=0f-6JDtFFNIQ7kNvwGAg53L&_nc_oc=AdqPG4A6nwRrkqhNGVjiW8wuqwrEnb588eHfwBLbhNiWI-IIsJU9W5rtESZE8HO4drQZ32cOOFFSBO6fsIITf1_C&_nc_zt=24&_nc_ht=instagram.fjdo1-1.fna&_nc_gid=-AFEc8XtIMo6FGEUx9QDrw&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVt0hBSw2MywtQSNnEEPCSTmGnsCqnLJWeVfmj1Hy6oZQ&oe=6B35AF6F" alt="@annykelly.merodac" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
-                                    <span class="client-fallback">AK</span>
+                                    <img class="client-avatar-img" src="https://instagram.fjdo1-1.fna.fbcdn.net/v/t51.82787-19/855642372_18047915033815582_2002268203455755921_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GAQRADMe6oasex5AAJE2CpRSfMkbbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy41NDEuQzMifQ%3D%3D&_nc_ohc=0f-6JDtFFNIQ7kNvwGAg53L&_nc_oc=AdqPG4A6nwRrkqhNGVjiW8wuqwrEnb588eHfwBLbhNiWI-IIsJU9W5rtESZE8HO4drQZ32cOOFFSBO6fsIITf1_C&_nc_zt=24&_nc_ht=instagram.fjdo1-1.fna&_nc_gid=-AFEc8XtIMo6FGEUx9QDrw&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVt0hBSw2MywtQSNnEEPCSTmGnsCqnLJWeVfmj1Hy6oZQ&oe=6B35AF6F" alt="@naiannykelly.merodac" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
+                                    <span class="client-fallback">NK</span>
                                 </div>
-                                <span class="client-handle">@annykelly.merodac</span>
+                                <span class="client-handle">@naiannykelly.merodac</span>
                             </div>
                         </a>
 
-                        <a href="https://instagram.com/ellen_fons3ca" target="_blank" rel="noopener noreferrer" class="client-profile-link">
+                        <a href="https://instagram.com/ellen_fons3ca" target="_blank" rel="noopener noreferrer" class="client-profile-link" onclick="triggerHaptic(event, 'nav')">
                             <div class="client-profile-card">
                                 <div class="client-avatar-wrap">
                                     <img class="client-avatar-img" src="https://instagram.fjdo10-2.fna.fbcdn.net/v/t51.82787-19/958331071_18102109310441449_9121319893122893008_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=GL-4HjnpVyLDxU9AANBES7AdcJV_bmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=j1HTM0ZlcO0Q7kNvwERGLoo&_nc_oc=Adr8n1uDzCGhZLTO9pwItiZGdhh4VJRDzgiAxkPU9cO-KYu2Jj66NC0lhVGMFi_83JBfSh4UNqE7zbPHWKVCLtEs&_nc_zt=24&_nc_ht=instagram.fjdo10-2.fna&_nc_gid=tXQHmgHpNm_33S3DY-qapQ&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQW5q1Belhxyyxvj6EYMZVQZp3p4hhguaAgWX6im-M0CDg&oe=6B35869F" alt="@ellen_fons3ca" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
@@ -459,7 +517,7 @@
                             </div>
                         </a>
 
-                        <a href="https://instagram.com/heloane_o" target="_blank" rel="noopener noreferrer" class="client-profile-link">
+                        <a href="https://instagram.com/heloane_o" target="_blank" rel="noopener noreferrer" class="client-profile-link" onclick="triggerHaptic(event, 'nav')">
                             <div class="client-profile-card">
                                 <div class="client-avatar-wrap">
                                     <img class="client-avatar-img" src="https://instagram.fjdo10-2.fna.fbcdn.net/v/t51.82787-19/958174239_18393901726224563_7450645145360692524_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=GB_UHDmz0Gz6J1lBACx1ttRIAmZnbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy43MjAuQzMifQ%3D%3D&_nc_ohc=NqHCGBMXNpwQ7kNvwH0107c&_nc_oc=AdpG_EAnt5uDjT6ML8FxkeUcAgAfZtb67zIhua76HBfbYsUV17ApAx-JZ3vVidHyDQPueX-vmXsJj5cJ0DpEUQnQ&_nc_zt=24&_nc_ht=instagram.fjdo10-2.fna&_nc_gid=UWkngVnaJl_CU9w2xcbNOw&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQWFXFXkRilBio2YgaErbT2ftLmQnaRAfkviB6HtGQsjHA&oe=6B3593C8" alt="@heloane_o" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
@@ -469,7 +527,7 @@
                             </div>
                         </a>
 
-                        <a href="https://instagram.com/anaportopontes" target="_blank" rel="noopener noreferrer" class="client-profile-link">
+                        <a href="https://instagram.com/anaportopontes" target="_blank" rel="noopener noreferrer" class="client-profile-link" onclick="triggerHaptic(event, 'nav')">
                             <div class="client-profile-card">
                                 <div class="client-avatar-wrap">
                                     <img class="client-avatar-img" src="https://instagram.fjdo10-1.fna.fbcdn.net/v/t51.82787-19/778817228_18414757324144397_1302729816501897959_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GMzOay4NP_7MH2xBAOfK567dORQSbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=0e4T1MVdFvgQ7kNvwFM_vMi&_nc_oc=AdprOJCN7e3oU-wL7eMmk92EhCZGS0TvqAOiwQGOlyp6dcYvcKls30Cr2eD2b6FavDC5GxMCeriJQmCpCLj6Ir8i&_nc_zt=24&_nc_ht=instagram.fjdo10-1.fna&_nc_gid=sxkUb8ccRZsU0r5notF4Uw&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQXz0vCxpYBJueiSc2i6-TdEGLEEjXlNKRmGy8xmnM-WPg&oe=6B35A879" alt="@anaportopontes" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
@@ -479,18 +537,58 @@
                             </div>
                         </a>
 
-                        <!-- Loop Infinito (Duplicado) -->
-                        <a href="https://instagram.com/annykelly.merodac" target="_blank" rel="noopener noreferrer" class="client-profile-link">
+                        <a href="https://instagram.com/lauramaia_" target="_blank" rel="noopener noreferrer" class="client-profile-link" onclick="triggerHaptic(event, 'nav')">
                             <div class="client-profile-card">
                                 <div class="client-avatar-wrap">
-                                    <img class="client-avatar-img" src="https://instagram.fjdo1-1.fna.fbcdn.net/v/t51.82787-19/855642372_18047915033815582_2002268203455755921_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GAQRADMe6oasex5AAJE2CpRSfMkbbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy41NDEuQzMifQ%3D%3D&_nc_ohc=0f-6JDtFFNIQ7kNvwGAg53L&_nc_oc=AdqPG4A6nwRrkqhNGVjiW8wuqwrEnb588eHfwBLbhNiWI-IIsJU9W5rtESZE8HO4drQZ32cOOFFSBO6fsIITf1_C&_nc_zt=24&_nc_ht=instagram.fjdo1-1.fna&_nc_gid=-AFEc8XtIMo6FGEUx9QDrw&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVt0hBSw2MywtQSNnEEPCSTmGnsCqnLJWeVfmj1Hy6oZQ&oe=6B35AF6F" alt="@annykelly.merodac" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
-                                    <span class="client-fallback">AK</span>
+                                    <img class="client-avatar-img" src="https://instagram.fjdo10-2.fna.fbcdn.net/v/t51.82787-19/535004144_18513953734025214_270253270352409785_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=GPCD4x-_X7TDV8ZBALk0vuLqIcADbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=XQPg-VhSRMUQ7kNvwE_3ngN&_nc_oc=Adpno6N8UVU0VhGF61g5T1-UwH0rjRSXYcGhDqGuSjWiSlUuMkSj5QqLQLyWLEBf41FHfjl6t6OGJA0MeVcN8c0I&_nc_zt=24&_nc_ht=instagram.fjdo10-2.fna&_nc_gid=AwHyhm-CSwLybv-vAW5TJQ&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQWJmXY6JOG8MeD6DU1nrV82zz2misF7j9RqU8EGRt395A&oe=6B35A1F5" alt="@lauramaia_" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
+                                    <span class="client-fallback">LM</span>
                                 </div>
-                                <span class="client-handle">@annykelly.merodac</span>
+                                <span class="client-handle">@lauramaia_</span>
                             </div>
                         </a>
 
-                        <a href="https://instagram.com/ellen_fons3ca" target="_blank" rel="noopener noreferrer" class="client-profile-link">
+                        <a href="https://instagram.com/rafaeelaleencar" target="_blank" rel="noopener noreferrer" class="client-profile-link" onclick="triggerHaptic(event, 'nav')">
+                            <div class="client-profile-card">
+                                <div class="client-avatar-wrap">
+                                    <img class="client-avatar-img" src="https://instagram.fjdo1-2.fna.fbcdn.net/v/t51.2885-19/454543614_562340299454550_7193117990885726281_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=GP7IFxtWuMoNcv8BAEkYN7KzFtNjbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=LF8TUNZGX24Q7kNvwFOZOtf&_nc_oc=AdqPxQOmbYek1S_w1c5mpEHX-nWJBK4ZHo6KUzggfzS7bysIanH5p7sdJvj2ofYgVRsMJ7yz1B-mHNZ_3t7NeVWt&_nc_zt=24&_nc_ht=instagram.fjdo1-2.fna&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVO6l2FRDJ76hZqlewfHF8bgaQ8FutQV0AYwgLFZWguvQ&oe=6B35B549" alt="@rafaeelaleencar" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
+                                    <span class="client-fallback">RA</span>
+                                </div>
+                                <span class="client-handle">@rafaeelaleencar</span>
+                            </div>
+                        </a>
+
+                        <a href="https://instagram.com/marianapimenta" target="_blank" rel="noopener noreferrer" class="client-profile-link" onclick="triggerHaptic(event, 'nav')">
+                            <div class="client-profile-card">
+                                <div class="client-avatar-wrap">
+                                    <img class="client-avatar-img" src="https://instagram.fjdo1-1.fna.fbcdn.net/v/t51.75761-19/504466180_18514625278036572_7920223375690293192_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=GASLER5cytge9MZBAMjfw3EySeptbvEnAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=x7jWl5edO4EQ7kNvwHvr7FS&_nc_oc=AdrOasJLutQcW_HhWw7kUy-MX8l-JMdoVlNlaUXZ4w1pdfP2LVYQ0QFlac4mK0afd2Hz40MM_qRQcJaL8Ra8FQnT&_nc_zt=24&_nc_ht=instagram.fjdo1-1.fna&_nc_gid=DJt-1id2DHk1IsIF-Jyx-g&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVOOUh1QTRxDDirng_Q5xK3H53I0yaZPTUBzkXkshfn2A&oe=6B35B3FE" alt="@marianapimenta" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
+                                    <span class="client-fallback">MP</span>
+                                </div>
+                                <span class="client-handle">@marianapimenta</span>
+                            </div>
+                        </a>
+
+                        <a href="https://instagram.com/faby_oliveira2704" target="_blank" rel="noopener noreferrer" class="client-profile-link" onclick="triggerHaptic(event, 'nav')">
+                            <div class="client-profile-card">
+                                <div class="client-avatar-wrap">
+                                    <img class="client-avatar-img" src="https://instagram.fjdo1-2.fna.fbcdn.net/v/t51.82787-19/956979176_18105645581650502_6696089072901941704_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=GOhXCjlGylId-VJAAMjpsc6ISe1cbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=EApKuJ1a_hkQ7kNvwGSY_OB&_nc_oc=Adoom6QoqCKgtJPYyy99dhxQVOkBjIzE1BPrOzYTtLlwyCS5ndgIVcgPf1LzeoyA0VwKdKVRM1p_d7rC3gd73fBG&_nc_zt=24&_nc_ht=instagram.fjdo1-2.fna&_nc_gid=8mEAPHvoMq78S6WqlUFICA&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQUp3AhoIQje3wklu-B66p48uxuyQsZt6LqVuBCdzYrG6g&oe=6B35B4F0" alt="@faby_oliveira2704" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
+                                    <span class="client-fallback">FO</span>
+                                </div>
+                                <span class="client-handle">@faby_oliveira2704</span>
+                            </div>
+                        </a>
+
+                        <!-- Bloco Duplicado para Loop Infinito -->
+                        <a href="https://instagram.com/naiannykelly.merodac" target="_blank" rel="noopener noreferrer" class="client-profile-link" onclick="triggerHaptic(event, 'nav')">
+                            <div class="client-profile-card">
+                                <div class="client-avatar-wrap">
+                                    <img class="client-avatar-img" src="https://instagram.fjdo1-1.fna.fbcdn.net/v/t51.82787-19/855642372_18047915033815582_2002268203455755921_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GAQRADMe6oasex5AAJE2CpRSfMkbbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy41NDEuQzMifQ%3D%3D&_nc_ohc=0f-6JDtFFNIQ7kNvwGAg53L&_nc_oc=AdqPG4A6nwRrkqhNGVjiW8wuqwrEnb588eHfwBLbhNiWI-IIsJU9W5rtESZE8HO4drQZ32cOOFFSBO6fsIITf1_C&_nc_zt=24&_nc_ht=instagram.fjdo1-1.fna&_nc_gid=-AFEc8XtIMo6FGEUx9QDrw&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVt0hBSw2MywtQSNnEEPCSTmGnsCqnLJWeVfmj1Hy6oZQ&oe=6B35AF6F" alt="@naiannykelly.merodac" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
+                                    <span class="client-fallback">NK</span>
+                                </div>
+                                <span class="client-handle">@naiannykelly.merodac</span>
+                            </div>
+                        </a>
+
+                        <a href="https://instagram.com/ellen_fons3ca" target="_blank" rel="noopener noreferrer" class="client-profile-link" onclick="triggerHaptic(event, 'nav')">
                             <div class="client-profile-card">
                                 <div class="client-avatar-wrap">
                                     <img class="client-avatar-img" src="https://instagram.fjdo10-2.fna.fbcdn.net/v/t51.82787-19/958331071_18102109310441449_9121319893122893008_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=GL-4HjnpVyLDxU9AANBES7AdcJV_bmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=j1HTM0ZlcO0Q7kNvwERGLoo&_nc_oc=Adr8n1uDzCGhZLTO9pwItiZGdhh4VJRDzgiAxkPU9cO-KYu2Jj66NC0lhVGMFi_83JBfSh4UNqE7zbPHWKVCLtEs&_nc_zt=24&_nc_ht=instagram.fjdo10-2.fna&_nc_gid=tXQHmgHpNm_33S3DY-qapQ&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQW5q1Belhxyyxvj6EYMZVQZp3p4hhguaAgWX6im-M0CDg&oe=6B35869F" alt="@ellen_fons3ca" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
@@ -500,7 +598,7 @@
                             </div>
                         </a>
 
-                        <a href="https://instagram.com/heloane_o" target="_blank" rel="noopener noreferrer" class="client-profile-link">
+                        <a href="https://instagram.com/heloane_o" target="_blank" rel="noopener noreferrer" class="client-profile-link" onclick="triggerHaptic(event, 'nav')">
                             <div class="client-profile-card">
                                 <div class="client-avatar-wrap">
                                     <img class="client-avatar-img" src="https://instagram.fjdo10-2.fna.fbcdn.net/v/t51.82787-19/958174239_18393901726224563_7450645145360692524_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=GB_UHDmz0Gz6J1lBACx1ttRIAmZnbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy43MjAuQzMifQ%3D%3D&_nc_ohc=NqHCGBMXNpwQ7kNvwH0107c&_nc_oc=AdpG_EAnt5uDjT6ML8FxkeUcAgAfZtb67zIhua76HBfbYsUV17ApAx-JZ3vVidHyDQPueX-vmXsJj5cJ0DpEUQnQ&_nc_zt=24&_nc_ht=instagram.fjdo10-2.fna&_nc_gid=UWkngVnaJl_CU9w2xcbNOw&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQWFXFXkRilBio2YgaErbT2ftLmQnaRAfkviB6HtGQsjHA&oe=6B3593C8" alt="@heloane_o" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
@@ -510,13 +608,53 @@
                             </div>
                         </a>
 
-                        <a href="https://instagram.com/anaportopontes" target="_blank" rel="noopener noreferrer" class="client-profile-link">
+                        <a href="https://instagram.com/anaportopontes" target="_blank" rel="noopener noreferrer" class="client-profile-link" onclick="triggerHaptic(event, 'nav')">
                             <div class="client-profile-card">
                                 <div class="client-avatar-wrap">
                                     <img class="client-avatar-img" src="https://instagram.fjdo10-1.fna.fbcdn.net/v/t51.82787-19/778817228_18414757324144397_1302729816501897959_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GMzOay4NP_7MH2xBAOfK567dORQSbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=0e4T1MVdFvgQ7kNvwFM_vMi&_nc_oc=AdprOJCN7e3oU-wL7eMmk92EhCZGS0TvqAOiwQGOlyp6dcYvcKls30Cr2eD2b6FavDC5GxMCeriJQmCpCLj6Ir8i&_nc_zt=24&_nc_ht=instagram.fjdo10-1.fna&_nc_gid=sxkUb8ccRZsU0r5notF4Uw&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQXz0vCxpYBJueiSc2i6-TdEGLEEjXlNKRmGy8xmnM-WPg&oe=6B35A879" alt="@anaportopontes" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
                                     <span class="client-fallback">AP</span>
                                 </div>
                                 <span class="client-handle">@anaportopontes</span>
+                            </div>
+                        </a>
+
+                        <a href="https://instagram.com/lauramaia_" target="_blank" rel="noopener noreferrer" class="client-profile-link" onclick="triggerHaptic(event, 'nav')">
+                            <div class="client-profile-card">
+                                <div class="client-avatar-wrap">
+                                    <img class="client-avatar-img" src="https://instagram.fjdo10-2.fna.fbcdn.net/v/t51.82787-19/535004144_18513953734025214_270253270352409785_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=GPCD4x-_X7TDV8ZBALk0vuLqIcADbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=XQPg-VhSRMUQ7kNvwE_3ngN&_nc_oc=Adpno6N8UVU0VhGF61g5T1-UwH0rjRSXYcGhDqGuSjWiSlUuMkSj5QqLQLyWLEBf41FHfjl6t6OGJA0MeVcN8c0I&_nc_zt=24&_nc_ht=instagram.fjdo10-2.fna&_nc_gid=AwHyhm-CSwLybv-vAW5TJQ&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQWJmXY6JOG8MeD6DU1nrV82zz2misF7j9RqU8EGRt395A&oe=6B35A1F5" alt="@lauramaia_" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
+                                    <span class="client-fallback">LM</span>
+                                </div>
+                                <span class="client-handle">@lauramaia_</span>
+                            </div>
+                        </a>
+
+                        <a href="https://instagram.com/rafaeelaleencar" target="_blank" rel="noopener noreferrer" class="client-profile-link" onclick="triggerHaptic(event, 'nav')">
+                            <div class="client-profile-card">
+                                <div class="client-avatar-wrap">
+                                    <img class="client-avatar-img" src="https://instagram.fjdo1-2.fna.fbcdn.net/v/t51.2885-19/454543614_562340299454550_7193117990885726281_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=GP7IFxtWuMoNcv8BAEkYN7KzFtNjbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=LF8TUNZGX24Q7kNvwFOZOtf&_nc_oc=AdqPxQOmbYek1S_w1c5mpEHX-nWJBK4ZHo6KUzggfzS7bysIanH5p7sdJvj2ofYgVRsMJ7yz1B-mHNZ_3t7NeVWt&_nc_zt=24&_nc_ht=instagram.fjdo1-2.fna&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVO6l2FRDJ76hZqlewfHF8bgaQ8FutQV0AYwgLFZWguvQ&oe=6B35B549" alt="@rafaeelaleencar" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
+                                    <span class="client-fallback">RA</span>
+                                </div>
+                                <span class="client-handle">@rafaeelaleencar</span>
+                            </div>
+                        </a>
+
+                        <a href="https://instagram.com/marianapimenta" target="_blank" rel="noopener noreferrer" class="client-profile-link" onclick="triggerHaptic(event, 'nav')">
+                            <div class="client-profile-card">
+                                <div class="client-avatar-wrap">
+                                    <img class="client-avatar-img" src="https://instagram.fjdo1-1.fna.fbcdn.net/v/t51.75761-19/504466180_18514625278036572_7920223375690293192_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=GASLER5cytge9MZBAMjfw3EySeptbvEnAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=x7jWl5edO4EQ7kNvwHvr7FS&_nc_oc=AdrOasJLutQcW_HhWw7kUy-MX8l-JMdoVlNlaUXZ4w1pdfP2LVYQ0QFlac4mK0afd2Hz40MM_qRQcJaL8Ra8FQnT&_nc_zt=24&_nc_ht=instagram.fjdo1-1.fna&_nc_gid=DJt-1id2DHk1IsIF-Jyx-g&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVOOUh1QTRxDDirng_Q5xK3H53I0yaZPTUBzkXkshfn2A&oe=6B35B3FE" alt="@marianapimenta" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
+                                    <span class="client-fallback">MP</span>
+                                </div>
+                                <span class="client-handle">@marianapimenta</span>
+                            </div>
+                        </a>
+
+                        <a href="https://instagram.com/faby_oliveira2704" target="_blank" rel="noopener noreferrer" class="client-profile-link" onclick="triggerHaptic(event, 'nav')">
+                            <div class="client-profile-card">
+                                <div class="client-avatar-wrap">
+                                    <img class="client-avatar-img" src="https://instagram.fjdo1-2.fna.fbcdn.net/v/t51.82787-19/956979176_18105645581650502_6696089072901941704_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=GOhXCjlGylId-VJAAMjpsc6ISe1cbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=EApKuJ1a_hkQ7kNvwGSY_OB&_nc_oc=Adoom6QoqCKgtJPYyy99dhxQVOkBjIzE1BPrOzYTtLlwyCS5ndgIVcgPf1LzeoyA0VwKdKVRM1p_d7rC3gd73fBG&_nc_zt=24&_nc_ht=instagram.fjdo1-2.fna&_nc_gid=8mEAPHvoMq78S6WqlUFICA&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQUp3AhoIQje3wklu-B66p48uxuyQsZt6LqVuBCdzYrG6g&oe=6B35B4F0" alt="@faby_oliveira2704" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
+                                    <span class="client-fallback">FO</span>
+                                </div>
+                                <span class="client-handle">@faby_oliveira2704</span>
                             </div>
                         </a>
                     </div>
@@ -524,34 +662,48 @@
             </div>
         </section>
 
-        <!-- ABA 3: EXPERIÊNCIA E AVALIAÇÕES -->
+        <!-- ABA 3: EXPERIÊNCIA E AVALIAÇÕES (comentários reais + complementos sutis) -->
         <section id="tab-experiencia" class="tab-content">
             <h3 style="font-size: 10.5px; color: var(--rose-gold); text-transform: uppercase; letter-spacing: 1.5px;">O que dizem sobre nós</h3>
 
             <div class="review-carousel" id="reviewBox">
                 <div class="review-slide active">
-                    <img class="reviewer-avatar" src="https://instagram.fjdo1-1.fna.fbcdn.net/v/t51.82787-19/855642372_18047915033815582_2002268203455755921_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GAQRADMe6oasex5AAJE2CpRSfMkbbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy41NDEuQzMifQ%3D%3D&_nc_ohc=0f-6JDtFFNIQ7kNvwGAg53L&_nc_oc=AdqPG4A6nwRrkqhNGVjiW8wuqwrEnb588eHfwBLbhNiWI-IIsJU9W5rtESZE8HO4drQZ32cOOFFSBO6fsIITf1_C&_nc_zt=24&_nc_ht=instagram.fjdo1-1.fna&_nc_gid=-AFEc8XtIMo6FGEUx9QDrw&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVt0hBSw2MywtQSNnEEPCSTmGnsCqnLJWeVfmj1Hy6oZQ&oe=6B35AF6F" alt="Anny Kelly" referrerpolicy="no-referrer" onerror="this.src='https://drive.google.com/thumbnail?id=1aLtR4Q2VHXW55b5szry-qFycRufIoa5j&sz=w400'">
+                    <img class="reviewer-avatar" src="https://instagram.fjdo1-1.fna.fbcdn.net/v/t51.82787-19/855642372_18047915033815582_2002268203455755921_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GAQRADMe6oasex5AAJE2CpRSfMkbbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy41NDEuQzMifQ%3D%3D&_nc_ohc=0f-6JDtFFNIQ7kNvwGAg53L&_nc_oc=AdqPG4A6nwRrkqhNGVjiW8wuqwrEnb588eHfwBLbhNiWI-IIsJU9W5rtESZE8HO4drQZ32cOOFFSBO6fsIITf1_C&_nc_zt=24&_nc_ht=instagram.fjdo1-1.fna&_nc_gid=-AFEc8XtIMo6FGEUx9QDrw&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVt0hBSw2MywtQSNnEEPCSTmGnsCqnLJWeVfmj1Hy6oZQ&oe=6B35AF6F" alt="naiannykelly.merodac" referrerpolicy="no-referrer" onerror="this.src='https://drive.google.com/thumbnail?id=1aLtR4Q2VHXW55b5szry-qFycRufIoa5j&sz=w400'">
                     <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                    <p class="review-text">"Padrão altíssimo! O atendimento presencial é impecável e as armações são exclusivas."</p>
-                    <div class="review-author">@annykelly.merodac</div>
+                    <p class="review-text">"Qualidade, estilo e bom gosto em cada detalhe! Essa ótica arrasa demais!"</p>
+                    <div class="review-author">@naiannykelly.merodac</div>
                 </div>
 
                 <div class="review-slide">
-                    <img class="reviewer-avatar" src="https://instagram.fjdo10-2.fna.fbcdn.net/v/t51.82787-19/958331071_18102109310441449_9121319893122893008_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=GL-4HjnpVyLDxU9AANBES7AdcJV_bmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=j1HTM0ZlcO0Q7kNvwERGLoo&_nc_oc=Adr8n1uDzCGhZLTO9pwItiZGdhh4VJRDzgiAxkPU9cO-KYu2Jj66NC0lhVGMFi_83JBfSh4UNqE7zbPHWKVCLtEs&_nc_zt=24&_nc_ht=instagram.fjdo10-2.fna&_nc_gid=tXQHmgHpNm_33S3DY-qapQ&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQW5q1Belhxyyxvj6EYMZVQZp3p4hhguaAgWX6im-M0CDg&oe=6B35869F" alt="Ellen Fonseca" referrerpolicy="no-referrer" onerror="this.src='https://drive.google.com/thumbnail?id=1OVuTxfKPzDaZ_oYAWI07hozfgdrOoi54&sz=w400'">
+                    <img class="reviewer-avatar" src="https://instagram.fjdo1-1.fna.fbcdn.net/v/t51.75761-19/504466180_18514625278036572_7920223375690293192_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=GASLER5cytge9MZBAMjfw3EySeptbvEnAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=x7jWl5edO4EQ7kNvwHvr7FS&_nc_oc=AdrOasJLutQcW_HhWw7kUy-MX8l-JMdoVlNlaUXZ4w1pdfP2LVYQ0QFlac4mK0afd2Hz40MM_qRQcJaL8Ra8FQnT&_nc_zt=24&_nc_ht=instagram.fjdo1-1.fna&_nc_gid=DJt-1id2DHk1IsIF-Jyx-g&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVOOUh1QTRxDDirng_Q5xK3H53I0yaZPTUBzkXkshfn2A&oe=6B35B3FE" alt="marianapimenta" referrerpolicy="no-referrer" onerror="this.src='https://drive.google.com/thumbnail?id=1OVuTxfKPzDaZ_oYAWI07hozfgdrOoi54&sz=w400'">
                     <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                    <p class="review-text">"Anos sendo cliente fiel. A Anny Ótica nunca decepciona, entrega rápida e joias perfeitas."</p>
-                    <div class="review-author">@ellen_fons3ca</div>
+                    <p class="review-text">"Sucesso total!!! Já quero conferir os novos modelos de perto."</p>
+                    <div class="review-author">@marianapimenta</div>
                 </div>
 
                 <div class="review-slide">
-                    <img class="reviewer-avatar" src="https://instagram.fjdo10-2.fna.fbcdn.net/v/t51.82787-19/958174239_18393901726224563_7450645145360692524_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=GB_UHDmz0Gz6J1lBACx1ttRIAmZnbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy43MjAuQzMifQ%3D%3D&_nc_ohc=NqHCGBMXNpwQ7kNvwH0107c&_nc_oc=AdpG_EAnt5uDjT6ML8FxkeUcAgAfZtb67zIhua76HBfbYsUV17ApAx-JZ3vVidHyDQPueX-vmXsJj5cJ0DpEUQnQ&_nc_zt=24&_nc_ht=instagram.fjdo10-2.fna&_nc_gid=UWkngVnaJl_CU9w2xcbNOw&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQWFXFXkRilBio2YgaErbT2ftLmQnaRAfkviB6HtGQsjHA&oe=6B3593C8" alt="Heloane" referrerpolicy="no-referrer" onerror="this.src='https://drive.google.com/thumbnail?id=1e-eEOQ84ov98Z8eB5Y4NyNKl_tXMrt2o&sz=w400'">
+                    <img class="reviewer-avatar" src="https://instagram.fjdo1-2.fna.fbcdn.net/v/t51.2885-19/454543614_562340299454550_7193117990885726281_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=GP7IFxtWuMoNcv8BAEkYN7KzFtNjbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=LF8TUNZGX24Q7kNvwFOZOtf&_nc_oc=AdqPxQOmbYek1S_w1c5mpEHX-nWJBK4ZHo6KUzggfzS7bysIanH5p7sdJvj2ofYgVRsMJ7yz1B-mHNZ_3t7NeVWt&_nc_zt=24&_nc_ht=instagram.fjdo1-2.fna&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVO6l2FRDJ76hZqlewfHF8bgaQ8FutQV0AYwgLFZWguvQ&oe=6B35B549" alt="rafaeelaleencar" referrerpolicy="no-referrer" onerror="this.src='https://drive.google.com/thumbnail?id=1e-eEOQ84ov98Z8eB5Y4NyNKl_tXMrt2o&sz=w400'">
                     <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                    <p class="review-text">"Comprei pelo WhatsApp e recebi em casa com uma embalagem de luxo surreal!"</p>
+                    <p class="review-text">"Sucesso sempre! Atendimento confiável e armações com ótimo acabamento."</p>
+                    <div class="review-author">@rafaeelaleencar</div>
+                </div>
+
+                <div class="review-slide">
+                    <img class="reviewer-avatar" src="https://instagram.fjdo10-2.fna.fbcdn.net/v/t51.82787-19/958174239_18393901726224563_7450645145360692524_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=GB_UHDmz0Gz6J1lBACx1ttRIAmZnbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy43MjAuQzMifQ%3D%3D&_nc_ohc=NqHCGBMXNpwQ7kNvwH0107c&_nc_oc=AdpG_EAnt5uDjT6ML8FxkeUcAgAfZtb67zIhua76HBfbYsUV17ApAx-JZ3vVidHyDQPueX-vmXsJj5cJ0DpEUQnQ&_nc_zt=24&_nc_ht=instagram.fjdo10-2.fna&_nc_gid=UWkngVnaJl_CU9w2xcbNOw&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQWFXFXkRilBio2YgaErbT2ftLmQnaRAfkviB6HtGQsjHA&oe=6B3593C8" alt="heloane_o" referrerpolicy="no-referrer" onerror="this.src='https://drive.google.com/thumbnail?id=15-bttuuutAWZRXA9dCjOesoozaDbnOTH&sz=w400'">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="review-text">"Sucesso Anny! Sempre acompanhando as novidades da loja."</p>
                     <div class="review-author">@heloane_o</div>
                 </div>
 
+                <div class="review-slide">
+                    <img class="reviewer-avatar" src="https://instagram.fjdo10-2.fna.fbcdn.net/v/t51.82787-19/535004144_18513953734025214_270253270352409785_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=GPCD4x-_X7TDV8ZBALk0vuLqIcADbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=XQPg-VhSRMUQ7kNvwE_3ngN&_nc_oc=Adpno6N8UVU0VhGF61g5T1-UwH0rjRSXYcGhDqGuSjWiSlUuMkSj5QqLQLyWLEBf41FHfjl6t6OGJA0MeVcN8c0I&_nc_zt=24&_nc_ht=instagram.fjdo10-2.fna&_nc_gid=AwHyhm-CSwLybv-vAW5TJQ&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQWJmXY6JOG8MeD6DU1nrV82zz2misF7j9RqU8EGRt395A&oe=6B35A1F5" alt="lauramaia_" referrerpolicy="no-referrer" onerror="this.src='https://drive.google.com/thumbnail?id=1e-eEOQ84ov98Z8eB5Y4NyNKl_tXMrt2o&sz=w400'">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="review-text">"Aplausos para a curadoria e o cuidado com cada cliente."</p>
+                    <div class="review-author">@lauramaia_</div>
+                </div>
+
                 <div class="carousel-indicators">
-                    <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+                    <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
                 </div>
             </div>
         </section>
@@ -577,14 +729,40 @@
     </div>
 
     <script>
-        function vibrateDevice() {
+        function triggerHaptic(event, mode = 'tap') {
             if ("vibrate" in navigator) {
-                navigator.vibrate(35);
+                if (mode === 'action') {
+                    navigator.vibrate([45, 25, 45]);
+                } else if (mode === 'tab') {
+                    navigator.vibrate(28);
+                } else {
+                    navigator.vibrate(18);
+                }
+            }
+
+            const target = event && event.currentTarget;
+            if (!target) return;
+
+            target.classList.remove('is-pressed');
+            void target.offsetWidth;
+            target.classList.add('is-pressed');
+            setTimeout(() => target.classList.remove('is-pressed'), 240);
+
+            if (target.classList.contains('btn-gold') && event.clientX !== undefined) {
+                const rect = target.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height) * 0.65;
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple-wave';
+                ripple.style.width = ripple.style.height = `${size}px`;
+                ripple.style.left = `${(event.clientX || rect.left + rect.width / 2) - rect.left - size / 2}px`;
+                ripple.style.top = `${(event.clientY || rect.top + rect.height / 2) - rect.top - size / 2}px`;
+                target.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 580);
             }
         }
 
         function switchTab(event, tabId) {
-            vibrateDevice();
+            triggerHaptic(event, 'tab');
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
 
