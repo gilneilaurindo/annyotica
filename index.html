@@ -14,14 +14,14 @@
     <style>
         :root {
             --bg-deep: #141416;
-            --surface-glass: rgba(28, 28, 32, 0.88);
-            --surface-card: rgba(20, 20, 24, 0.94);
+            --surface-glass: rgba(28, 28, 32, 0.90);
+            --surface-card: rgba(20, 20, 24, 0.96);
             --rose-gold: #e5be9e;
             --rose-gold-light: #fef1e5;
             --rose-gold-dark: #c0916d;
             --text-main: #fcfcfc;
             --text-muted: #b3b3b3;
-            --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
         * {
@@ -46,13 +46,13 @@
         body {
             display: flex;
             justify-content: center;
-            align-items: flex-start;
-            padding: max(10px, env(safe-area-inset-top)) 10px max(20px, env(safe-area-inset-bottom)) 10px;
+            align-items: stretch;
+            padding: 0;
             position: relative;
         }
 
         @media (min-width: 520px) {
-            body { align-items: center; padding: 20px; }
+            body { align-items: center; padding: 18px; }
         }
 
         .particles-bg {
@@ -68,40 +68,39 @@
             position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none;
         }
 
+        /* Mobile de verdade: ocupa 100% da tela no celular e vira card no desktop */
         .app-wrapper {
-            width: 100%; max-width: 430px; min-width: 0;
+            width: 100%; max-width: 100%; min-width: 0; min-height: 100dvh;
             background: var(--surface-glass);
             backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-            border-radius: 22px;
-            border: 1px solid rgba(229, 190, 158, 0.24);
-            box-shadow: 0 24px 60px rgba(0,0,0,0.78), inset 0 1px 0 rgba(254, 241, 229, 0.12);
+            border-radius: 0;
+            border: none;
             display: flex; flex-direction: column; position: relative; z-index: 10;
-            overflow: hidden;
-            animation: appFadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            overflow-x: hidden;
         }
 
         @media (min-width: 520px) {
-            .app-wrapper { max-height: 92dvh; overflow-y: auto; scrollbar-width: none; border-radius: 26px; }
+            .app-wrapper {
+                max-width: 460px; min-height: auto; max-height: 93dvh;
+                overflow-y: auto; scrollbar-width: none; border-radius: 26px;
+                border: 1px solid rgba(229, 190, 158, 0.24);
+                box-shadow: 0 24px 60px rgba(0,0,0,0.78), inset 0 1px 0 rgba(254, 241, 229, 0.12);
+            }
             .app-wrapper::-webkit-scrollbar { display: none; }
         }
 
-        @keyframes appFadeIn {
-            from { opacity: 0; transform: translateY(22px) scale(0.985); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
         .header {
-            text-align: center; padding: 22px 16px 14px; flex-shrink: 0;
+            text-align: center;
+            padding: calc(14px + env(safe-area-inset-top)) 14px 12px;
+            flex-shrink: 0;
             border-bottom: 1px solid rgba(254, 241, 229, 0.08);
-            position: relative;
         }
         .logo-stage {
-            position: relative; width: 100%; max-width: 240px; min-height: 62px;
-            margin: 0 auto 10px; display: flex; justify-content: center; align-items: center;
+            position: relative; width: 100%; max-width: 220px; min-height: 54px;
+            margin: 0 auto 8px; display: flex; justify-content: center; align-items: center;
         }
         .logo-img {
-            width: 100%; height: auto; max-height: 64px; object-fit: contain; display: block;
-            position: relative; z-index: 2;
+            width: 100%; height: auto; max-height: 58px; object-fit: contain; display: block;
             filter: drop-shadow(0 0 8px rgba(229, 190, 158, 0.38));
             animation: glowPulse 3s ease-in-out infinite alternate;
         }
@@ -111,41 +110,35 @@
         }
 
         .slogan {
-            font-size: clamp(9px, 2.6vw, 10px); color: var(--text-muted);
-            letter-spacing: 1px; text-transform: uppercase; line-height: 1.45; font-weight: 500;
+            font-size: clamp(9px, 2.5vw, 10px); color: var(--text-muted);
+            letter-spacing: 0.8px; text-transform: uppercase; line-height: 1.4; font-weight: 500;
         }
-        .slogan span { color: var(--rose-gold); font-weight: 600; display: block; margin-top: 3px; }
+        .slogan span { color: var(--rose-gold); font-weight: 600; display: block; margin-top: 2px; }
 
         .tabs {
             display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
-            margin: 12px 12px 14px; flex-shrink: 0;
-            background: rgba(0, 0, 0, 0.28); padding: 5px; border-radius: 14px;
+            margin: 10px 10px 12px; flex-shrink: 0;
+            background: rgba(0, 0, 0, 0.32); padding: 4px; border-radius: 13px;
             border: 1px solid rgba(229, 190, 158, 0.16);
         }
         .tab {
             background: transparent; border: 1px solid transparent;
             color: var(--text-muted); min-height: 40px; padding: 6px 2px; border-radius: 10px;
-            font-size: clamp(8.2px, 2.3vw, 9.5px); font-weight: 700; letter-spacing: 0.4px;
+            font-size: clamp(8.5px, 2.4vw, 9.5px); font-weight: 700; letter-spacing: 0.3px;
             text-transform: uppercase; cursor: pointer; transition: var(--transition);
-            text-align: center; white-space: nowrap;
+            white-space: nowrap;
         }
         .tab.active {
             background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 55%, var(--rose-gold-dark) 100%);
             color: var(--bg-deep);
-            box-shadow: 0 4px 14px rgba(229, 190, 158, 0.22);
         }
 
-        .tab-content { display: none; padding: 0 12px 18px; animation: slideUpFade 0.35s ease forwards; }
-        .tab-content.active { display: flex; flex-direction: column; gap: 12px; }
-        @keyframes slideUpFade {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        .tab-content { display: none; padding: 0 10px 18px; flex: 1; }
+        .tab-content.active { display: flex; flex-direction: column; gap: 11px; }
 
-        /* Luz visível ao tocar no mobile */
         @keyframes mobileLightPulse {
             0% {
-                box-shadow: 0 0 0 0 rgba(254, 241, 229, 0.92), 0 0 28px rgba(229, 190, 158, 0.85);
+                box-shadow: 0 0 0 0 rgba(254, 241, 229, 0.92), 0 0 26px rgba(229, 190, 158, 0.85);
                 filter: brightness(1.22);
             }
             100% {
@@ -154,22 +147,17 @@
             }
         }
         .press-glow {
-            animation: mobileLightPulse 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: mobileLightPulse 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
             border-color: var(--rose-gold-light) !important;
-        }
-
-        .btn-primary, .btn-outline-clean, .btn-wa-unit, .btn-gps-mini, .slider-btn, .tab {
-            position: relative;
         }
 
         .btn-primary {
             display: flex; align-items: center; justify-content: center; gap: 8px;
             background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 52%, var(--rose-gold-dark) 100%);
             color: var(--bg-deep); min-height: 48px; padding: 12px 14px; border-radius: 13px;
-            font-weight: 700; font-size: clamp(9.5px, 2.7vw, 11px); letter-spacing: 0.6px;
-            text-transform: uppercase; text-decoration: none;
-            box-shadow: 0 6px 18px rgba(229, 190, 158, 0.25); transition: var(--transition);
-            overflow: hidden; border: none; cursor: pointer;
+            font-weight: 700; font-size: clamp(9.5px, 2.7vw, 11px); letter-spacing: 0.5px;
+            text-transform: uppercase; text-decoration: none; border: none; cursor: pointer;
+            position: relative; overflow: hidden;
         }
         .btn-primary::after {
             content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
@@ -177,7 +165,6 @@
             transform: skewX(-25deg); animation: buttonShine 4.5s infinite;
         }
         @keyframes buttonShine { 0% { left: -100%; } 22%, 100% { left: 200%; } }
-        .btn-primary:active { transform: scale(0.96); }
 
         .quick-actions-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
         .btn-outline-clean {
@@ -185,154 +172,145 @@
             min-height: 44px; padding: 8px 10px; border-radius: 12px;
             background: rgba(229, 190, 158, 0.08); border: 1px solid rgba(229, 190, 158, 0.3);
             color: var(--rose-gold-light); font-family: inherit; font-weight: 600;
-            font-size: clamp(9px, 2.6vw, 10px); letter-spacing: 0.5px; text-transform: uppercase;
-            text-decoration: none; cursor: pointer; transition: var(--transition);
+            font-size: clamp(9px, 2.6vw, 10px); text-transform: uppercase; text-decoration: none; cursor: pointer;
         }
-        .btn-outline-clean:active { transform: scale(0.96); background: rgba(229, 190, 158, 0.2); }
 
         .share-feedback { font-size: 9.5px; color: var(--rose-gold); text-align: center; min-height: 14px; opacity: 0; transition: opacity 0.22s ease; }
         .share-feedback.show { opacity: 1; }
 
-        .unit-list-label { font-size: 9.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.3px; font-weight: 600; padding-left: 2px; }
+        .unit-list-label { font-size: 9.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.2px; font-weight: 600; padding-left: 2px; }
 
         .unit-card {
             background: var(--surface-card); border: 1px solid rgba(229, 190, 158, 0.18);
-            border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+            border-radius: 15px; overflow: hidden; display: flex; flex-direction: column;
         }
         .unit-photo-box { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #101013; overflow: hidden; }
         .unit-photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .unit-photo-badge {
             position: absolute; left: 10px; bottom: 8px; z-index: 2; display: inline-flex; align-items: center; gap: 5px;
-            font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
-            color: var(--rose-gold-light); background: rgba(20, 20, 24, 0.86);
+            font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px;
+            color: var(--rose-gold-light); background: rgba(20, 20, 24, 0.88);
             border: 1px solid rgba(229, 190, 158, 0.34); padding: 4px 9px; border-radius: 999px;
         }
-        .unit-body { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+        .unit-body { padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 9px; }
         .unit-name-row { display: flex; align-items: center; gap: 6px; }
         .unit-name-row i { color: var(--rose-gold); font-size: 13px; }
-        .card-title { font-size: clamp(10.5px, 3vw, 11.5px); color: var(--rose-gold-light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-        .card-text { font-size: clamp(9.5px, 2.7vw, 10.5px); color: var(--text-muted); line-height: 1.45; }
-
+        .card-title { font-size: clamp(10.5px, 3vw, 11.5px); color: var(--rose-gold-light); font-weight: 700; text-transform: uppercase; }
+        .card-text { font-size: clamp(9.5px, 2.7vw, 10.5px); color: var(--text-muted); line-height: 1.4; }
         .unit-actions { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px; }
         .btn-wa-unit, .btn-gps-mini {
             display: flex; align-items: center; justify-content: center; gap: 6px;
             min-height: 44px; padding: 8px 10px; border-radius: 11px;
-            font-size: clamp(9px, 2.6vw, 10px); font-weight: 700; letter-spacing: 0.4px;
-            text-transform: uppercase; text-decoration: none; transition: var(--transition);
+            font-size: clamp(9px, 2.6vw, 10px); font-weight: 700; text-transform: uppercase; text-decoration: none;
         }
-        .btn-wa-unit {
-            background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 52%, var(--rose-gold-dark) 100%);
-            color: var(--bg-deep);
-        }
-        .btn-gps-mini {
-            background: rgba(229, 190, 158, 0.12); border: 1px solid rgba(229, 190, 158, 0.34);
-            color: var(--rose-gold-light); font-weight: 600;
-        }
-        .btn-wa-unit:active, .btn-gps-mini:active { transform: scale(0.96); }
+        .btn-wa-unit { background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 52%, var(--rose-gold-dark) 100%); color: var(--bg-deep); }
+        .btn-gps-mini { background: rgba(229, 190, 158, 0.12); border: 1px solid rgba(229, 190, 158, 0.34); color: var(--rose-gold-light); }
 
         .slider-title {
-            font-size: 10px; color: var(--rose-gold); text-transform: uppercase; letter-spacing: 1.2px;
+            font-size: 10px; color: var(--rose-gold); text-transform: uppercase; letter-spacing: 1.1px;
             font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 8px;
         }
         .parallax-slider-container {
-            position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 350px;
-            border-radius: 16px; overflow: hidden;
-            border: 1px solid rgba(229, 190, 158, 0.28); box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+            position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 360px;
+            border-radius: 15px; overflow: hidden; border: 1px solid rgba(229, 190, 158, 0.28);
         }
-        @media (min-width: 520px) {
-            .parallax-slider-container { aspect-ratio: 16 / 10; max-height: 245px; }
-        }
+        @media (min-width: 520px) { .parallax-slider-container { aspect-ratio: 16 / 10; max-height: 245px; } }
         .parallax-slide {
             position: absolute; inset: 0; background-size: cover; background-position: center 20%;
-            opacity: 0; filter: blur(8px) scale(1.08); transform: scale(1.04);
-            transition: opacity 0.65s ease, filter 0.65s ease, transform 0.8s ease-out;
+            opacity: 0; filter: blur(7px) scale(1.06); transition: opacity 0.55s ease, filter 0.55s ease, transform 0.7s ease;
             display: flex; align-items: flex-end; padding: 12px;
         }
-        .parallax-slide.active { opacity: 1; filter: blur(0px) scale(1); transform: scale(1); z-index: 2; }
-        .parallax-slide::after {
-            content: ''; position: absolute; inset: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.82), transparent 55%); z-index: 1;
-        }
+        .parallax-slide.active { opacity: 1; filter: blur(0) scale(1); z-index: 2; }
+        .parallax-slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.82), transparent 55%); z-index: 1; }
         .parallax-tag {
             position: relative; z-index: 3; font-size: 9.5px; font-weight: 700; color: var(--rose-gold-light);
-            text-transform: uppercase; letter-spacing: 1px; background: rgba(20, 20, 24, 0.78);
+            text-transform: uppercase; letter-spacing: 0.9px; background: rgba(20, 20, 24, 0.82);
             padding: 5px 11px; border-radius: 8px; border: 1px solid rgba(229, 190, 158, 0.34);
-            backdrop-filter: blur(8px);
         }
-        .slider-controls {
-            position: absolute; top: 50%; width: 100%; display: flex; justify-content: space-between;
-            transform: translateY(-50%); z-index: 10; padding: 0 8px; pointer-events: none;
-        }
+        .slider-controls { position: absolute; top: 50%; width: 100%; display: flex; justify-content: space-between; transform: translateY(-50%); z-index: 10; padding: 0 8px; pointer-events: none; }
         .slider-btn {
             background: rgba(20, 20, 24, 0.86); border: 1px solid rgba(229, 190, 158, 0.42);
             color: var(--rose-gold-light); width: 36px; height: 36px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; pointer-events: auto; font-size: 11px;
+            display: flex; align-items: center; justify-content: center; cursor: pointer; pointer-events: auto;
         }
-        .slider-btn:active { transform: scale(0.92); }
         .parallax-dots { position: absolute; bottom: 14px; right: 12px; z-index: 10; display: flex; gap: 5px; }
-        .p-dot { width: 6px; height: 6px; border-radius: 999px; border: none; cursor: pointer; background: rgba(252,252,252,0.35); transition: var(--transition); }
+        .p-dot { width: 6px; height: 6px; border-radius: 999px; border: none; cursor: pointer; background: rgba(252,252,252,0.35); }
         .p-dot.active { width: 16px; background: var(--rose-gold); }
 
-        /* Carrossel Clientes VIP */
+        /* Clientes VIP */
         .circle-slider-wrapper {
-            background: var(--surface-card);
-            border: 1px solid rgba(229, 190, 158, 0.18);
-            border-radius: 16px;
-            padding: 12px 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+            background: var(--surface-card); border: 1px solid rgba(229, 190, 158, 0.18);
+            border-radius: 15px; padding: 11px 10px; display: flex; flex-direction: column; gap: 8px;
         }
-        .circle-marquee { width: 100%; overflow: hidden; padding: 2px 0; }
-        .circle-marquee-content {
-            display: flex; gap: 10px; width: max-content;
-            animation: scrollCircleMarquee 34s linear infinite;
-        }
-        .circle-marquee-content:active { animation-play-state: paused; }
-        @keyframes scrollCircleMarquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
+        .circle-marquee { width: 100%; overflow: hidden; }
+        .circle-marquee-content { display: flex; gap: 10px; width: max-content; animation: scrollCircleMarquee 34s linear infinite; }
+        @keyframes scrollCircleMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
         .client-profile-link { text-decoration: none; color: inherit; display: block; }
         .client-profile-card { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 76px; text-align: center; }
         .client-avatar-wrap {
             position: relative; width: 56px; height: 56px; border-radius: 50%;
-            border: 1.5px solid rgba(229, 190, 158, 0.85); padding: 2px;
-            overflow: hidden; background: #18181c;
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 0 12px rgba(229, 190, 158, 0.22);
+            border: 1.5px solid rgba(229, 190, 158, 0.85); padding: 2px; overflow: hidden;
+            background: #18181c; display: flex; align-items: center; justify-content: center;
         }
-        .client-avatar-img {
-            width: 100%; height: 100%; border-radius: 50%;
-            object-fit: cover; object-position: center 20%; display: block;
-        }
-        .client-fallback {
-            display: none; font-size: 12px; font-weight: 700; color: var(--rose-gold-light);
-        }
+        .client-avatar-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 20%; display: block; }
+        .client-fallback { display: none; font-size: 12px; font-weight: 700; color: var(--rose-gold-light); }
         .client-avatar-wrap.is-fallback .client-avatar-img { display: none; }
         .client-avatar-wrap.is-fallback .client-fallback { display: flex; }
-        .client-handle {
-            font-size: 8px; color: var(--text-muted); line-height: 1.25;
-            overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 100%;
-        }
+        .client-handle { font-size: 8px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 100%; }
 
-        /* Avaliações */
+        /* Avaliações COM FOTO */
         .review-carousel {
-            background: var(--surface-card); border: 1px dashed rgba(229, 190, 158, 0.35);
-            border-radius: 16px; padding: 22px 16px 32px; position: relative; min-height: 170px;
+            background: var(--surface-card); border: 1px solid rgba(229, 190, 158, 0.25);
+            border-radius: 16px; padding: 18px 42px 34px; position: relative; min-height: 205px;
             display: flex; align-items: center; justify-content: center; text-align: center;
         }
-        .review-slide { display: none; width: 100%; flex-direction: column; align-items: center; gap: 7px; }
+        .review-slide { display: none; width: 100%; flex-direction: column; align-items: center; gap: 8px; }
         .review-slide.active { display: flex; }
+        .review-avatar-wrap {
+            position: relative; width: 64px; height: 64px; border-radius: 50%;
+            border: 2px solid var(--rose-gold); padding: 2px; overflow: hidden;
+            background: #18181c; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 14px rgba(229, 190, 158, 0.28);
+        }
+        .review-avatar-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 20%; display: block; }
+        .review-avatar-wrap.is-fallback .review-avatar-img { display: none; }
+        .review-avatar-wrap.is-fallback .client-fallback { display: flex; font-size: 14px; }
         .stars { color: var(--rose-gold); font-size: 10px; letter-spacing: 2px; }
-        .review-text { font-size: clamp(10.5px, 2.9vw, 11.5px); font-style: italic; color: var(--text-main); line-height: 1.5; font-weight: 300; }
-        .review-author { font-size: 9.5px; color: var(--rose-gold); font-weight: 600; text-transform: uppercase; letter-spacing: 0.7px; }
-        .carousel-indicators { position: absolute; bottom: 12px; display: flex; gap: 5px; }
-        .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.22); cursor: pointer; transition: var(--transition); }
-        .dot.active { background: var(--rose-gold); width: 16px; border-radius: 3px; }
+        .review-text { font-size: clamp(10.5px, 2.9vw, 12px); font-style: italic; color: var(--text-main); line-height: 1.5; font-weight: 300; overflow-wrap: anywhere; }
+        .review-author { font-size: 9.5px; color: var(--rose-gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; overflow-wrap: anywhere; }
+        .review-nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 32px; height: 32px; border-radius: 50%;
+            background: rgba(20, 20, 24, 0.88); border: 1px solid rgba(229, 190, 158, 0.35);
+            color: var(--rose-gold-light); display: flex; align-items: center; justify-content: center; cursor: pointer;
+        }
+        .review-prev { left: 8px; }
+        .review-next { right: 8px; }
+        .carousel-indicators { position: absolute; bottom: 11px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; max-width: 90%; }
+        .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.22); cursor: pointer; }
+        .dot.active { background: var(--rose-gold); width: 15px; border-radius: 3px; }
 
-        /* Site em construção */
+        /* Lista compacta de clientes com foto abaixo do card principal (aproveita o espaço no mobile) */
+        .review-list-grid {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+        }
+        .review-mini-card {
+            background: var(--surface-card); border: 1px solid rgba(229, 190, 158, 0.16);
+            border-radius: 12px; padding: 9px 10px; display: flex; align-items: center; gap: 8px;
+            text-align: left; cursor: pointer; min-width: 0;
+        }
+        .review-mini-avatar {
+            position: relative; width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+            border: 1.5px solid rgba(229, 190, 158, 0.75); overflow: hidden;
+            background: #18181c; display: flex; align-items: center; justify-content: center;
+        }
+        .review-mini-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+        .review-mini-avatar.is-fallback img { display: none; }
+        .review-mini-avatar.is-fallback .client-fallback { display: flex; font-size: 10px; }
+        .review-mini-info { min-width: 0; }
+        .review-mini-name { font-size: 9px; font-weight: 700; color: var(--rose-gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .review-mini-quote { font-size: 8.2px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
         .construction-ui { text-align: center; padding: 30px 16px; background: rgba(0,0,0,0.3); border-radius: 16px; border: 1px solid rgba(255,255,255,0.06); }
         .gears-icon-wrapper { font-size: 28px; color: var(--rose-gold); margin-bottom: 14px; display: flex; justify-content: center; gap: 6px; animation: gearRotate 6s linear infinite; }
         @keyframes gearRotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
@@ -341,8 +319,9 @@
         @keyframes loadingProgress { 0% { left: -40%; } 100% { left: 100%; } }
 
         .footer {
-            text-align: center; padding: 14px; font-size: 8.5px; color: var(--text-muted);
-            letter-spacing: 1.4px; text-transform: uppercase; border-top: 1px solid rgba(255,255,255,0.06);
+            text-align: center; padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+            font-size: 8.5px; color: var(--text-muted); letter-spacing: 1.2px; text-transform: uppercase;
+            border-top: 1px solid rgba(255,255,255,0.06); flex-shrink: 0;
         }
     </style>
 </head>
@@ -371,7 +350,6 @@
             <button type="button" class="tab" data-tab="site" onclick="switchTab(event, 'site')">Site</button>
         </nav>
 
-        <!-- ABA 1: INÍCIO / LOJAS -->
         <section id="tab-atendimento" class="tab-content active">
             <div class="quick-actions-row">
                 <a href="https://instagram.com/annyoticaof" target="_blank" rel="noopener noreferrer" class="btn-outline-clean">
@@ -430,7 +408,6 @@
             </div>
         </section>
 
-        <!-- ABA 2: VITRINE (COM LOJA DE LIMOEIRO + CLIENTES VIP) -->
         <section id="tab-vitrine" class="tab-content">
             <div class="slider-title">
                 <span><i class="fa-solid fa-crown"></i> Coleções &amp; Lojas</span>
@@ -474,68 +451,23 @@
             </a>
         </section>
 
-        <!-- ABA 3: AVALIAÇÕES -->
         <section id="tab-experiencia" class="tab-content">
-            <h3 class="slider-title">O que dizem sobre nós</h3>
-            <div class="review-carousel">
-                <div class="review-slide active">
-                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                    <p class="review-text">"Qualidade, estilo e bom gosto em cada detalhe! Essa ótica arrasa demais!"</p>
-                    <div class="review-author">@naiannykelly.merodac</div>
-                </div>
-                <div class="review-slide">
-                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                    <p class="review-text">"Atendimento impecável, curadoria diferenciada e experiência de boutique do início ao fim."</p>
-                    <div class="review-author">@gilneycriative</div>
-                </div>
-                <div class="review-slide">
-                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                    <p class="review-text">"Armações leves e acabamento impecável para o dia a dia."</p>
-                    <div class="review-author">@ellen_fons3ca</div>
-                </div>
-                <div class="review-slide">
-                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                    <p class="review-text">"Sempre encontro modelos elegantes e atendimento atencioso."</p>
-                    <div class="review-author">@heloane_o</div>
-                </div>
-                <div class="review-slide">
-                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                    <p class="review-text">"Ajuste perfeito e consultoria que realmente valoriza o rosto."</p>
-                    <div class="review-author">@anaportopontes</div>
-                </div>
-                <div class="review-slide">
-                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                    <p class="review-text">"Conforto desde a primeira prova até a entrega das lentes."</p>
-                    <div class="review-author">@lauramaia_</div>
-                </div>
-                <div class="review-slide">
-                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                    <p class="review-text">"Cuidado em cada detalhe, vale muito a visita em Limoeiro."</p>
-                    <div class="review-author">Juliete Santos</div>
-                </div>
-                <div class="review-slide">
-                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                    <p class="review-text">"As armações valorizam muito o olhar e não pesam no rosto."</p>
-                    <div class="review-author">@rafaeelaleencar</div>
-                </div>
-                <div class="review-slide">
-                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                    <p class="review-text">"Experiência super acolhedora e lentes com nitidez excelente."</p>
-                    <div class="review-author">@marianapimenta</div>
-                </div>
-                <div class="review-slide">
-                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                    <p class="review-text">"Curadoria de bom gosto e entrega rápida do jeito que a gente gosta."</p>
-                    <div class="review-author">@faby_oliveira2704</div>
-                </div>
-                <div class="carousel-indicators">
-                    <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
-                    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
-                </div>
+            <div class="slider-title">
+                <span>O que dizem sobre nós</span>
+                <span id="reviewCounter">1 / 10</span>
             </div>
+
+            <div class="review-carousel" id="reviewCarousel">
+                <button type="button" class="review-nav-btn review-prev" onclick="setReview(currentSlide - 1)" aria-label="Avaliação anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                <div id="reviewSlidesContainer" style="width:100%;"></div>
+                <button type="button" class="review-nav-btn review-next" onclick="setReview(currentSlide + 1)" aria-label="Próxima avaliação"><i class="fa-solid fa-chevron-right"></i></button>
+                <div class="carousel-indicators" id="reviewDots"></div>
+            </div>
+
+            <div class="unit-list-label">Todos os depoimentos (toque para ler)</div>
+            <div class="review-list-grid" id="reviewMiniGrid"></div>
         </section>
 
-        <!-- ABA 4: SITE EM CONSTRUÇÃO -->
         <section id="tab-site" class="tab-content">
             <div class="construction-ui">
                 <div class="gears-icon-wrapper">
@@ -558,54 +490,70 @@
                 handle: '@naiannykelly.merodac',
                 url: 'https://instagram.com/naiannykelly.merodac',
                 initials: 'NK',
+                quote: 'Qualidade, estilo e bom gosto em cada detalhe! Essa ótica arrasa demais!',
                 img: 'https://instagram.fjdo1-1.fna.fbcdn.net/v/t51.82787-19/855642372_18047915033815582_2002268203455755921_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GAQRADMe6oasex5AAJE2CpRSfMkbbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy41NDEuQzMifQ%3D%3D&_nc_ohc=0f-6JDtFFNIQ7kNvwGAg53L&_nc_oc=AdqPG4A6nwRrkqhNGVjiW8wuqwrEnb588eHfwBLbhNiWI-IIsJU9W5rtESZE8HO4drQZ32cOOFFSBO6fsIITf1_C&_nc_zt=24&_nc_ht=instagram.fjdo1-1.fna&_nc_gid=-AFEc8XtIMo6FGEUx9QDrw&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVt0hBSw2MywtQSNnEEPCSTmGnsCqnLJWeVfmj1Hy6oZQ&oe=6B35AF6F'
+            },
+            {
+                handle: '@gilneycriative',
+                url: 'https://instagram.com/gilneycriative',
+                initials: 'GC',
+                quote: 'Atendimento impecável, curadoria diferenciada e experiência de boutique do início ao fim.',
+                img: 'https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/lOGO%20aNNE.png'
             },
             {
                 handle: '@ellen_fons3ca',
                 url: 'https://instagram.com/ellen_fons3ca',
                 initials: 'EF',
+                quote: 'Armações leves e acabamento impecável para o dia a dia.',
                 img: 'https://instagram.fjdo10-2.fna.fbcdn.net/v/t51.82787-19/958331071_18102109310441449_9121319893122893008_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=GL-4HjnpVyLDxU9AANBES7AdcJV_bmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=j1HTM0ZlcO0Q7kNvwERGLoo&_nc_oc=Adr8n1uDzCGhZLTO9pwItiZGdhh4VJRDzgiAxkPU9cO-KYu2Jj66NC0lhVGMFi_83JBfSh4UNqE7zbPHWKVCLtEs&_nc_zt=24&_nc_ht=instagram.fjdo10-2.fna&_nc_gid=tXQHmgHpNm_33S3DY-qapQ&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQW5q1Belhxyyxvj6EYMZVQZp3p4hhguaAgWX6im-M0CDg&oe=6B35869F'
             },
             {
                 handle: '@heloane_o',
                 url: 'https://instagram.com/heloane_o',
                 initials: 'HO',
+                quote: 'Sempre encontro modelos elegantes e atendimento atencioso.',
                 img: 'https://instagram.fjdo10-2.fna.fbcdn.net/v/t51.82787-19/958174239_18393901726224563_7450645145360692524_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=GB_UHDmz0Gz6J1lBACx1ttRIAmZnbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy43MjAuQzMifQ%3D%3D&_nc_ohc=NqHCGBMXNpwQ7kNvwH0107c&_nc_oc=AdpG_EAnt5uDjT6ML8FxkeUcAgAfZtb67zIhua76HBfbYsUV17ApAx-JZ3vVidHyDQPueX-vmXsJj5cJ0DpEUQnQ&_nc_zt=24&_nc_ht=instagram.fjdo10-2.fna&_nc_gid=UWkngVnaJl_CU9w2xcbNOw&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQWFXFXkRilBio2YgaErbT2ftLmQnaRAfkviB6HtGQsjHA&oe=6B3593C8'
             },
             {
                 handle: '@anaportopontes',
                 url: 'https://instagram.com/anaportopontes',
                 initials: 'AP',
+                quote: 'Ajuste perfeito e consultoria que realmente valoriza o rosto.',
                 img: 'https://instagram.fjdo10-1.fna.fbcdn.net/v/t51.82787-19/778817228_18414757324144397_1302729816501897959_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GMzOay4NP_7MH2xBAOfK567dORQSbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=0e4T1MVdFvgQ7kNvwFM_vMi&_nc_oc=AdprOJCN7e3oU-wL7eMmk92EhCZGS0TvqAOiwQGOlyp6dcYvcKls30Cr2eD2b6FavDC5GxMCeriJQmCpCLj6Ir8i&_nc_zt=24&_nc_ht=instagram.fjdo10-1.fna&_nc_gid=sxkUb8ccRZsU0r5notF4Uw&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQXz0vCxpYBJueiSc2i6-TdEGLEEjXlNKRmGy8xmnM-WPg&oe=6B35A879'
             },
             {
                 handle: '@lauramaia_',
                 url: 'https://instagram.com/lauramaia_',
                 initials: 'LM',
+                quote: 'Conforto desde a primeira prova até a entrega das lentes.',
                 img: 'https://instagram.fjdo10-1.fna.fbcdn.net/v/t51.82787-19/764216688_18572203456071286_4298065010069247744_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=GHAFjS12BrIVUvtBAACXtsJay6U7bmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy45NDcuQzMifQ%3D%3D&_nc_ohc=1dsSsxkocd8Q7kNvwENEcOO&_nc_oc=AdowqsH_zrPOCmtpJf_Ch_6Q8xceu-XuI0EAgl5iYPyxu8r0TuZMMToLtHnKDT1W98SzflXuXtEmNPVK6eyUUASA&_nc_zt=24&_nc_ht=instagram.fjdo10-1.fna&_nc_gid=sxkUb8ccRZsU0r5notF4Uw&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQV_rZ_brZvBUddfGlGWq7ERF2EKzFEPqqnhmPEycqBasA&oe=6B359F65'
             },
             {
                 handle: 'Juliete Santos',
                 url: 'https://instagram.com/annyoticaof',
                 initials: 'JS',
+                quote: 'Cuidado em cada detalhe, vale muito a visita em Limoeiro.',
                 img: 'https://instagram.fjdo10-2.fna.fbcdn.net/v/t51.82787-19/535004144_18513953734025214_270253270352409785_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=GPCD4x-_X7TDV8ZBALk0vuLqIcADbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=XQPg-VhSRMUQ7kNvwE_3ngN&_nc_oc=Adpno6N8UVU0VhGF61g5T1-UwH0rjRSXYcGhDqGuSjWiSlUuMkSj5QqLQLyWLEBf41FHfjl6t6OGJA0MeVcN8c0I&_nc_zt=24&_nc_ht=instagram.fjdo10-2.fna&_nc_gid=AwHyhm-CSwLybv-vAW5TJQ&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQWJmXY6JOG8MeD6DU1nrV82zz2misF7j9RqU8EGRt395A&oe=6B35A1F5'
             },
             {
                 handle: '@rafaeelaleencar',
                 url: 'https://instagram.com/rafaeelaleencar',
                 initials: 'RA',
+                quote: 'As armações valorizam muito o olhar e não pesam no rosto.',
                 img: 'https://instagram.fjdo10-2.fna.fbcdn.net/v/t51.82787-19/955968835_18644653543055634_9097102664016654634_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=GEPt_jgS4WSvNj1CACrx_KWsZj9_bmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=VLR-0vNWn-4Q7kNvwEANpeH&_nc_oc=AdrwQeCjJF2nEJWl8D6D9Hrz5niL_nzzyievzOpMmS5dBd3G0-B09WYs59PiEpIwYrLH16cQxi104iJMa41AsQu8&_nc_zt=24&_nc_ht=instagram.fjdo10-2.fna&_nc_gid=QIcJMUazR3wgIYsdVyyimA&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVCKS2650_GfRWUd7duGMzZvWu5xpw_oc5CtDr8EGFWEQ&oe=6B35A560'
             },
             {
                 handle: '@marianapimenta',
                 url: 'https://instagram.com/marianapimenta',
                 initials: 'MP',
+                quote: 'Experiência super acolhedora e lentes com nitidez excelente.',
                 img: 'https://instagram.fjdo1-2.fna.fbcdn.net/v/t51.2885-19/454543614_562340299454550_7193117990885726281_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=GP7IFxtWuMoNcv8BAEkYN7KzFtNjbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=LF8TUNZGX24Q7kNvwFOZOtf&_nc_oc=AdqPxQOmbYek1S_w1c5mpEHX-nWJBK4ZHo6KUzggfzS7bysIanH5p7sdJvj2ofYgVRsMJ7yz1B-mHNZ_3t7NeVWt&_nc_zt=24&_nc_ht=instagram.fjdo1-2.fna&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVO6l2FRDJ76hZqlewfHF8bgaQ8FutQV0AYwgLFZWguvQ&oe=6B35B549'
             },
             {
                 handle: '@faby_oliveira2704',
                 url: 'https://instagram.com/faby_oliveira2704',
                 initials: 'FO',
+                quote: 'Curadoria de bom gosto e entrega rápida do jeito que a gente gosta.',
                 img: 'https://instagram.fjdo1-2.fna.fbcdn.net/v/t51.82787-19/956979176_18105645581650502_6696089072901941704_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=GOhXCjlGylId-VJAAMjpsc6ISe1cbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=EApKuJ1a_hkQ7kNvwGSY_OB&_nc_oc=Adoom6QoqCKgtJPYyy99dhxQVOkBjIzE1BPrOzYTtLlwyCS5ndgIVcgPf1LzeoyA0VwKdKVRM1p_d7rC3gd73fBG&_nc_zt=24&_nc_ht=instagram.fjdo1-2.fna&_nc_gid=8mEAPHvoMq78S6WqlUFICA&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQUp3AhoIQje3wklu-B66p48uxuyQsZt6LqVuBCdzYrG6g&oe=6B35B4F0'
             }
         ];
@@ -626,7 +574,45 @@
                 </a>
             `).join('');
         }
+
+        function renderReviews() {
+            const slidesBox = document.getElementById('reviewSlidesContainer');
+            const dotsBox = document.getElementById('reviewDots');
+            const miniGrid = document.getElementById('reviewMiniGrid');
+            if (!slidesBox || !dotsBox || !miniGrid) return;
+
+            slidesBox.innerHTML = VIP_CLIENTS.map((c, i) => `
+                <div class="review-slide ${i === 0 ? 'active' : ''}">
+                    <div class="review-avatar-wrap">
+                        <img src="${c.img}" alt="${c.handle}" class="review-avatar-img" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
+                        <span class="client-fallback">${c.initials}</span>
+                    </div>
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="review-text">"${c.quote}"</p>
+                    <div class="review-author">${c.handle}</div>
+                </div>
+            `).join('');
+
+            dotsBox.innerHTML = VIP_CLIENTS.map((_, i) => `
+                <div class="dot ${i === 0 ? 'active' : ''}" onclick="setReview(${i})"></div>
+            `).join('');
+
+            miniGrid.innerHTML = VIP_CLIENTS.map((c, i) => `
+                <button type="button" class="review-mini-card" onclick="setReview(${i})">
+                    <div class="review-mini-avatar">
+                        <img src="${c.img}" alt="${c.handle}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
+                        <span class="client-fallback">${c.initials}</span>
+                    </div>
+                    <div class="review-mini-info">
+                        <div class="review-mini-name">${c.handle}</div>
+                        <div class="review-mini-quote">${c.quote}</div>
+                    </div>
+                </button>
+            `).join('');
+        }
+
         renderVipMarquee();
+        renderReviews();
 
         function vibrateDevice(pattern = [22, 18, 28]) {
             if ("vibrate" in navigator) {
@@ -639,7 +625,7 @@
             el.classList.remove('press-glow');
             void el.offsetWidth;
             el.classList.add('press-glow');
-            setTimeout(() => el.classList.remove('press-glow'), 480);
+            setTimeout(() => el.classList.remove('press-glow'), 460);
         }
 
         document.addEventListener('pointerdown', (e) => {
@@ -692,16 +678,25 @@
         }, { passive: true });
 
         let currentSlide = 0;
-        const slides = document.querySelectorAll('.review-slide');
-        const dots = document.querySelectorAll('.carousel-indicators .dot');
+        const reviewSlides = document.querySelectorAll('#reviewSlidesContainer .review-slide');
+        const reviewDots = document.querySelectorAll('#reviewDots .dot');
+        const reviewCounter = document.getElementById('reviewCounter');
 
         function setReview(index) {
-            currentSlide = (index + slides.length) % slides.length;
-            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
-            dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+            currentSlide = (index + reviewSlides.length) % reviewSlides.length;
+            reviewSlides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            reviewDots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+            if (reviewCounter) reviewCounter.textContent = `${currentSlide + 1} / ${reviewSlides.length}`;
         }
-        dots.forEach((d, i) => d.addEventListener('click', () => setReview(i)));
         setInterval(() => setReview(currentSlide + 1), 4500);
+
+        const reviewCarouselEl = document.getElementById('reviewCarousel');
+        let revStartX = 0;
+        reviewCarouselEl.addEventListener('touchstart', e => { revStartX = e.touches[0].clientX; }, { passive: true });
+        reviewCarouselEl.addEventListener('touchend', e => {
+            const diff = e.changedTouches[0].clientX - revStartX;
+            if (Math.abs(diff) > 40) setReview(currentSlide + (diff < 0 ? 1 : -1));
+        }, { passive: true });
 
         function initParticles(canvasId, count, minR, maxR, minAlpha, maxAlpha, speedY) {
             const canvas = document.getElementById(canvasId);
@@ -710,10 +705,7 @@
             const colors = ['#fef1e5', '#e5be9e', '#c0916d'];
             let particles = [];
 
-            function resize() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
+            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
             resize();
             window.addEventListener('resize', resize);
 
