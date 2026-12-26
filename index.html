@@ -105,11 +105,13 @@
         @keyframes slideUpFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         /* --- BOTÕES E CTAS --- */
+        .whatsapp-stack { display: flex; flex-direction: column; gap: 8px; }
+
         .btn-primary {
             display: flex; align-items: center; justify-content: center; gap: 8px;
             background: linear-gradient(135deg, var(--rose-gold) 0%, var(--rose-gold-dark) 100%);
-            color: var(--bg-deep); padding: 14px; border-radius: 12px; font-weight: 700; font-size: 12px;
-            letter-spacing: 1px; text-transform: uppercase; text-decoration: none;
+            color: var(--bg-deep); padding: 13px 14px; border-radius: 12px; font-weight: 700; font-size: 11px;
+            letter-spacing: 0.8px; text-transform: uppercase; text-decoration: none;
             box-shadow: 0 6px 18px rgba(229, 190, 158, 0.25); transition: var(--transition);
             position: relative; overflow: hidden;
         }
@@ -120,6 +122,15 @@
         }
         @keyframes buttonShine { 0% { left: -100%; } 20%, 100% { left: 200%; } }
         .btn-primary:active { transform: scale(0.97); }
+
+        .btn-secondary-wa {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            background: rgba(229, 190, 158, 0.14); border: 1px solid rgba(229, 190, 158, 0.55);
+            color: var(--rose-gold-light); padding: 12px 14px; border-radius: 12px; font-weight: 700; font-size: 10.5px;
+            letter-spacing: 0.8px; text-transform: uppercase; text-decoration: none; transition: var(--transition);
+        }
+        .btn-secondary-wa:hover { background: rgba(229, 190, 158, 0.24); border-color: var(--rose-gold-light); }
+        .btn-secondary-wa:active { transform: scale(0.97); }
 
         .btn-instagram {
             display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -255,9 +266,17 @@
 
         <!-- ABA 1: ATENDIMENTO & LOJAS -->
         <section id="tab-atendimento" class="tab-content active">
-            <a href="https://wa.me/5588981728607?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20VIP%20com%20um%20consultor%20especializado." target="_blank" rel="noopener noreferrer" class="btn-primary" onclick="vibrateDevice()">
-                <i class="fa-brands fa-whatsapp fa-xl" aria-hidden="true"></i> Falar com Consultor VIP
-            </a>
+            <div class="whatsapp-stack">
+                <!-- WhatsApp 1: Limoeiro do Norte - CE -->
+                <a href="https://wa.me/5588981728607?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20VIP%20na%20unidade%20de%20Limoeiro%20do%20Norte." target="_blank" rel="noopener noreferrer" class="btn-primary" onclick="vibrateDevice()">
+                    <i class="fa-brands fa-whatsapp fa-lg" aria-hidden="true"></i> WhatsApp Limoeiro do Norte - CE
+                </a>
+
+                <!-- WhatsApp 2: São Miguel - RN -->
+                <a href="https://wa.me/5584996076203?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20VIP%20na%20unidade%20de%20São%20Miguel%20-%20RN." target="_blank" rel="noopener noreferrer" class="btn-secondary-wa" onclick="vibrateDevice()">
+                    <i class="fa-brands fa-whatsapp fa-lg" aria-hidden="true"></i> WhatsApp São Miguel - RN
+                </a>
+            </div>
 
             <a href="https://instagram.com/annyoticaof" target="_blank" rel="noopener noreferrer" class="btn-instagram" onclick="vibrateDevice()">
                 <i class="fa-brands fa-instagram fa-lg" aria-hidden="true"></i> Instagram (@annyoticaof)
