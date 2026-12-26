@@ -5,6 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Anny Ótica | Boutique Visual</title>
 
+    <!-- Preview de compartilhamento (WhatsApp, Instagram, Facebook) -->
+    <meta name="description" content="Cuidar da sua visão é o nosso maior compromisso. Há mais de 10 anos transformando olhares. Confira nossas unidades em Limoeiro do Norte - CE e São Miguel - RN.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Anny Ótica | Boutique Visual">
+    <meta property="og:description" content="Há mais de 10 anos transformando olhares! Veja nossa vitrine, avaliações e fale direto com nossas lojas em Limoeiro do Norte (CE) e São Miguel (RN).">
+    <meta property="og:image" content="https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/lOGO%20aNNE.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://annyotica.vercel.app/">
+
+    <!-- Preview para Twitter / outros apps -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Anny Ótica | Boutique Visual">
+    <meta name="twitter:description" content="Há mais de 10 anos transformando olhares! Acesse nossa vitrine, rotas e WhatsApp das unidades CE e RN.">
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/lOGO%20aNNE.png">
+
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/lOGO%20aNNE.png">
     <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/lOGO%20aNNE.png">
 
@@ -353,7 +371,7 @@
                     <i class="fa-solid fa-share-nodes"></i> Compartilhar
                 </button>
             </div>
-            <div id="shareFeedback" class="share-feedback">Link copiado para compartilhar!</div>
+            <div id="shareFeedback" class="share-feedback">Texto e link copiados para compartilhar!</div>
 
             <div class="unit-list-label">Nossas Unidades</div>
 
@@ -489,7 +507,7 @@
                 url: 'https://instagram.com/gilneycriative',
                 initials: 'GC',
                 quote: 'Atendimento impecável, curadoria diferenciada e experiência de boutique do início ao fim.',
-                img: 'https://instagram.fjdo10-1.fna.fbcdn.net/v/t51.82787-19/825350325_18092424878538622_2825011105750860688_n.jpg?stp=dst-'
+                img: 'https://instagram.fjdo10-1.fna.fbcdn.net/v/t51.82787-19/825350325_18092424878538622_2825011105750860688_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GLXYMTF_vwLu9kZAAJBD0BSidDQnbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=NM54c_EJm_YQ7kNvwHvnW7-&_nc_oc=AdpopegteKofKEzq0BgWT8FZEX1XzL-G7QWTH33qhNXKanh0EXpyT1EzjZZaC-mQFZNFsrgyECcNQAvPNX5wR7xv&_nc_zt=24&_nc_ht=instagram.fjdo10-1.fna&_nc_gid=fiTpUpfApvXrFhPzay5qIA&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVtCfCjOFEKp15SM4a6kky6NPN0Ze0rH382maBBGTSc4w&oe=6B35A8CF'
             },
             {
                 handle: '@ellen_fons3ca',
@@ -615,13 +633,20 @@
 
         function shareBoutique() {
             const url = window.location.href;
+            const shareText = "Conheça a Anny Ótica | Boutique Visual! ✨ Há mais de 10 anos transformando olhares.\n\nAcesse nossa vitrine, avaliações e fale direto pelo WhatsApp com nossas unidades em Limoeiro do Norte (CE) e São Miguel (RN):";
+
             if (navigator.share) {
-                navigator.share({ title: 'Anny Ótica | Boutique Visual', url }).catch(() => {});
+                navigator.share({
+                    title: 'Anny Ótica | Boutique Visual',
+                    text: shareText,
+                    url: url
+                }).catch(() => {});
             } else if (navigator.clipboard) {
-                navigator.clipboard.writeText(url).then(() => {
+                navigator.clipboard.writeText(`${shareText}\n${url}`).then(() => {
                     const fb = document.getElementById('shareFeedback');
+                    fb.textContent = "Texto e link copiados para compartilhar!";
                     fb.classList.add('show');
-                    setTimeout(() => fb.classList.remove('show'), 2200);
+                    setTimeout(() => fb.classList.remove('show'), 2400);
                 });
             }
         }
