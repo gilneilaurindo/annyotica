@@ -5,27 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Anny Ótica | Boutique Visual</title>
 
-    <!-- Ícone da Página (Favicon) -->
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/lOGO%20aNNE.png">
     <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/gilneilaurindo/annyotica/main/lOGO%20aNNE.png">
 
-    <!-- Meta Tags de Compartilhamento -->
-    <meta name="description" content="Cuidar da sua visão é o nosso maior compromisso. Há mais de 10 anos transformando olhares em Limoeiro do Norte - CE e São Miguel - RN.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Anny Ótica | Boutique Visual">
-    <meta property="og:description" content="Cuidar da sua visão é o nosso maior compromisso. Atendimento VIP, armações exclusivas e coleções selecionadas em Limoeiro do Norte - CE e São Miguel - RN.">
-    <meta property="og:image" content="https://drive.google.com/thumbnail?id=1soGl975ekoH-JQlLyLrjHzfn0_yxgg4h&sz=w1200">
-    <meta name="twitter:card" content="summary_large_image">
-
-    <!-- Fontes e Ícones -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         :root {
             --bg-deep: #141416;
-            --surface-glass: rgba(28, 28, 32, 0.84);
-            --surface-card: rgba(20, 20, 24, 0.92);
+            --surface-glass: rgba(28, 28, 32, 0.88);
+            --surface-card: rgba(20, 20, 24, 0.94);
             --rose-gold: #e5be9e;
             --rose-gold-light: #fef1e5;
             --rose-gold-dark: #c0916d;
@@ -56,543 +46,209 @@
             display: flex;
             justify-content: center;
             align-items: flex-start;
-            padding: max(10px, env(safe-area-inset-top)) 10px max(16px, env(safe-area-inset-bottom)) 10px;
+            padding: max(8px, env(safe-area-inset-top)) 8px max(16px, env(safe-area-inset-bottom)) 8px;
             position: relative;
         }
 
         @media (min-width: 520px) {
-            body {
-                align-items: center;
-                padding: 20px;
-            }
+            body { align-items: center; padding: 20px; }
         }
 
-        /* --- PARTÍCULAS ANIMADAS (FUNDO + FRENTE) --- */
         .particles-bg {
-            position: fixed;
-            inset: 0;
-            z-index: 1;
-            background:
-                radial-gradient(ellipse 85% 55% at 50% 0%, rgba(229, 190, 158, 0.12) 0%, transparent 72%),
-                var(--bg-deep);
-            pointer-events: none;
-            overflow: hidden;
+            position: fixed; inset: 0; z-index: 1;
+            background: radial-gradient(ellipse 85% 55% at 50% 0%, rgba(229, 190, 158, 0.14) 0%, transparent 72%), var(--bg-deep);
+            pointer-events: none; overflow: hidden;
         }
-        .particles-front {
-            position: fixed;
-            inset: 0;
-            z-index: 30;
-            pointer-events: none;
-            overflow: hidden;
-        }
-        .particle-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            display: block;
-            pointer-events: none;
-        }
+        .particles-front { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+        .particle-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 
-        /* --- CONTAINER PRINCIPAL --- */
         .app-wrapper {
-            width: 100%;
-            max-width: 430px;
-            min-height: calc(100dvh - 24px);
+            width: 100%; max-width: 430px; min-width: 0;
             background: var(--surface-glass);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-radius: 22px;
-            border: 1px solid rgba(229, 190, 158, 0.22);
-            box-shadow: 0 20px 54px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(254, 241, 229, 0.10);
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            z-index: 10;
-            overflow: hidden;
-            animation: appFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            border-radius: 20px;
+            border: 1px solid rgba(229, 190, 158, 0.24);
+            box-shadow: 0 20px 54px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(254, 241, 229, 0.12);
+            display: flex; flex-direction: column; position: relative; z-index: 10; overflow: hidden;
         }
 
         @media (min-width: 520px) {
-            .app-wrapper {
-                min-height: auto;
-                max-height: 92dvh;
-                overflow-y: auto;
-                scrollbar-width: none;
-                border-radius: 26px;
-            }
+            .app-wrapper { max-height: 92dvh; overflow-y: auto; scrollbar-width: none; border-radius: 26px; }
             .app-wrapper::-webkit-scrollbar { display: none; }
         }
 
-        @keyframes appFadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        .header { text-align: center; padding: 18px 14px 12px 14px; flex-shrink: 0; border-bottom: 1px solid rgba(254, 241, 229, 0.07); }
+        .logo-img-container { width: 100%; max-width: 200px; min-height: 48px; margin: 0 auto 8px auto; display: flex; justify-content: center; align-items: center; }
+        .logo-img { width: 100%; height: auto; max-height: 56px; object-fit: contain; display: block; }
+        .slogan { font-size: clamp(8.5px, 2.5vw, 9.8px); color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; line-height: 1.45; overflow-wrap: anywhere; }
+        .slogan span { color: var(--rose-gold); font-weight: 600; display: block; margin-top: 3px; }
 
-        /* --- HEADER & LOGO --- */
-        .header {
-            text-align: center;
-            padding: 20px 16px 13px 16px;
-            flex-shrink: 0;
-            border-bottom: 1px solid rgba(254, 241, 229, 0.07);
-        }
-        .logo-img-container {
-            width: 100%;
-            max-width: 210px;
-            height: 54px;
-            margin: 0 auto 8px auto;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .logo-img { width: 100%; height: 100%; object-fit: contain; display: block; }
-
-        .slogan {
-            font-size: clamp(8.8px, 2.4vw, 9.8px);
-            color: var(--text-muted);
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            line-height: 1.5;
-            font-weight: 400;
-        }
-        .slogan span {
-            color: var(--rose-gold);
-            font-weight: 600;
-            display: block;
-            margin-top: 2px;
-            letter-spacing: 1px;
-        }
-
-        /* --- MENU DE NAVEGAÇÃO (5 ABAS COMPACTAS) --- */
         .tabs {
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 3px;
-            margin: 12px 12px 12px 12px;
-            flex-shrink: 0;
-            background: rgba(20, 20, 24, 0.78);
-            padding: 4px;
-            border-radius: 14px;
-            border: 1px solid rgba(229, 190, 158, 0.16);
+            display: flex; gap: 4px; margin: 10px 10px 12px 10px; flex-shrink: 0;
+            background: rgba(20, 20, 24, 0.82); padding: 4px; border-radius: 14px;
+            border: 1px solid rgba(229, 190, 158, 0.18); overflow-x: auto; scrollbar-width: none;
         }
+        .tabs::-webkit-scrollbar { display: none; }
         .tab {
-            background: transparent;
-            border: 1px solid transparent;
-            color: var(--text-muted);
-            height: 36px;
-            padding: 0 2px;
-            border-radius: 10px;
-            font-size: clamp(7.2px, 1.9vw, 8.6px);
-            font-weight: 600;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: var(--transition);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            flex: 1 0 auto; min-width: 68px; background: transparent; border: 1px solid transparent;
+            color: var(--text-muted); min-height: 36px; padding: 6px 8px; border-radius: 10px;
+            font-size: clamp(8px, 2.2vw, 9px); font-weight: 600; letter-spacing: 0.4px;
+            text-transform: uppercase; cursor: pointer; transition: var(--transition); white-space: nowrap;
             transform: none !important;
+        }
+        @media (min-width: 440px) {
+            .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow-x: visible; }
+            .tab { min-width: 0; padding: 6px 4px; }
         }
         .tab:hover { color: var(--rose-gold-light); }
         .tab.active {
             background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 55%, var(--rose-gold-dark) 100%);
-            color: var(--bg-deep);
-            font-weight: 700;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.30);
+            color: var(--bg-deep); font-weight: 700;
         }
 
-        /* --- CONTEÚDO DAS ABAS --- */
-        .tab-content {
-            display: none;
-            padding: 0 12px 16px 12px;
-            flex: 1;
-            contain: layout style;
-        }
+        .tab-content { display: none; padding: 0 10px 16px 10px; flex: 1; contain: layout style; }
         .tab-content.active { display: flex; flex-direction: column; gap: 10px; }
 
+        /* Efeito de luz visível no mobile sem mudar tamanho nem layout */
+        @keyframes mobileLightPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(254, 241, 229, 0.85), 0 0 24px rgba(229, 190, 158, 0.72);
+                filter: brightness(1.18);
+            }
+            100% {
+                box-shadow: 0 0 0 8px rgba(254, 241, 229, 0), 0 0 0 rgba(229, 190, 158, 0);
+                filter: brightness(1);
+            }
+        }
         .press-glow {
-            box-shadow: 0 0 0 2px rgba(254, 241, 229, 0.6), 0 0 18px rgba(229, 190, 158, 0.42) !important;
-            filter: brightness(1.08);
+            animation: mobileLightPulse 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            border-color: var(--rose-gold-light) !important;
         }
 
-        /* --- AÇÕES RÁPIDAS --- */
         .btn-consulta-cta {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            height: 46px;
-            border-radius: 13px;
-            border: none;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 13px; border: 1px solid rgba(254, 241, 229, 0.35);
             background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 55%, var(--rose-gold-dark) 100%);
-            color: var(--bg-deep);
-            font-family: inherit;
-            font-size: 10.5px;
-            font-weight: 700;
-            letter-spacing: 0.9px;
-            text-transform: uppercase;
-            cursor: pointer;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-            transition: var(--transition);
-            transform: none !important;
+            color: var(--bg-deep); font-family: inherit; font-size: clamp(9.5px, 2.7vw, 10.5px);
+            font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; cursor: pointer;
+            box-shadow: 0 0 16px rgba(229, 190, 158, 0.24);
+            transition: var(--transition); transform: none !important;
         }
-        .btn-consulta-cta:hover { filter: brightness(1.05); }
 
-        .quick-actions-row {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
-        }
+        .quick-actions-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
         .btn-outline-clean {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            height: 42px;
-            padding: 0 10px;
-            border-radius: 13px;
-            background: rgba(20, 20, 24, 0.68);
-            border: 1px solid rgba(229, 190, 158, 0.30);
-            color: var(--rose-gold-light);
-            font-family: inherit;
-            font-weight: 600;
-            font-size: clamp(9px, 2.5vw, 10px);
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-            text-decoration: none;
-            transition: var(--transition);
-            cursor: pointer;
-            transform: none !important;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            min-height: 42px; padding: 8px 10px; border-radius: 13px;
+            background: rgba(20, 20, 24, 0.72); border: 1px solid rgba(229, 190, 158, 0.32);
+            color: var(--rose-gold-light); font-family: inherit; font-weight: 600;
+            font-size: clamp(8.8px, 2.5vw, 10px); letter-spacing: 0.5px; text-transform: uppercase;
+            text-decoration: none; cursor: pointer; transition: var(--transition); transform: none !important;
         }
-        .btn-outline-clean:hover { background: rgba(229, 190, 158, 0.16); border-color: var(--rose-gold); }
 
-        .share-feedback {
-            font-size: 9.5px;
-            color: var(--rose-gold);
-            text-align: center;
-            height: 14px;
-            line-height: 14px;
-            letter-spacing: 0.5px;
-            opacity: 0;
-            transition: opacity 0.22s ease;
-            overflow: hidden;
-            white-space: nowrap;
-            text-overflow: ellipsis;
-        }
+        .share-feedback { font-size: 9.5px; color: var(--rose-gold); text-align: center; min-height: 14px; line-height: 1.3; opacity: 0; transition: opacity 0.22s ease; }
         .share-feedback.show { opacity: 1; }
 
-        /* --- CARDS DE UNIDADE COM FOTO + WHATSAPP + ROTA --- */
-        .unit-list-label {
-            font-size: 9px;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 1.4px;
-            font-weight: 600;
-            padding-left: 2px;
-        }
+        .unit-list-label { font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.3px; font-weight: 600; padding-left: 2px; }
+
         .unit-card {
-            background: var(--surface-card);
-            border: 1px solid rgba(229, 190, 158, 0.18);
-            border-radius: 16px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            contain: layout style;
-            transform: none !important;
+            background: var(--surface-card); border: 1px solid rgba(229, 190, 158, 0.18);
+            border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+            contain: layout style; transform: none !important;
         }
-        .unit-photo-box {
-            position: relative;
-            width: 100%;
-            height: 100px;
-            background: #101013;
-            overflow: hidden;
-            flex-shrink: 0;
-        }
-        .unit-photo-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            display: block;
-        }
-        .unit-photo-box::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(20, 20, 24, 0.85) 0%, rgba(20, 20, 24, 0.12) 65%);
-            pointer-events: none;
-        }
+        .unit-photo-box { position: relative; width: 100%; aspect-ratio: 16 / 7; min-height: 92px; max-height: 130px; background: #101013; overflow: hidden; }
+        .unit-photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .unit-photo-badge {
-            position: absolute;
-            left: 10px;
-            bottom: 8px;
-            z-index: 2;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 8px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.9px;
-            color: var(--rose-gold-light);
-            background: rgba(20, 20, 24, 0.82);
-            border: 1px solid rgba(229, 190, 158, 0.34);
-            padding: 3px 8px;
-            border-radius: 999px;
+            position: absolute; left: 10px; bottom: 8px; z-index: 2; display: inline-flex; align-items: center; gap: 5px;
+            font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
+            color: var(--rose-gold-light); background: rgba(20, 20, 24, 0.84);
+            border: 1px solid rgba(229, 190, 158, 0.34); padding: 3px 8px; border-radius: 999px;
         }
-        .unit-body {
-            padding: 11px 12px 12px 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-        }
-        .unit-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .unit-body { padding: 11px 12px 12px 12px; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+        .unit-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
         .unit-name-row { display: flex; align-items: center; gap: 6px; }
         .unit-name-row i { color: var(--rose-gold); font-size: 12px; flex-shrink: 0; }
-        .card-title { font-size: 10.8px; color: var(--rose-gold-light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-        .card-text { font-size: 9.5px; color: var(--text-muted); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .card-title { font-size: clamp(10px, 2.8vw, 11px); color: var(--rose-gold-light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+        .card-text { font-size: clamp(9.2px, 2.6vw, 10px); color: var(--text-muted); line-height: 1.4; overflow-wrap: anywhere; }
 
-        .unit-actions {
-            display: grid;
-            grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-            gap: 8px;
+        .unit-actions { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px; }
+        @media (max-width: 340px) { .unit-actions { grid-template-columns: minmax(0, 1fr); } }
+        .btn-wa-unit, .btn-gps-mini {
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            min-height: 42px; padding: 8px 10px; border-radius: 11px;
+            font-size: clamp(8.8px, 2.5vw, 10px); font-weight: 700; letter-spacing: 0.4px;
+            text-transform: uppercase; text-decoration: none; transition: var(--transition); transform: none !important;
         }
         .btn-wa-unit {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            height: 42px;
-            padding: 0 10px;
-            border-radius: 11px;
             background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 52%, var(--rose-gold-dark) 100%);
-            color: var(--bg-deep);
-            font-size: clamp(9px, 2.5vw, 10px);
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            text-decoration: none;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
-            transition: var(--transition);
-            transform: none !important;
+            color: var(--bg-deep); border: 1px solid rgba(254, 241, 229, 0.35);
+            box-shadow: 0 0 14px rgba(229, 190, 158, 0.22);
         }
-        .btn-wa-unit:hover { filter: brightness(1.05); }
-        .btn-wa-unit i.fa-whatsapp { font-size: 16px; }
-
         .btn-gps-mini {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            height: 42px;
-            padding: 0 10px;
-            border-radius: 11px;
-            background: rgba(229, 190, 158, 0.11);
-            border: 1px solid rgba(229, 190, 158, 0.30);
-            color: var(--rose-gold-light);
-            font-size: clamp(9px, 2.5vw, 10px);
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            text-decoration: none;
-            transition: var(--transition);
-            transform: none !important;
+            background: rgba(229, 190, 158, 0.11); border: 1px solid rgba(229, 190, 158, 0.32);
+            color: var(--rose-gold-light); font-weight: 600;
         }
-        .btn-gps-mini:hover { background: var(--rose-gold); color: var(--bg-deep); }
 
-        /* --- ABA CONSULTA (ENDEREÇO + WHATSAPP CORRESPONDENTE) --- */
-        .consulta-card {
-            background: var(--surface-card);
-            border: 1px solid rgba(229, 190, 158, 0.22);
-            border-radius: 16px;
-            padding: 13px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            contain: layout style;
-        }
-        .consulta-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .consulta-badge {
-            font-size: 7.5px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.7px;
-            color: var(--rose-gold);
-            background: rgba(229, 190, 158, 0.12);
-            border: 1px solid rgba(229, 190, 158, 0.25);
-            padding: 2px 8px;
-            border-radius: 999px;
-            flex-shrink: 0;
-        }
-        .consulta-address {
-            font-size: 10px;
-            color: var(--text-muted);
-            line-height: 1.45;
-        }
+        .consulta-card { background: var(--surface-card); border: 1px solid rgba(229, 190, 158, 0.22); border-radius: 16px; padding: 13px; display: flex; flex-direction: column; gap: 10px; contain: layout style; }
+        .consulta-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+        .consulta-badge { font-size: 7.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--rose-gold); background: rgba(229, 190, 158, 0.12); border: 1px solid rgba(229, 190, 158, 0.25); padding: 2px 8px; border-radius: 999px; }
+        .consulta-address { font-size: clamp(9.5px, 2.7vw, 10.5px); color: var(--text-muted); line-height: 1.45; overflow-wrap: anywhere; }
         .btn-wa-full {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            height: 44px;
-            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 12px;
             background: linear-gradient(135deg, var(--rose-gold-light) 0%, var(--rose-gold) 52%, var(--rose-gold-dark) 100%);
-            color: var(--bg-deep);
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-            text-decoration: none;
-            transition: var(--transition);
-            transform: none !important;
+            color: var(--bg-deep); border: 1px solid rgba(254, 241, 229, 0.35);
+            box-shadow: 0 0 14px rgba(229, 190, 158, 0.22);
+            font-size: clamp(9px, 2.6vw, 10px); font-weight: 700; letter-spacing: 0.5px;
+            text-transform: uppercase; text-decoration: none; text-align: center; transform: none !important;
         }
 
-        /* --- SLIDER PARALLAX --- */
-        .slider-wrapper { margin-bottom: 4px; }
-        .slider-title {
-            font-size: 10px; color: var(--rose-gold); text-transform: uppercase;
-            letter-spacing: 1.2px; font-weight: 600; margin-bottom: 9px;
-            display: flex; align-items: center; justify-content: space-between;
-        }
-        .slider-counter {
-            font-size: 9.5px; color: var(--text-muted); letter-spacing: 0.8px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .parallax-slider-container {
-            position: relative; width: 100%; height: 196px;
-            border-radius: 16px; overflow: hidden;
-            border: 1px solid rgba(229, 190, 158, 0.24);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
-        }
-        .parallax-slide {
-            position: absolute; inset: 0; background-size: cover; background-position: center;
-            opacity: 0; transition: opacity 0.5s ease;
-            display: flex; align-items: flex-end; padding: 12px;
-        }
+        .slider-title { font-size: 10px; color: var(--rose-gold); text-transform: uppercase; letter-spacing: 1.1px; font-weight: 600; margin-bottom: 9px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .parallax-slider-container { position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 168px; max-height: 230px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(229, 190, 158, 0.24); }
+        .parallax-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 0.5s ease; display: flex; align-items: flex-end; padding: 12px; }
         .parallax-slide.portrait { background-position: center 20%; }
         .parallax-slide.active { opacity: 1; z-index: 2; }
-        .parallax-slide::after {
-            content: ''; position: absolute; inset: 0;
-            background: linear-gradient(to top, rgba(20, 20, 24, 0.84) 0%, transparent 58%); z-index: 1;
-        }
-        .parallax-tag {
-            position: relative; z-index: 3; font-size: 9.5px; font-weight: 600; color: var(--rose-gold-light);
-            text-transform: uppercase; letter-spacing: 1px;
-            background: rgba(20, 20, 24, 0.78);
-            padding: 5px 11px; border-radius: 8px;
-            border: 1px solid rgba(229, 190, 158, 0.28);
-            backdrop-filter: blur(6px);
-        }
-        .slider-controls {
-            position: absolute; top: 50%; width: 100%; display: flex; justify-content: space-between;
-            transform: translateY(-50%); z-index: 10; padding: 0 8px; pointer-events: none;
-        }
-        .slider-btn {
-            background: rgba(20, 20, 24, 0.78); border: 1px solid rgba(229, 190, 158, 0.32);
-            color: var(--rose-gold-light); width: 30px; height: 30px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; pointer-events: auto; transition: var(--transition); font-size: 10.5px;
-            transform: none !important;
-        }
-        .parallax-dots {
-            position: absolute; bottom: 13px; right: 13px; z-index: 10;
-            display: flex; gap: 5px; align-items: center;
-        }
-        .p-dot {
-            width: 5px; height: 5px; border-radius: 999px; border: none; cursor: pointer;
-            background: rgba(252, 252, 252, 0.35); transition: var(--transition);
-        }
-        .p-dot.active { width: 15px; background: var(--rose-gold); }
+        .parallax-tag { position: relative; z-index: 3; font-size: 9px; font-weight: 600; color: var(--rose-gold-light); text-transform: uppercase; letter-spacing: 0.8px; background: rgba(20, 20, 24, 0.8); padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(229, 190, 158, 0.28); }
+        .slider-controls { position: absolute; top: 50%; width: 100%; display: flex; justify-content: space-between; transform: translateY(-50%); z-index: 10; padding: 0 8px; pointer-events: none; }
+        .slider-btn { background: rgba(20, 20, 24, 0.82); border: 1px solid rgba(229, 190, 158, 0.35); color: var(--rose-gold-light); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; pointer-events: auto; font-size: 10.5px; box-shadow: 0 0 12px rgba(229, 190, 158, 0.22); transform: none !important; }
+        .parallax-dots { position: absolute; bottom: 13px; right: 13px; z-index: 10; display: flex; gap: 5px; }
+        .p-dot { width: 6px; height: 6px; border-radius: 999px; border: none; cursor: pointer; background: rgba(252, 252, 252, 0.35); }
+        .p-dot.active { width: 16px; background: var(--rose-gold); box-shadow: 0 0 10px rgba(229, 190, 158, 0.7); }
 
-        /* --- CARROSSEL DE CLIENTES VIP --- */
         .circle-slider-wrapper { margin-top: 6px; }
-        .circle-marquee { width: 100%; overflow: hidden; position: relative; padding: 4px 0; }
-        .circle-marquee-content { display: flex; gap: 11px; width: max-content; animation: scrollCircleMarquee 24s linear infinite; }
-        .circle-marquee-content:hover { animation-play-state: paused; }
-        @keyframes scrollCircleMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
+        .circle-marquee { width: 100%; overflow: hidden; padding: 4px 0; }
+        .circle-marquee-content { display: flex; gap: 10px; width: max-content; animation: scrollCircleMarquee 32s linear infinite; }
         .client-profile-link { text-decoration: none; color: inherit; }
-        .client-profile-card { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 72px; text-align: center; }
+        .client-profile-card { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 78px; text-align: center; }
         .client-avatar-wrap {
             position: relative; width: 54px; height: 54px; border-radius: 50%;
-            border: 1.5px solid rgba(229, 190, 158, 0.78); padding: 2px;
+            border: 1.5px solid rgba(229, 190, 158, 0.82); padding: 2px;
             overflow: hidden; background: var(--surface-card);
-            display: flex; align-items: center; justify-content: center; transition: var(--transition);
-            transform: none !important;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 10px rgba(229, 190, 158, 0.16);
         }
         .client-avatar-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 20%; display: block; }
-        .client-fallback { display: none; font-size: 12px; font-weight: 700; color: var(--rose-gold-light); letter-spacing: 0.5px; }
+        .client-fallback { display: none; font-size: 12px; font-weight: 700; color: var(--rose-gold-light); }
         .client-avatar-wrap.is-fallback .client-avatar-img { display: none; }
         .client-avatar-wrap.is-fallback .client-fallback { display: flex; }
-        .client-handle { font-size: 8px; color: var(--text-muted); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; width: 100%; }
+        .client-handle { font-size: 8px; color: var(--text-muted); line-height: 1.25; overflow-wrap: anywhere; width: 100%; }
 
-        /* --- CARROSSEL DE AVALIAÇÕES --- */
-        .review-carousel {
-            background: var(--surface-card);
-            border: 1px solid rgba(229, 190, 158, 0.22);
-            border-radius: 18px;
-            padding: 22px 16px 30px 16px;
-            position: relative;
-            height: 196px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-        .review-slide {
-            position: absolute; opacity: 0; transition: opacity 0.45s ease;
-            width: 90%; pointer-events: none; display: flex; flex-direction: column; align-items: center;
-        }
-        .review-slide.active { opacity: 1; z-index: 2; pointer-events: auto; }
-        .reviewer-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 1.5px solid var(--rose-gold); margin-bottom: 9px; }
-        .stars { color: var(--rose-gold); font-size: 9.5px; letter-spacing: 2px; margin-bottom: 7px; }
-        .review-text { font-size: 10.8px; font-style: italic; color: var(--text-main); line-height: 1.5; margin-bottom: 8px; font-weight: 300; }
-        .review-author { font-size: 9.5px; color: var(--rose-gold); font-weight: 600; letter-spacing: 0.5px; }
-        .carousel-indicators { position: absolute; bottom: 11px; display: flex; gap: 5px; }
-        .dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(252, 252, 252, 0.22); transition: var(--transition); }
+        .review-carousel { background: var(--surface-card); border: 1px solid rgba(229, 190, 158, 0.22); border-radius: 18px; padding: 20px 14px 28px 14px; position: relative; min-height: 165px; display: flex; align-items: center; justify-content: center; text-align: center; }
+        .review-slide { display: none; width: 100%; flex-direction: column; align-items: center; gap: 6px; }
+        .review-slide.active { display: flex; }
+        .stars { color: var(--rose-gold); font-size: 9.5px; letter-spacing: 2px; }
+        .review-text { font-size: clamp(10px, 2.8vw, 11px); font-style: italic; color: var(--text-main); line-height: 1.5; }
+        .review-author { font-size: 9.5px; color: var(--rose-gold); font-weight: 600; }
+        .carousel-indicators { position: absolute; bottom: 10px; display: flex; gap: 5px; }
+        .dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(252, 252, 252, 0.22); }
         .dot.active { background: var(--rose-gold); width: 14px; border-radius: 3px; }
 
-        /* --- SITE EM CONSTRUÇÃO --- */
-        .construction-ui {
-            text-align: center; padding: 32px 16px;
-            background: var(--surface-card); border-radius: 18px;
-            border: 1px solid rgba(229, 190, 158, 0.16);
-        }
-        .gears-icon-wrapper {
-            font-size: 26px; color: var(--rose-gold); margin-bottom: 14px;
-            display: flex; justify-content: center; gap: 6px;
-            animation: gearRotate 9s linear infinite;
-        }
-        @keyframes gearRotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        .loading-bar-wrapper { width: 100%; height: 2px; background: rgba(254, 241, 229, 0.1); margin-top: 20px; position: relative; overflow: hidden; border-radius: 2px; }
-        .loading-bar-fill { position: absolute; left: 0; top: 0; height: 100%; width: 36%; background: var(--rose-gold); animation: loadingProgress 2.4s ease-in-out infinite; }
-        @keyframes loadingProgress { 0% { left: -36%; } 100% { left: 100%; } }
-
-        .footer {
-            text-align: center; padding: 13px 14px; font-size: 8.5px;
-            color: var(--text-muted); letter-spacing: 1.3px; text-transform: uppercase;
-            border-top: 1px solid rgba(254, 241, 229, 0.07);
-            flex-shrink: 0;
-        }
+        .construction-ui { text-align: center; padding: 28px 14px; background: var(--surface-card); border-radius: 18px; border: 1px solid rgba(229, 190, 158, 0.16); }
+        .footer { text-align: center; padding: 12px 14px; font-size: 8.5px; color: var(--text-muted); letter-spacing: 1.2px; text-transform: uppercase; border-top: 1px solid rgba(254, 241, 229, 0.07); flex-shrink: 0; }
     </style>
 </head>
 <body>
-
-    <div class="particles-bg">
-        <canvas id="particleCanvasBack" class="particle-canvas"></canvas>
-    </div>
-
-    <div class="particles-front">
-        <canvas id="particleCanvasFront" class="particle-canvas"></canvas>
-    </div>
+    <div class="particles-bg"><canvas id="particleCanvasBack" class="particle-canvas"></canvas></div>
+    <div class="particles-front"><canvas id="particleCanvasFront" class="particle-canvas"></canvas></div>
 
     <div class="app-wrapper">
         <header class="header">
@@ -603,29 +259,24 @@
         </header>
 
         <nav class="tabs">
-            <button type="button" class="tab active" data-tab-btn="atendimento" data-haptic="tab" onclick="switchTab(event, 'atendimento')">Início</button>
-            <button type="button" class="tab" data-tab-btn="consulta" data-haptic="tab" onclick="switchTab(event, 'consulta')">Consulta</button>
-            <button type="button" class="tab" data-tab-btn="vitrine" data-haptic="tab" onclick="switchTab(event, 'vitrine')">Vitrine</button>
-            <button type="button" class="tab" data-tab-btn="experiencia" data-haptic="tab" onclick="switchTab(event, 'experiencia')">Avaliações</button>
-            <button type="button" class="tab" data-tab-btn="site" data-haptic="tab" onclick="switchTab(event, 'site')">Site</button>
+            <button type="button" class="tab active" data-tab-btn="atendimento" data-haptic="tab" onclick="activateTab('atendimento')">Início</button>
+            <button type="button" class="tab" data-tab-btn="consulta" data-haptic="tab" onclick="activateTab('consulta')">Consulta</button>
+            <button type="button" class="tab" data-tab-btn="vitrine" data-haptic="tab" onclick="activateTab('vitrine')">Vitrine</button>
+            <button type="button" class="tab" data-tab-btn="experiencia" data-haptic="tab" onclick="activateTab('experiencia')">Avaliações</button>
+            <button type="button" class="tab" data-tab-btn="site" data-haptic="tab" onclick="activateTab('site')">Site</button>
         </nav>
 
-        <!-- ABA 1: ATENDIMENTO -->
         <section id="tab-atendimento" class="tab-content active">
-            <button type="button" class="btn-consulta-cta" data-haptic="action" onclick="openConsultaTab(event)">
-                <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
-                Marcar Consulta
+            <button type="button" class="btn-consulta-cta" data-haptic="action" onclick="activateTab('consulta')">
+                <i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Marcar Consulta
             </button>
 
             <div class="quick-actions-row">
                 <a href="https://instagram.com/annyoticaof" target="_blank" rel="noopener noreferrer" class="btn-outline-clean" data-haptic="action">
-                    <i class="fa-brands fa-instagram fa-lg" aria-hidden="true"></i>
-                    Instagram
+                    <i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram
                 </a>
-
                 <button type="button" class="btn-outline-clean" data-haptic="action" onclick="shareBoutique(event)">
-                    <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
-                    Compartilhar
+                    <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Compartilhar
                 </button>
             </div>
             <div id="shareFeedback" class="share-feedback">Link copiado para compartilhar!</div>
@@ -647,8 +298,7 @@
                     </div>
                     <div class="unit-actions">
                         <a href="https://wa.me/5588981728607?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20na%20unidade%20de%20Limoeiro%20do%20Norte%20-%20CE." target="_blank" rel="noopener noreferrer" class="btn-wa-unit" data-haptic="action">
-                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                            WhatsApp
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
                         </a>
                         <a href="https://maps.google.com/?q=Av.+Dom+Aureliano+Matos,+2388,+Limoeiro+do+Norte+-+CE" target="_blank" rel="noopener noreferrer" class="btn-gps-mini" data-haptic="nav">
                             <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Rota
@@ -672,8 +322,7 @@
                     </div>
                     <div class="unit-actions">
                         <a href="https://wa.me/5584996076203?text=Olá!%20Vim%20pelo%20canal%20digital%20e%20gostaria%20de%20atendimento%20na%20unidade%20de%20São%20Miguel%20-%20RN." target="_blank" rel="noopener noreferrer" class="btn-wa-unit" data-haptic="action">
-                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                            WhatsApp
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
                         </a>
                         <a href="https://maps.google.com/?q=Comercial+Andrade+Sao+Miguel+RN" target="_blank" rel="noopener noreferrer" class="btn-gps-mini" data-haptic="nav">
                             <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Rota
@@ -683,142 +332,65 @@
             </div>
         </section>
 
-        <!-- ABA 2: MARCAR CONSULTA (ENDEREÇOS + WHATSAPP CORRESPONDENTE) -->
         <section id="tab-consulta" class="tab-content">
             <div class="unit-list-label">Escolha o endereço da unidade</div>
-
             <div class="consulta-card">
                 <div class="consulta-header">
                     <span class="card-title"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Limoeiro do Norte - CE</span>
                     <span class="consulta-badge">Matriz</span>
                 </div>
                 <p class="consulta-address">Av. Dom Aureliano Matos, Nº 2388, Centro</p>
-                <a href="https://wa.me/5588981728607?text=Olá!%20Gostaria%20de%20marcar%20consulta%20na%20unidade%20de%20Limoeiro%20do%20Norte%20-%20CE%20(Av.%20Dom%20Aureliano%20Matos,%202388)." target="_blank" rel="noopener noreferrer" class="btn-wa-full" data-haptic="action">
-                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                    WhatsApp Limoeiro do Norte
+                <a href="https://wa.me/5588981728607?text=Olá!%20Gostaria%20de%20marcar%20consulta%20na%20unidade%20de%20Limoeiro%20do%20Norte%20-%20CE." target="_blank" rel="noopener noreferrer" class="btn-wa-full" data-haptic="action">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Limoeiro do Norte
                 </a>
             </div>
-
             <div class="consulta-card">
                 <div class="consulta-header">
                     <span class="card-title"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> São Miguel - RN</span>
                     <span class="consulta-badge">Unidade</span>
                 </div>
                 <p class="consulta-address">Comercial Andrade — São Miguel/RN</p>
-                <a href="https://wa.me/5584996076203?text=Olá!%20Gostaria%20de%20marcar%20consulta%20na%20unidade%20de%20São%20Miguel%20-%20RN%20(Comercial%20Andrade)." target="_blank" rel="noopener noreferrer" class="btn-wa-full" data-haptic="action">
-                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                    WhatsApp São Miguel
+                <a href="https://wa.me/5584996076203?text=Olá!%20Gostaria%20de%20marcar%20consulta%20na%20unidade%20de%20São%20Miguel%20-%20RN." target="_blank" rel="noopener noreferrer" class="btn-wa-full" data-haptic="action">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp São Miguel
                 </a>
             </div>
         </section>
 
-        <!-- ABA 3: VITRINE -->
         <section id="tab-vitrine" class="tab-content">
-            <div class="slider-wrapper">
-                <div class="slider-title">
-                    <span><i class="fa-solid fa-crown" aria-hidden="true"></i> Coleções Exclusivas</span>
-                    <span class="slider-counter" id="parallaxCounter">1 / 5</span>
+            <div class="slider-title">
+                <span><i class="fa-solid fa-crown" aria-hidden="true"></i> Coleções Exclusivas</span>
+                <span id="parallaxCounter">1 / 5</span>
+            </div>
+            <div class="parallax-slider-container">
+                <div class="parallax-slide active" style="background-image: url('https://drive.google.com/thumbnail?id=1soGl975ekoH-JQlLyLrjHzfn0_yxgg4h&sz=w1200');"><div class="parallax-tag">01 &bull; Nossa Loja</div></div>
+                <div class="parallax-slide portrait" style="background-image: url('https://drive.google.com/thumbnail?id=1aLtR4Q2VHXW55b5szry-qFycRufIoa5j&sz=w1200');"><div class="parallax-tag">02 &bull; Coleção Exclusiva</div></div>
+                <div class="parallax-slide portrait" style="background-image: url('https://drive.google.com/thumbnail?id=15-bttuuutAWZRXA9dCjOesoozaDbnOTH&sz=w1200');"><div class="parallax-tag">03 &bull; Estilo &amp; Sofisticação</div></div>
+                <div class="parallax-slide portrait" style="background-image: url('https://drive.google.com/thumbnail?id=1OVuTxfKPzDaZ_oYAWI07hozfgdrOoi54&sz=w1200');"><div class="parallax-tag">04 &bull; Receituário Exclusivo</div></div>
+                <div class="parallax-slide portrait" style="background-image: url('https://drive.google.com/thumbnail?id=1e-eEOQ84ov98Z8eB5Y4NyNKl_tXMrt2o&sz=w1200');"><div class="parallax-tag">05 &bull; Novos Lançamentos</div></div>
+                <div class="slider-controls">
+                    <button type="button" class="slider-btn" data-haptic="nav" onclick="moveParallax(-1)" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button type="button" class="slider-btn" data-haptic="nav" onclick="moveParallax(1)" aria-label="Próximo"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
-
-                <div class="parallax-slider-container" id="parallaxSlider">
-                    <div class="parallax-slide active" style="background-image: url('https://drive.google.com/thumbnail?id=1soGl975ekoH-JQlLyLrjHzfn0_yxgg4h&sz=w1200');">
-                        <div class="parallax-tag">01 &bull; Nossa Loja</div>
-                    </div>
-                    <div class="parallax-slide portrait" style="background-image: url('https://drive.google.com/thumbnail?id=1aLtR4Q2VHXW55b5szry-qFycRufIoa5j&sz=w1200');">
-                        <div class="parallax-tag">02 &bull; Coleção Exclusiva</div>
-                    </div>
-                    <div class="parallax-slide portrait" style="background-image: url('https://drive.google.com/thumbnail?id=15-bttuuutAWZRXA9dCjOesoozaDbnOTH&sz=w1200');">
-                        <div class="parallax-tag">03 &bull; Estilo &amp; Sofisticação</div>
-                    </div>
-                    <div class="parallax-slide portrait" style="background-image: url('https://drive.google.com/thumbnail?id=1OVuTxfKPzDaZ_oYAWI07hozfgdrOoi54&sz=w1200');">
-                        <div class="parallax-tag">04 &bull; Receituário Exclusivo</div>
-                    </div>
-                    <div class="parallax-slide portrait" style="background-image: url('https://drive.google.com/thumbnail?id=1e-eEOQ84ov98Z8eB5Y4NyNKl_tXMrt2o&sz=w1200');">
-                        <div class="parallax-tag">05 &bull; Novos Lançamentos</div>
-                    </div>
-
-                    <div class="slider-controls">
-                        <button type="button" class="slider-btn" data-haptic="nav" onclick="moveParallax(-1)" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
-                        <button type="button" class="slider-btn" data-haptic="nav" onclick="moveParallax(1)" aria-label="Próximo"><i class="fa-solid fa-chevron-right"></i></button>
-                    </div>
-
-                    <div class="parallax-dots" id="parallaxDots">
-                        <button type="button" class="p-dot active" data-haptic="nav" onclick="setParallax(0)" aria-label="Foto 1"></button>
-                        <button type="button" class="p-dot" data-haptic="nav" onclick="setParallax(1)" aria-label="Foto 2"></button>
-                        <button type="button" class="p-dot" data-haptic="nav" onclick="setParallax(2)" aria-label="Foto 3"></button>
-                        <button type="button" class="p-dot" data-haptic="nav" onclick="setParallax(3)" aria-label="Foto 4"></button>
-                        <button type="button" class="p-dot" data-haptic="nav" onclick="setParallax(4)" aria-label="Foto 5"></button>
-                    </div>
+                <div class="parallax-dots" id="parallaxDots">
+                    <button type="button" class="p-dot active" data-haptic="nav" onclick="setParallax(0)"></button>
+                    <button type="button" class="p-dot" data-haptic="nav" onclick="setParallax(1)"></button>
+                    <button type="button" class="p-dot" data-haptic="nav" onclick="setParallax(2)"></button>
+                    <button type="button" class="p-dot" data-haptic="nav" onclick="setParallax(3)"></button>
+                    <button type="button" class="p-dot" data-haptic="nav" onclick="setParallax(4)"></button>
                 </div>
             </div>
 
             <div class="circle-slider-wrapper">
                 <div class="slider-title"><i class="fa-solid fa-camera-retro" aria-hidden="true"></i> Nossos Clientes VIP</div>
                 <div class="circle-marquee">
-                    <div class="circle-marquee-content" id="clientMarquee">
-                        <a href="https://instagram.com/gilneycriative" target="_blank" rel="noopener noreferrer" class="client-profile-link" data-haptic="nav">
-                            <div class="client-profile-card">
-                                <div class="client-avatar-wrap">
-                                    <img class="client-avatar-img" src="https://instagram.fjdo10-1.fna.fbcdn.net/v/t51.82787-19/825350325_18092424878538622_2825011105750860688_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GLXYMTF_vwLu9kZAAJBD0BSidDQnbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=J-Z39LeWTT0Q7kNvwHHX_0w&_nc_oc=Adp5ppQg2aGX8ThnuJp0JVq5H18Dw0Q6Vn_ey1_Hxl14sFYrttByxSR0e9tYfQBjaMkhoglhKKhMyHHPQZqXXQUQ&_nc_zt=24&_nc_ht=instagram.fjdo10-1.fna&_nc_gid=m9YgPIH9ZF9McOf6TCic2w&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQUL9BKwm0QfJghD7PmvldMkOntSlCuTd2ELcaLkD4YzHg&oe=6B35A8CF" alt="@gilneycriative" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
-                                    <span class="client-fallback">GC</span>
-                                </div>
-                                <span class="client-handle">@gilneycriative</span>
-                            </div>
-                        </a>
-                        <a href="https://instagram.com/naiannykelly.merodac" target="_blank" rel="noopener noreferrer" class="client-profile-link" data-haptic="nav">
-                            <div class="client-profile-card">
-                                <div class="client-avatar-wrap"><span class="client-fallback" style="display:flex">NK</span></div>
-                                <span class="client-handle">@naiannykelly.merodac</span>
-                            </div>
-                        </a>
-                        <a href="https://instagram.com/ellen_fons3ca" target="_blank" rel="noopener noreferrer" class="client-profile-link" data-haptic="nav">
-                            <div class="client-profile-card">
-                                <div class="client-avatar-wrap"><span class="client-fallback" style="display:flex">EF</span></div>
-                                <span class="client-handle">@ellen_fons3ca</span>
-                            </div>
-                        </a>
-                        <a href="https://instagram.com/heloane_o" target="_blank" rel="noopener noreferrer" class="client-profile-link" data-haptic="nav">
-                            <div class="client-profile-card">
-                                <div class="client-avatar-wrap"><span class="client-fallback" style="display:flex">HO</span></div>
-                                <span class="client-handle">@heloane_o</span>
-                            </div>
-                        </a>
-                        <a href="https://instagram.com/gilneycriative" target="_blank" rel="noopener noreferrer" class="client-profile-link" data-haptic="nav">
-                            <div class="client-profile-card">
-                                <div class="client-avatar-wrap">
-                                    <img class="client-avatar-img" src="https://instagram.fjdo10-1.fna.fbcdn.net/v/t51.82787-19/825350325_18092424878538622_2825011105750860688_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GLXYMTF_vwLu9kZAAJBD0BSidDQnbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=J-Z39LeWTT0Q7kNvwHHX_0w&_nc_oc=Adp5ppQg2aGX8ThnuJp0JVq5H18Dw0Q6Vn_ey1_Hxl14sFYrttByxSR0e9tYfQBjaMkhoglhKKhMyHHPQZqXXQUQ&_nc_zt=24&_nc_ht=instagram.fjdo10-1.fna&_nc_gid=m9YgPIH9ZF9McOf6TCic2w&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQUL9BKwm0QfJghD7PmvldMkOntSlCuTd2ELcaLkD4YzHg&oe=6B35A8CF" alt="@gilneycriative" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-fallback')">
-                                    <span class="client-fallback">GC</span>
-                                </div>
-                                <span class="client-handle">@gilneycriative</span>
-                            </div>
-                        </a>
-                        <a href="https://instagram.com/naiannykelly.merodac" target="_blank" rel="noopener noreferrer" class="client-profile-link" data-haptic="nav">
-                            <div class="client-profile-card">
-                                <div class="client-avatar-wrap"><span class="client-fallback" style="display:flex">NK</span></div>
-                                <span class="client-handle">@naiannykelly.merodac</span>
-                            </div>
-                        </a>
-                        <a href="https://instagram.com/ellen_fons3ca" target="_blank" rel="noopener noreferrer" class="client-profile-link" data-haptic="nav">
-                            <div class="client-profile-card">
-                                <div class="client-avatar-wrap"><span class="client-fallback" style="display:flex">EF</span></div>
-                                <span class="client-handle">@ellen_fons3ca</span>
-                            </div>
-                        </a>
-                        <a href="https://instagram.com/heloane_o" target="_blank" rel="noopener noreferrer" class="client-profile-link" data-haptic="nav">
-                            <div class="client-profile-card">
-                                <div class="client-avatar-wrap"><span class="client-fallback" style="display:flex">HO</span></div>
-                                <span class="client-handle">@heloane_o</span>
-                            </div>
-                        </a>
-                    </div>
+                    <div class="circle-marquee-content" id="vipMarquee"></div>
                 </div>
             </div>
         </section>
 
-        <!-- ABA 4: AVALIAÇÕES -->
         <section id="tab-experiencia" class="tab-content">
             <h3 class="slider-title">O que dizem sobre nós</h3>
-            <div class="review-carousel" id="reviewBox">
+            <div class="review-carousel">
                 <div class="review-slide active">
                     <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                     <p class="review-text">"Qualidade, estilo e bom gosto em cada detalhe! Essa ótica arrasa demais!"</p>
@@ -829,23 +401,41 @@
                     <p class="review-text">"Atendimento impecável, curadoria diferenciada e experiência de boutique do início ao fim."</p>
                     <div class="review-author">@gilneycriative</div>
                 </div>
+                <div class="review-slide">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="review-text">"Armações leves e acabamento impecável para o dia a dia." <span style="opacity:.65;font-size:8.5px;">(exemplo)</span></p>
+                    <div class="review-author">@ellen_fons3ca</div>
+                </div>
+                <div class="review-slide">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="review-text">"Sempre encontro modelos elegantes e atendimento atencioso." <span style="opacity:.65;font-size:8.5px;">(exemplo)</span></p>
+                    <div class="review-author">@heloane_o</div>
+                </div>
+                <div class="review-slide">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="review-text">"Ajuste perfeito e consultoria que realmente valoriza o rosto." <span style="opacity:.65;font-size:8.5px;">(exemplo)</span></p>
+                    <div class="review-author">@anaportopontes</div>
+                </div>
+                <div class="review-slide">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="review-text">"Conforto desde a primeira prova até a entrega das lentes." <span style="opacity:.65;font-size:8.5px;">(exemplo)</span></p>
+                    <div class="review-author">lauramaia_</div>
+                </div>
+                <div class="review-slide">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="review-text">"Cuidado em cada detalhe, vale muito a visita." <span style="opacity:.65;font-size:8.5px;">(exemplo)</span></p>
+                    <div class="review-author">Juliete Santos</div>
+                </div>
                 <div class="carousel-indicators">
-                    <div class="dot active"></div><div class="dot"></div>
+                    <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
                 </div>
             </div>
         </section>
 
-        <!-- ABA 5: SITE -->
         <section id="tab-site" class="tab-content">
             <div class="construction-ui">
-                <div class="gears-icon-wrapper">
-                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
-                    <i class="fa-solid fa-gear" style="font-size: 18px; margin-top: 8px;" aria-hidden="true"></i>
-                </div>
-                <h3 style="font-size: 13.5px; color: var(--rose-gold-light); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1.4px;">Site em Construção</h3>
+                <h3 style="font-size: 13px; color: var(--rose-gold-light); margin-bottom: 6px; text-transform: uppercase;">Site em Construção</h3>
                 <p style="font-size: 10.5px; color: var(--text-muted); line-height: 1.5;">Estamos programando um novo espaço online à altura da sua exclusividade.</p>
-                <div class="loading-bar-wrapper"><div class="loading-bar-fill"></div></div>
-                <div style="font-size: 8.5px; color: var(--rose-gold); margin-top: 8px; text-transform: uppercase; letter-spacing: 2px;">Em Breve</div>
             </div>
         </section>
 
@@ -853,185 +443,184 @@
     </div>
 
     <script>
-        /* Pré-aquecimento suave para reutilizar cache do navegador */
-        (function warmupCache() {
-            const urls = [
-                'https://drive.google.com/thumbnail?id=1bxL1VIrJ38U8vUuEcP0N3bjYqK5w_Nqc&sz=w1200',
-                'https://drive.google.com/thumbnail?id=1soGl975ekoH-JQlLyLrjHzfn0_yxgg4h&sz=w1200',
-                'https://drive.google.com/thumbnail?id=1aLtR4Q2VHXW55b5szry-qFycRufIoa5j&sz=w1200',
-                'https://drive.google.com/thumbnail?id=15-bttuuutAWZRXA9dCjOesoozaDbnOTH&sz=w1200',
-                'https://drive.google.com/thumbnail?id=1OVuTxfKPzDaZ_oYAWI07hozfgdrOoi54&sz=w1200',
-                'https://drive.google.com/thumbnail?id=1e-eEOQ84ov98Z8eB5Y4NyNKl_tXMrt2o&sz=w1200'
-            ];
-            urls.forEach((src) => {
-                const img = new Image();
-                img.decoding = 'async';
-                img.src = src;
-            });
+        const VIP_CLIENTS = [
+            {
+                handle: '@naiannykelly.merodac',
+                url: 'https://instagram.com/naiannykelly.merodac',
+                initials: 'NK',
+                img: 'https://instagram.fjdo1-1.fna.fbcdn.net/v/t51.82787-19/855642372_18047915033815582_2002268203455755921_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GAQRADMe6oasex5AAJE2CpRSfMkbbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy41NDEuQzMifQ%3D%3D&_nc_ohc=0f-6JDtFFNIQ7kNvwGAg53L&_nc_oc=AdqPG4A6nwRrkqhNGVjiW8wuqwrEnb588eHfwBLbhNiWI-IIsJU9W5rtESZE8HO4drQZ32cOOFFSBO6fsIITf1_C&_nc_zt=24&_nc_ht=instagram.fjdo1-1.fna&_nc_gid=-AFEc8XtIMo6FGEUx9QDrw&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVt0hBSw2MywtQSNnEEPCSTmGnsCqnLJWeVfmj1Hy6oZQ&oe=6B35AF6F'
+            },
+            {
+                handle: '@ellen_fons3ca',
+                url: 'https://instagram.com/ellen_fons3ca',
+                initials: 'EF',
+                img: 'https://instagram.fjdo10-2.fna.fbcdn.net/v/t51.82787-19/958331071_18102109310441449_9121319893122893008_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=GL-4HjnpVyLDxU9AANBES7AdcJV_bmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=j1HTM0ZlcO0Q7kNvwERGLoo&_nc_oc=Adr8n1uDzCGhZLTO9pwItiZGdhh4VJRDzgiAxkPU9cO-KYu2Jj66NC0lhVGMFi_83JBfSh4UNqE7zbPHWKVCLtEs&_nc_zt=24&_nc_ht=instagram.fjdo10-2.fna&_nc_gid=tXQHmgHpNm_33S3DY-qapQ&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQW5q1Belhxyyxvj6EYMZVQZp3p4hhguaAgWX6im-M0CDg&oe=6B35869F'
+            },
+            {
+                handle: '@heloane_o',
+                url: 'https://instagram.com/heloane_o',
+                initials: 'HO',
+                img: 'https://instagram.fjdo10-2.fna.fbcdn.net/v/t51.82787-19/958174239_18393901726224563_7450645145360692524_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=GB_UHDmz0Gz6J1lBACx1ttRIAmZnbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy43MjAuQzMifQ%3D%3D&_nc_ohc=NqHCGBMXNpwQ7kNvwH0107c&_nc_oc=AdpG_EAnt5uDjT6ML8FxkeUcAgAfZtb67zIhua76HBfbYsUV17ApAx-JZ3vVidHyDQPueX-vmXsJj5cJ0DpEUQnQ&_nc_zt=24&_nc_ht=instagram.fjdo10-2.fna&_nc_gid=UWkngVnaJl_CU9w2xcbNOw&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQWFXFXkRilBio2YgaErbT2ftLmQnaRAfkviB6HtGQsjHA&oe=6B3593C8'
+            },
+            {
+                handle: '@anaportopontes',
+                url: 'https://instagram.com/anaportopontes',
+                initials: 'AP',
+                img: 'https://instagram.fjdo10-1.fna.fbcdn.net/v/t51.82787-19/778817228_18414757324144397_1302729816501897959_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GMzOay4NP_7MH2xBAOfK567dORQSbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=0e4T1MVdFvgQ7kNvwFM_vMi&_nc_oc=AdprOJCN7e3oU-wL7eMmk92EhCZGS0TvqAOiwQGOlyp6dcYvcKls30Cr2eD2b6FavDC5GxMCeriJQmCpCLj6Ir8i&_nc_zt=24&_nc_ht=instagram.fjdo10-1.fna&_nc_gid=sxkUb8ccRZsU0r5notF4Uw&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQXz0vCxpYBJueiSc2i6-TdEGLEEjXlNKRmGy8xmnM-WPg&oe=6B35A879'
+            },
+            {
+                handle: 'lauramaia_',
+                url: 'https://instagram.com/lauramaia_',
+                initials: 'LM',
+                img: 'https://instagram.fjdo10-2.fna.fbcdn.net/v/t51.82787-19/535004144_18513953734025214_270253270352409785_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=GPCD4x-_X7TDV8ZBALk0vuLqIcADbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=XQPg-VhSRMUQ7kNvwE_3ngN&_nc_oc=Adpno6N8UVU0VhGF61g5T1-UwH0rjRSXYcGhDqGuSjWiSlUuMkSj5QqLQLyWLEBf41FHfjl6t6OGJA0MeVcN8c0I&_nc_zt=24&_nc_ht=instagram.fjdo10-2.fna&_nc_gid=AwHyhm-CSwLybv-vAW5TJQ&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQWJmXY6JOG8MeD6DU1nrV82zz2misF7j9RqU8EGRt395A&oe=6B35A1F5'
+            },
+            {
+                handle: 'Juliete Santos',
+                url: 'https://instagram.com',
+                initials: 'JS',
+                img: 'https://instagram.fjdo10-2.fna.fbcdn.net/v/t51.82787-19/955968835_18644653543055634_9097102664016654634_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=GEPt_jgS4WSvNj1CACrx_KWsZj9_bmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=VLR-0vNWn-4Q7kNvwEANpeH&_nc_oc=AdrwQeCjJF2nEJWl8D6D9Hrz5niL_nzzyievzOpMmS5dBd3G0-B09WYs59PiEpIwYrLH16cQxi104iJMa41AsQu8&_nc_zt=24&_nc_ht=instagram.fjdo10-2.fna&_nc_gid=QIcJMUazR3wgIYsdVyyimA&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVCKS2650_GfRWUd7duGMzZvWu5xpw_oc5CtDr8EGFWEQ&oe=6B35A560'
+            },
+            {
+                handle: 'rafaeelaleencar',
+                url: 'https://instagram.com/rafaeelaleencar',
+                initials: 'RA',
+                img: 'https://instagram.fjdo1-2.fna.fbcdn.net/v/t51.2885-19/454543614_562340299454550_7193117990885726281_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=GP7IFxtWuMoNcv8BAEkYN7KzFtNjbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=LF8TUNZGX24Q7kNvwFOZOtf&_nc_oc=AdqPxQOmbYek1S_w1c5mpEHX-nWJBK4ZHo6KUzggfzS7bysIanH5p7sdJvj2ofYgVRsMJ7yz1B-mHNZ_3t7NeVWt&_nc_zt=24&_nc_ht=instagram.fjdo1-2.fna&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVO6l2FRDJ76hZqlewfHF8bgaQ8FutQV0AYwgLFZWguvQ&oe=6B35B549'
+            },
+            {
+                handle: 'marianapimenta',
+                url: 'https://instagram.com/marianapimenta',
+                initials: 'MP',
+                img: 'https://instagram.fjdo1-1.fna.fbcdn.net/v/t51.75761-19/504466180_18514625278036572_7920223375690293192_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=GASLER5cytge9MZBAMjfw3EySeptbvEnAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=x7jWl5edO4EQ7kNvwHvr7FS&_nc_oc=AdrOasJLutQcW_HhWw7kUy-MX8l-JMdoVlNlaUXZ4w1pdfP2LVYQ0QFlac4mK0afd2Hz40MM_qRQcJaL8Ra8FQnT&_nc_zt=24&_nc_ht=instagram.fjdo1-1.fna&_nc_gid=DJt-1id2DHk1IsIF-Jyx-g&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQVOOUh1QTRxDDirng_Q5xK3H53I0yaZPTUBzkXkshfn2A&oe=6B35B3FE'
+            },
+            {
+                handle: 'faby_oliveira2704',
+                url: 'https://instagram.com/faby_oliveira2704',
+                initials: 'FO',
+                img: 'https://instagram.fjdo1-2.fna.fbcdn.net/v/t51.82787-19/956979176_18105645581650502_6696089072901941704_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=GOhXCjlGylId-VJAAMjpsc6ISe1cbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=EApKuJ1a_hkQ7kNvwGSY_OB&_nc_oc=Adoom6QoqCKgtJPYyy99dhxQVOkBjIzE1BPrOzYTtLlwyCS5ndgIVcgPf1LzeoyA0VwKdKVRM1p_d7rC3gd73fBG&_nc_zt=24&_nc_ht=instagram.fjdo1-2.fna&_nc_gid=8mEAPHvoMq78S6WqlUFICA&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQUp3AhoIQje3wklu-B66p48uxuyQsZt6LqVuBCdzYrG6g&oe=6B35B4F0'
+            },
+            {
+                handle: '@gilneycriative',
+                url: 'https://instagram.com/gilneycriative',
+                initials: 'GC',
+                img: 'https://instagram.fjdo10-1.fna.fbcdn.net/v/t51.82787-19/825350325_18092424878538622_2825011105750860688_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GLXYMTF_vwLu9kZAAJBD0BSidDQnbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=J-Z39LeWTT0Q7kNvwHHX_0w&_nc_oc=Adp5ppQg2aGX8ThnuJp0JVq5H18Dw0Q6Vn_ey1_Hxl14sFYrttByxSR0e9tYfQBjaMkhoglhKKhMyHHPQZqXXQUQ&_nc_zt=24&_nc_ht=instagram.fjdo10-1.fna&_nc_gid=m9YgPIH9ZF9McOf6TCic2w&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQUL9BKwm0QfJghD7PmvldMkOntSlCuTd2ELcaLkD4YzHg&oe=6B35A8CF'
+            }
+        ];
+
+        (function renderVipMarquee() {
+            const container = document.getElementById('vipMarquee');
+            if (!container) return;
+            const list = [...VIP_CLIENTS, ...VIP_CLIENTS];
+            container.innerHTML = list.map((c) => `
+                <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="client-profile-link" data-haptic="nav">
+                    <div class="client-profile-card">
+                        <div class="client-avatar-wrap">
+                            <img class="client-avatar-img" src="${c.img}" alt="${c.handle}" referrerpolicy="no-referrer" decoding="async" onerror="this.parentElement.classList.add('is-fallback')">
+                            <span class="client-fallback">${c.initials}</span>
+                        </div>
+                        <span class="client-handle">${c.handle}</span>
+                    </div>
+                </a>
+            `).join('');
         })();
 
-        /* --- PARTÍCULAS --- */
         (function initParticles() {
             const backCanvas = document.getElementById('particleCanvasBack');
             const frontCanvas = document.getElementById('particleCanvasFront');
             if (!backCanvas || !frontCanvas) return;
-
             const backCtx = backCanvas.getContext('2d');
             const frontCtx = frontCanvas.getContext('2d');
-            let width = window.innerWidth;
-            let height = window.innerHeight;
+            let width = window.innerWidth, height = window.innerHeight;
             const palette = ['#fef1e5', '#e5be9e', '#c0916d'];
 
             function resize() {
-                width = window.innerWidth;
-                height = window.innerHeight;
+                width = window.innerWidth; height = window.innerHeight;
                 backCanvas.width = frontCanvas.width = width;
                 backCanvas.height = frontCanvas.height = height;
             }
             resize();
             window.addEventListener('resize', resize);
 
-            function makeLayer(count, minR, maxR, minAlpha, maxAlpha) {
-                return Array.from({ length: count }, () => ({
-                    x: Math.random() * width,
-                    y: Math.random() * height,
-                    r: Math.random() * (maxR - minR) + minR,
-                    vy: -(Math.random() * 0.5 + 0.18),
-                    vx: (Math.random() - 0.5) * 0.3,
-                    alpha: Math.random() * (maxAlpha - minAlpha) + minAlpha,
-                    color: palette[Math.floor(Math.random() * palette.length)]
-                }));
-            }
+            const makeLayer = (count) => Array.from({ length: count }, () => ({
+                x: Math.random() * width, y: Math.random() * height, r: Math.random() * 1.6 + 0.8,
+                vy: -(Math.random() * 0.45 + 0.15), vx: (Math.random() - 0.5) * 0.25,
+                alpha: Math.random() * 0.3 + 0.16, color: palette[Math.floor(Math.random() * palette.length)]
+            }));
+            const backP = makeLayer(24), frontP = makeLayer(10);
 
-            const backParticles = makeLayer(28, 0.8, 2.2, 0.16, 0.42);
-            const frontParticles = makeLayer(12, 1.1, 2.6, 0.22, 0.52);
-
-            function stepLayer(ctx, list) {
+            function step(ctx, list) {
                 ctx.clearRect(0, 0, width, height);
                 for (const p of list) {
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    if (p.y < -12) { p.y = height + 12; p.x = Math.random() * width; }
-                    if (p.x < -12) p.x = width + 12;
-                    if (p.x > width + 12) p.x = -12;
-                    ctx.globalAlpha = p.alpha;
-                    ctx.fillStyle = p.color;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fill();
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
+                    ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
                 }
                 ctx.globalAlpha = 1;
             }
-
-            function draw() {
-                stepLayer(backCtx, backParticles);
-                stepLayer(frontCtx, frontParticles);
-                requestAnimationFrame(draw);
-            }
-            draw();
+            (function loop() { step(backCtx, backP); step(frontCtx, frontP); requestAnimationFrame(loop); })();
         })();
 
-        /* --- VIBRAÇÃO TÁTIL --- */
         function pulseHaptic(el, mode = 'tap') {
-            if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+            if (navigator && typeof navigator.vibrate === 'function') {
                 try {
-                    if (mode === 'action') navigator.vibrate([55, 25, 55]);
-                    else if (mode === 'tab') navigator.vibrate(32);
-                    else navigator.vibrate(22);
+                    if (mode === 'action') navigator.vibrate([65, 25, 65, 25, 45]);
+                    else if (mode === 'tab') navigator.vibrate([30, 15, 30]);
+                    else navigator.vibrate(28);
                 } catch (_) {}
             }
             if (!el) return;
             el.classList.remove('press-glow');
             void el.offsetWidth;
             el.classList.add('press-glow');
-            setTimeout(() => el.classList.remove('press-glow'), 200);
+            setTimeout(() => el.classList.remove('press-glow'), 430);
         }
 
         document.addEventListener('pointerdown', (e) => {
-            const target = e.target.closest('[data-haptic]');
-            if (target) pulseHaptic(target, target.getAttribute('data-haptic') || 'tap');
+            const t = e.target.closest('[data-haptic]');
+            if (t) pulseHaptic(t, t.getAttribute('data-haptic'));
         }, { passive: true });
 
-        /* --- NAVEGAÇÃO ENTRE ABAS --- */
         function activateTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
-
-            const section = document.getElementById('tab-' + tabId);
-            const btn = document.querySelector(`[data-tab-btn="${tabId}"]`);
-            if (section) section.classList.add('active');
-            if (btn) btn.classList.add('active');
+            document.getElementById('tab-' + tabId)?.classList.add('active');
+            document.querySelector(`[data-tab-btn="${tabId}"]`)?.classList.add('active');
         }
 
-        function switchTab(event, tabId) {
-            activateTab(tabId);
-        }
-
-        function openConsultaTab() {
-            activateTab('consulta');
-        }
-
-        /* --- COMPARTILHAMENTO --- */
         async function shareBoutique(event) {
-            pulseHaptic(event && event.currentTarget, 'action');
-            const shareUrl = window.location.href;
-            const shareText = 'Confira a Anny Ótica — atendimento VIP e armações exclusivas em Limoeiro do Norte (CE) e São Miguel (RN).';
+            pulseHaptic(event?.currentTarget, 'action');
             const feedback = document.getElementById('shareFeedback');
-
             if (navigator.share) {
-                try {
-                    await navigator.share({ title: 'Anny Ótica | Boutique Visual', text: shareText, url: shareUrl });
-                    return;
-                } catch (_) { return; }
+                try { await navigator.share({ title: 'Anny Ótica', url: window.location.href }); return; } catch (_) { return; }
             }
-
-            try {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    await navigator.clipboard.writeText(shareUrl);
-                }
-            } catch (_) {}
-
-            if (feedback) {
-                feedback.classList.add('show');
-                setTimeout(() => feedback.classList.remove('show'), 2600);
-            }
-            window.open(`https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`, '_blank', 'noopener,noreferrer');
+            try { await navigator.clipboard?.writeText(window.location.href); } catch (_) {}
+            if (feedback) { feedback.classList.add('show'); setTimeout(() => feedback.classList.remove('show'), 2500); }
         }
 
-        /* --- SLIDER PARALLAX --- */
         let currentParallax = 0;
-        const parallaxSlides = document.querySelectorAll('.parallax-slide');
-        const parallaxDots = document.querySelectorAll('.p-dot');
-        const parallaxCounter = document.getElementById('parallaxCounter');
-
+        const pSlides = document.querySelectorAll('.parallax-slide');
+        const pDots = document.querySelectorAll('.p-dot');
+        const pCounter = document.getElementById('parallaxCounter');
         function renderParallax() {
-            if (!parallaxSlides.length) return;
-            parallaxSlides.forEach((slide, i) => slide.classList.toggle('active', i === currentParallax));
-            parallaxDots.forEach((dot, i) => dot.classList.toggle('active', i === currentParallax));
-            if (parallaxCounter) parallaxCounter.textContent = `${currentParallax + 1} / ${parallaxSlides.length}`;
+            pSlides.forEach((s, i) => s.classList.toggle('active', i === currentParallax));
+            pDots.forEach((d, i) => d.classList.toggle('active', i === currentParallax));
+            if (pCounter) pCounter.textContent = `${currentParallax + 1} / ${pSlides.length}`;
         }
+        function setParallax(i) { currentParallax = i; renderParallax(); }
+        function moveParallax(d) { currentParallax = (currentParallax + d + pSlides.length) % pSlides.length; renderParallax(); }
+        setInterval(() => moveParallax(1), 5000);
 
-        function setParallax(index) { currentParallax = index; renderParallax(); }
-        function moveParallax(direction) {
-            currentParallax = (currentParallax + direction + parallaxSlides.length) % parallaxSlides.length;
-            renderParallax();
-        }
-        setInterval(() => { moveParallax(1); }, 5000);
-
-        /* --- AVALIAÇÕES --- */
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('.review-slide');
-        const dots = document.querySelectorAll('.dot');
-
-        function nextSlide() {
-            if (!slides.length || !dots.length) return;
-            slides[currentSlide].classList.remove('active');
-            dots[currentSlide].classList.remove('active');
-            currentSlide = (currentSlide + 1) % slides.length;
-            slides[currentSlide].classList.add('active');
-            dots[currentSlide].classList.add('active');
-        }
-        setInterval(nextSlide, 4500);
+        let currentReview = 0;
+        const rSlides = document.querySelectorAll('.review-slide');
+        const rDots = document.querySelectorAll('.dot');
+        setInterval(() => {
+            if (!rSlides.length) return;
+            rSlides[currentReview].classList.remove('active');
+            rDots[currentReview]?.classList.remove('active');
+            currentReview = (currentReview + 1) % rSlides.length;
+            rSlides[currentReview].classList.add('active');
+            rDots[currentReview]?.classList.add('active');
+        }, 4500);
     </script>
 </body>
 </html>
